@@ -57,11 +57,13 @@
     ['api-deepseek', 'ai_api', 'AI 免费 API', 800, '国内直连,免信用卡', 'DeepSeek 开放平台 + 免费网页深度思考', '推理与代码性价比天花板 · 网页/App 全免费', '网页与 App 端深度推理+联网搜索全免费，API 新注册送体验额度并支持夜间错峰超低折扣。', 'https://platform.deepseek.com/', '/deals/ai-free-api/'],
     ['api-kimi', 'ai_api', 'AI 免费 API', 700, '国内直连,免信用卡,永久免费', 'Kimi 智能助手网页版（一次拖入 50 个长文件免费读）', '国内直连 · 超长财报/合同/论文汇总对比零门槛', '月之暗面旗舰中文长上下文助手，普通用户日常上传几十份 PDF、Word、Excel 交叉问答完全免费。', 'https://kimi.moonshot.cn/', '/deals/ai-free-api/'],
     ['api-groq', 'ai_api', 'AI 免费 API', 900, '免信用卡,永久免费', 'GroqCloud LPU 毫秒级极速推理免费 API', '每秒数百 Token 闪电吐字 · 含 Whisper 免费语音转写', 'Free 计划支持免费调用主流开源大模型和极速语音识别 API，做实时语音助手延迟无敌。', 'https://console.groq.com/', '/deals/ai-free-api/'],
-    ['api-openrouter', 'ai_api', 'AI 免费 API', 800, '免信用卡,永久免费', 'OpenRouter 聚合平台 (`openrouter/free` 免费池)', '一把 Key 切换几十款免费开源模型 · OpenAI 标准协议', '自带免费模型自动回退路由，某款限流时自动切下一款可用免费模型，开发调试不断线。', 'https://openrouter.ai/', '/deals/ai-free-api/'],
+    ['api-openrouter', 'ai_api', 'AI 免费 API', 800, '免信用卡,永久免费', 'OpenRouter 聚合平台 (`openrouter/free` 免费池)', '一把 Key 切换几十款免费开源模型 · 基础约 20次/分、50次/日', '自带免费模型自动回退路由，某款限流时自动切下一款可用免费模型，开发调试不断线（注意免费层勿传敏感数据）。', 'https://openrouter.ai/', '/deals/ai-free-api/'],
     ['api-volcengine', 'ai_api', 'AI 免费 API', 700, '国内直连,免信用卡', '火山引擎方舟 · 豆包大模型每日刷新免费额度', '字节云平台每日免费刷新额度 · 含视觉与语音模型', '实名开通即可享受每日刷新的免费调用额度包，国内直连高并发稳健。', 'https://console.volcengine.com/ark', '/deals/ai-free-api/'],
     ['api-bailian', 'ai_api', 'AI 免费 API', 600, '国内直连,免信用卡', '阿里云百炼 · 通义千问与开源模型百万 Token 体验包', '每款主流模型单独送百万级免费试用额度', '新开通百炼即送多模型百万 Token 免费额度（约 90 天有效），适合集中开发测试期白嫖。', 'https://bailian.console.aliyun.com/', '/deals/ai-free-api/'],
     ['api-hunyuan', 'ai_api', 'AI 免费 API', 600, '国内直连,免信用卡,永久免费', '腾讯混元大模型 · Lite 轻量版 API 免费 + 新手资源包', '腾讯云直连 · 混元 Lite 接口长期免费开放调用', '开通腾讯云混元大模型即送新手专享资源包，且混元轻量版 API 长期免费，接入微信小程序后端极方便。', 'https://cloud.tencent.com/product/hunyuan', '/deals/ai-free-api/'],
     ['api-cerebras', 'ai_api', 'AI 免费 API', 700, '免信用卡,永久免费', 'Cerebras Inference 晶圆级芯片超高速免费 API', '与 Groq 齐名的每秒千字级免费开源模型推理平台', '提供慷慨的开发者免费层（每日百万级免费 Token 限额），跑代码生成与 Agent 循环极快。', 'https://cloud.cerebras.ai/', '/deals/ai-free-api/'],
+    ['api-cf-workers-ai', 'ai_api', 'AI 免费 API', 900, '免信用卡,永久免费', 'Cloudflare Workers AI（每日免费 10,000 Neurons）', 'UTC 00:00 每日重置 · Free 计划超额仅限流绝不扣费', '无需绑卡即可在 Cloudflare 全球边缘节点调用开源大模型推理与向量嵌入，与 Pages/Workers 无缝集成。', 'https://developers.cloudflare.com/workers-ai/', '/deals/ai-free-api/'],
+    ['api-nvidia-nim', 'ai_api', 'AI 免费 API', 900, '免信用卡', 'NVIDIA NIM 开发者计划 · 官方免费开源大模型原型 API', '官方托管 Nemotron 与主流开源权重 · 免自购显卡测试', '加入 NVIDIA 开发者计划即可免费调用托管的开源模型微服务接口，适合个人原型验证（勿传商业机密）。', 'https://build.nvidia.com/', '/deals/ai-free-api/'],
 
     /* === 5. AI 视频、生图、音乐与 PPT 创作 ai_media (13 项) === */
     ['med-jimeng', 'ai_media', 'AI 视频生图音乐', 1500, '国内直连,免信用卡,永久免费', '即梦 AI（字节跳动）· 每日签到领免费积分出视频生图', '每天免费出图出视频 · 画布局部重绘 + 智能超清', '国内自媒体做封面与短视频镜头首选，每天登录领免费积分，中文文字海报直出效果极稳。', 'https://jimeng.jianying.com/', '/deals/ai-media-free/'],
@@ -95,6 +97,7 @@
     ['dev-oracle', 'dev_cloud', 'X爆火编程与云', 2800, '永久免费', 'Oracle Cloud Always Free（4 核 24 GB ARM 永久免费云主机）', '全网配置最高的永久免费 Linux VPS（需双币卡验证）', '24 GB 大内存足够同时跑几十个 Docker 容器、个人博客、监控面板与自动化机器人。', 'https://www.oracle.com/cloud/free/', '/deals/free-cloud-hosting/'],
     ['dev-aws', 'dev_cloud', 'X爆火编程与云', 1500, '永久免费', 'AWS Free Tier & Amplify 全球 CDN 托管', 'Amplify 15 GB/月免费流量 + Lambda 百万次永久免费调用', '大厂高可用基础设施，支持设置项目消费上限（Spend Limit）安心防超支。', 'https://aws.amazon.com/free/', '/deals/free-cloud-hosting/'],
     ['dev-hf-uptime', 'dev_cloud', 'X爆火编程与云', 1000, '免信用卡,永久免费', 'Hugging Face Spaces 免费部署 + UptimeRobot 50 站点监控', '免费挂 Python Gradio/Docker 应用 + 网站宕机邮件秒报警', 'HF Spaces 提供免费 2vCPU + 16GB 内存容器跑 AI 小应用；UptimeRobot 免费每 5 分钟巡检 50 个网址。', 'https://huggingface.co/spaces', '/deals/twitter-dev-stack/'],
+    ['dev-opencode', 'dev_cloud', 'X爆火编程与云', 1200, '免信用卡,永久免费', 'OpenCode 开源终端 AI 编程 Agent（+ CodeRabbit 开源免费审 PR）', 'X/GitHub 爆火开源终端助手 · 支持挂载免费轮换模型与自有 Key', '完全开源的终端 AI 编程代理，可零成本对接 OpenCode Zen 免费模型或 Google AI Studio / OpenRouter / 魔搭 API 进行多文件开发。', 'https://opencode.ai/', '/deals/twitter-dev-stack/'],
 
     /* === 7. 大学生与教师正版教育大礼包 student (9 项) === */
     ['stu-github', 'student', '大学生与教师正版', 4800, '免信用卡', 'GitHub Student Developer Pack（含 Copilot 免费）', '宇宙第一学生羊毛包 · 免费 Copilot + 域名 + 云代金券', '凭学信网英文验证报告或 .edu 邮箱申领，一次解锁数十款顶尖开发工具、云额度与免费域名。', 'https://education.github.com/pack', '/deals/student-perks/'],
