@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zjzy.loc.cc/sitemap.xml

@@ -1,0 +1,10 @@
+{
+  "name": "自在小站 · 个人日常效率工作台",
+  "short_name": "自在小站",
+  "description": "聚合搜索、自定义书签、AI 提示词工坊、本地实用小工具箱与自动保存 Markdown 灵感本。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F0",
+  "theme_color": "#1E5641",
+  "lang": "zh-CN"
+}

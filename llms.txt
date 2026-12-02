@@ -1,0 +1,39 @@
+﻿# 自在小站 (zjzy.loc.cc)
+
+> 2026 全网 100 项国家真金白银补贴与官方免费羊毛百科 + 国补退税自测计算器 + 13 款纯本地零上传神器。
+
+## 核心入口
+- [自在小站首页](https://zjzy.loc.cc/): 100 项补贴羊毛精选、国补退税测算、聚合搜索、自定义书签、纯本地工具箱、12 场景 AI 提示词工坊与 Markdown 灵感本。
+
+## 2026 全网 100 项国家补贴与免费羊毛专栏（10 个专题页）
+- [2026 全网 100 项国家补贴与官方免费羊毛百科](https://zjzy.loc.cc/deals/): 全网最全 100 项 2026 官方真金白银补贴与免费白嫖百科（总价值 ¥130,000+）：覆盖个税7项退税、家电手机15%国补、考证领2000补贴、国家图书馆免知网、12306换高铁、冬游西藏免票、Cursor学生免费一年Pro、魔搭每日2000次AI、达芬奇免费剪辑等，内置每日重置签到板与战报海报生成。
+- [2026 国家补贴与退税申领全攻略](https://zjzy.loc.cc/deals/china-gov-subsidies/): 把国家发给普通人的真金白银红利领到位：详解 2026 个税 7 项专项附加扣除、家电数码与汽车以旧换新国补、人社失业保险技能提升现金补贴、公积金租房按月提取及 65 岁父母社区免费体检办理流程。
+- [国家级免费公开课与考证电子书库](https://zjzy.loc.cc/deals/free-courses-books/): 别再花几千块买注水网课！盘点教育部国家智慧教育公共服务平台、中国大学MOOC免费电子证书、清华学堂在线、国家开放大学终身教育、freeCodeCamp编程认证、Hello算法与书格古籍馆。
+- [2026 免费 AI API 额度大全](https://zjzy.loc.cc/deals/ai-free-api/): 2026 最新免费大模型 API 羊毛实测对比：覆盖 Google AI Studio (Gemini)、硅基流动、智谱 GLM-Flash、DeepSeek、火山引擎、阿里云百炼、Groq 与 OpenRouter，附 OpenAI 兼容一键切换代码与 429 限流避坑。
+- [2026 零成本建站与免费云清单](https://zjzy.loc.cc/deals/free-cloud-hosting/): 不用花钱买服务器也能做出高速全球访问的网站：全面拆解 Cloudflare Pages 无限流量、Vercel、Netlify、GitHub Pages、Oracle Cloud 4核24G 永久免费云主机与 AWS 免费套餐，附防反薅账单避坑指南。
+- [2026 大学生与开发者正版羊毛](https://zjzy.loc.cc/deals/student-perks/): 在校大学生别浪费学生身份！一文领全 GitHub Student Developer Pack（含 Copilot 免费）、JetBrains 全家桶、Notion Plus、Figma Pro、Canva 教育版与国内大厂云工开物福利，附学信网认证避坑指南。
+- [免费商用素材与大牌软件平替](https://zjzy.loc.cc/deals/free-alternatives/): 告别动辄上千元的软件年费和字体图片版权坑！精选 Photopea 网页版 PS、Inkscape、ShareX、HandBrake、LibreOffice、Unsplash/Pexels 无版权图库、猫啃网/Google Fonts 免费商用字体与阿里 Iconfont。
+- [中国国内 10 项隐藏生活与学术羊毛](https://zjzy.loc.cc/deals/china-life-perks/): 人人都能直接领、零门槛免梯子的国内官方隐藏福利：国家数字图书馆免费下载知网论文、12306 最高 15 倍积分换免费高铁票、移动联通电信防清零兑话费口令、微信免费提现新通路、医保家庭共济与飞书免费神器。
+- [Twitter/X 爆火 AI 编程零元购全家桶](https://zjzy.loc.cc/deals/twitter-dev-stack/): 同步 Twitter/X 独立开发者圈 2026 最火的 0 成本 AI 全栈白嫖闭环：用 Trae/Kiro 搭配魔搭社区每天 2000 次免费 API 写代码，再用 Cloudflare Pages/R2 + Supabase Auth + Neon Postgres 免费上线运营。
+- [AI 视频/生图/音乐每日白嫖积分大全](https://zjzy.loc.cc/deals/ai-media-free/): 做短视频、自媒体和播客不想充一堆会员？盘点 2026 最全每日/每月免费重置 AI 创作积分：即梦 AI、可灵 Kling、海螺、PixVerse 每日 30 积分、Treblo 无上限免费商用 AI 音乐、Suno、Leonardo AI 与 NotebookLM。
+
+## 13 个免费纯本地零上传工具专题页
+- [2026 国补与个税退税自测计算器](https://zjzy.loc.cc/tools/subsidy-calc/): 免费免登录的 2026 国家补贴与个税退税自测计算器：勾选租房/首套房贷/赡养老人/子女婴幼儿/继续教育考证，搭配手机平板家电 15% 以旧换新国补、汽车置换补贴与人社考证技能补贴，3 秒算出今年预计可省可领总额。
+- [图片压缩转换](https://zjzy.loc.cc/tools/image-compress/): 免费批量在线图片压缩与格式转换工具，支持把 JPG、PNG 转为体积更小的 WebP 或限制最大宽度。100% 在本地浏览器完成，不上传服务器、无水印、不限次数。
+- [PDF 断行合并与文本清洗](https://zjzy.loc.cc/tools/text-cleaner/): 一键修复从 PDF、论文、网页复制出来的乱序断行，支持清理多余空行、按行去重、去除 Markdown 符号、全角转半角及中英字数与阅读时长实时统计。
+- [AI 提示词工坊](https://zjzy.loc.cc/tools/ai-prompts/): 覆盖文章精读、视频字幕提纲、会议纪要、周报润色、简历 STAR、小红书改写、代码排错、Excel/SQL 公式等 12 个高频场景，按输出结构与深度一键生成高质量提示词并支持分享配置。
+- [在线二维码生成](https://zjzy.loc.cc/tools/qrcode/): 免费无广告的纯前端二维码生成器，支持任意网址、中文文本、Wi-Fi 信息即时生成标准 QR 二维码，支持 280/420/640px 高清无水印 PNG 下载，本地编码绝不经过第三方服务器。
+- [在线番茄钟与待办](https://zjzy.loc.cc/tools/pomodoro/): 简洁无干扰的在线番茄工作法计时器，提供 25 分钟专注、5 分钟短休与 15 分钟长休模式，内置柔和音频提醒、今日番茄统计与本地持久化待办清单。
+- [JSON · 时间戳 · 密码](https://zjzy.loc.cc/tools/dev-tools/): 开发者与日常办公高频本地工具：JSON 格式化美化/压缩/报错定位、10/13 位 Unix 时间戳与北京时间双向转换、基于 crypto.getRandomValues 的高强度随机密码生成器。
+- [本地 Markdown 灵感本](https://zjzy.loc.cc/tools/markdown-note/): 无需登录注册的在线本地 Markdown 笔记本，支持创建多篇笔记、关键词快速检索、360ms 自动防抖保存、Markdown 实时渲染预览以及一键导出 .md 或 .txt 文件。
+- [证件与图片防盗水印](https://zjzy.loc.cc/tools/watermark/): 免费纯本地浏览器证件照与图片加防盗水印工具，支持自定义用途文字、倾斜角度、透明度、字号与间距，100% 离线运行绝不上传身份证照片，一键导出高清 JPG/PNG。
+- [小红书与朋友圈金句卡片](https://zjzy.loc.cc/tools/text-card/): 免费在线文字转图片卡片工具，把读书摘录、AI 总结或灵感笔记一键排版成 3:4 小红书封面、1:1 朋友圈方图或 16:9 横图，提供 4 套克制纸感主题，纯本地导出 1080px 高清 PNG。
+- [复利与房贷计算器](https://zjzy.loc.cc/tools/calculator/): 免费免广告的实用理财与房贷计算器：支持定投复利收益逐年明细表，以及房贷等额本息与等额本金月供、总利息和省息差额一键同屏对比。
+- [在线文本差异对比](https://zjzy.loc.cc/tools/text-diff/): 免费纯本地在线文本差异对比（Diff）工具，快速找出两段合同条款、论文修改稿、配置文件或代码之间的逐行新增与删除，绿增红删一目了然，隐私内容绝不上传。
+- [配色与对比度检测](https://zjzy.loc.cc/tools/color-picker/): 面向 PPT 制作、网页设计与前端开发的纯本地配色工具：即时互转 HEX、RGB 与 HSL 色值，实时计算文字与背景的 WCAG AA/AAA 对比度，内置多组耐看克制配色一键套用。
+
+## 实用避坑与选型教程
+- [2026 主流 AI 工具选型指南](https://zjzy.loc.cc/guide/ai-tools/): 不吹不黑的 2026 主流 AI 工具真实使用对比：覆盖 DeepSeek、ChatGPT、Claude、Gemini、Kimi、Canva、Kiro 的核心优势、适用场景、免费额度与日常组合建议。
+- [身份证安全加水印指南](https://zjzy.loc.cc/guide/id-card-watermark/): 租房、办卡、入职发身份证照片最怕被盗用。详解防盗水印的标准三要素写法、透明度和覆盖位置，并提供 100% 离线不上传的免费本地加水印工具。
+- [PDF 复制换行修复指南](https://zjzy.loc.cc/guide/pdf-copy-fix/): 从论文、知网、电子书 PDF 复制中文或英文文字到 Word 和 AI 对话框时总是每行断开。教你 3 步一键合并断行、去除多余空行并还原顺滑段落。
+- [图片无损变小与 WebP 指南](https://zjzy.loc.cc/guide/webp-compress/): 手机原图动辄 5-10 MB，传网站加载慢、传平台被二次压缩发糊。一文搞懂画质 80% + 限宽 1280px + WebP 格式的黄金压缩参数，附纯本地免费批量压缩工具。
