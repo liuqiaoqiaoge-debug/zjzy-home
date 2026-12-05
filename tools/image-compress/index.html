@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>免费在线图片压缩与 WebP/JPG/PNG 格式转换 · 纯本地不上传 · 自在小站</title>
   <meta name="description" content="免费批量在线图片压缩与格式转换工具，支持把 JPG、PNG 转为体积更小的 WebP 或限制最大宽度。100% 在本地浏览器完成，不上传服务器、无水印、不限次数。">
-  <meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1412" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://zjzy.loc.cc/tools/image-compress/">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E5641'/%3E%3Cpath d='M19 22h26l-24 20h24' fill='none' stroke='%23F6F5F0' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/styles.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -189,13 +189,16 @@
 
       <label class="dropzone" data-img-drop>
         <input type="file" accept="image/*" multiple hidden data-img-input>
-        <strong>点击选择图片，或直接把多张图片拖到这里（单次最多 20 张）</strong>
+        <strong>点击选择图片、拖拽多图，或按 Ctrl+V 直接粘贴截图（单次最多 20 张）</strong>
         <span class="helper-text">无需注册、不限次数、不加水印，立即对比压缩前后体积与节省比例</span>
       </label>
 
       <div class="action-bar">
-        <span class="helper-text tnum" data-img-summary>支持批量拖入 JPG / PNG / WebP，纯本地浏览器压缩，图片绝不上传服务器。</span>
-        <button type="button" class="btn-ghost" data-img-clear hidden>清空列表</button>
+        <span class="helper-text tnum" data-img-summary>支持批量拖入或 Ctrl+V 粘贴 JPG / PNG / WebP，纯本地浏览器压缩，图片绝不上传服务器。</span>
+        <div class="action-group">
+          <button type="button" class="btn-subtle" data-img-download-all hidden>打包下载全部</button>
+          <button type="button" class="btn-ghost" data-img-clear hidden>清空列表</button>
+        </div>
       </div>
 
       <ul class="img-result-list" data-img-list></ul>
@@ -268,7 +271,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/tools-extra.js?v=7"></script>
-  <script src="/app.js?v=7"></script>
+  <script src="/tools-extra.js?v=11"></script>
+  <script src="/app.js?v=11"></script>
 </body>
 </html>

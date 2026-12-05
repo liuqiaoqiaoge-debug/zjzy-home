@@ -64,6 +64,7 @@
     ['api-cerebras', 'ai_api', 'AI 免费 API', 700, '免信用卡,永久免费', 'Cerebras Inference 晶圆级芯片超高速免费 API', '与 Groq 齐名的每秒千字级免费开源模型推理平台', '提供慷慨的开发者免费层（每日百万级免费 Token 限额），跑代码生成与 Agent 循环极快。', 'https://cloud.cerebras.ai/', '/deals/ai-free-api/'],
     ['api-cf-workers-ai', 'ai_api', 'AI 免费 API', 900, '免信用卡,永久免费', 'Cloudflare Workers AI（每日免费 10,000 Neurons）', 'UTC 00:00 每日重置 · Free 计划超额仅限流绝不扣费', '无需绑卡即可在 Cloudflare 全球边缘节点调用开源大模型推理与向量嵌入，与 Pages/Workers 无缝集成。', 'https://developers.cloudflare.com/workers-ai/', '/deals/ai-free-api/'],
     ['api-nvidia-nim', 'ai_api', 'AI 免费 API', 900, '免信用卡', 'NVIDIA NIM 开发者计划 · 官方免费开源大模型原型 API', '官方托管 Nemotron 与主流开源权重 · 免自购显卡测试', '加入 NVIDIA 开发者计划即可免费调用托管的开源模型微服务接口，适合个人原型验证（勿传商业机密）。', 'https://build.nvidia.com/', '/deals/ai-free-api/'],
+    ['api-mistral', 'ai_api', 'AI 免费 API', 1000, '免信用卡,永久免费', 'Mistral La Plateforme（Codestral 代码补全 + 实验层免费 API）', '官方 Experiment 免费开发者层 · VS Code 代码补全利器', '欧洲旗舰大模型官方平台，开放免费实验层 API 与专属代码补全模型 Codestral 免费额度，装入 Continue 或 Cline 极顺手。', 'https://console.mistral.ai/', '/deals/ai-free-api/'],
 
     /* === 5. AI 视频、生图、音乐与 PPT 创作 ai_media (13 项) === */
     ['med-jimeng', 'ai_media', 'AI 视频生图音乐', 1500, '国内直连,免信用卡,永久免费', '即梦 AI（字节跳动）· 每日签到领免费积分出视频生图', '每天免费出图出视频 · 画布局部重绘 + 智能超清', '国内自媒体做封面与短视频镜头首选，每天登录领免费积分，中文文字海报直出效果极稳。', 'https://jimeng.jianying.com/', '/deals/ai-media-free/'],
@@ -98,6 +99,8 @@
     ['dev-aws', 'dev_cloud', 'X爆火编程与云', 1500, '永久免费', 'AWS Free Tier & Amplify 全球 CDN 托管', 'Amplify 15 GB/月免费流量 + Lambda 百万次永久免费调用', '大厂高可用基础设施，支持设置项目消费上限（Spend Limit）安心防超支。', 'https://aws.amazon.com/free/', '/deals/free-cloud-hosting/'],
     ['dev-hf-uptime', 'dev_cloud', 'X爆火编程与云', 1000, '免信用卡,永久免费', 'Hugging Face Spaces 免费部署 + UptimeRobot 50 站点监控', '免费挂 Python Gradio/Docker 应用 + 网站宕机邮件秒报警', 'HF Spaces 提供免费 2vCPU + 16GB 内存容器跑 AI 小应用；UptimeRobot 免费每 5 分钟巡检 50 个网址。', 'https://huggingface.co/spaces', '/deals/twitter-dev-stack/'],
     ['dev-opencode', 'dev_cloud', 'X爆火编程与云', 1200, '免信用卡,永久免费', 'OpenCode 开源终端 AI 编程 Agent（+ CodeRabbit 开源免费审 PR）', 'X/GitHub 爆火开源终端助手 · 支持挂载免费轮换模型与自有 Key', '完全开源的终端 AI 编程代理，可零成本对接 OpenCode Zen 免费模型或 Google AI Studio / OpenRouter / 魔搭 API 进行多文件开发。', 'https://opencode.ai/', '/deals/twitter-dev-stack/'],
+    ['dev-gemini-cli', 'dev_cloud', 'X爆火编程与云', 1800, '免信用卡,永久免费', 'Google Gemini CLI（官方开源终端 AI 编程 Agent）', '个人 Google 账号免费享每日高额调用 · 百万上下文直读仓库', 'Google 官方开源的命令行 AI 编程与自动化代理，免绑信用卡登录即享慷慨每日免费推理配额，支持 MCP 扩展与多文件重构。', 'https://github.com/google-gemini/gemini-cli', '/deals/twitter-dev-stack/'],
+    ['dev-zed', 'dev_cloud', 'X爆火编程与云', 900, '免信用卡,永久免费', 'Zed Editor（Rust 极速开源编辑器 + AI 预测编辑免费层）', '毫秒级启动无卡顿 · 原生支持挂载自有免费 API 与本地模型', '由 Atom 与 Tree-sitter 核心团队打造的极速开源代码编辑器，内置免费预测编辑额度并支持零成本接入 Gemini / DeepSeek / OpenRouter。', 'https://zed.dev/', '/deals/twitter-dev-stack/'],
 
     /* === 7. 大学生与教师正版教育大礼包 student (9 项) === */
     ['stu-github', 'student', '大学生与教师正版', 4800, '免信用卡', 'GitHub Student Developer Pack（含 Copilot 免费）', '宇宙第一学生羊毛包 · 免费 Copilot + 域名 + 云代金券', '凭学信网英文验证报告或 .edu 邮箱申领，一次解锁数十款顶尖开发工具、云额度与免费域名。', 'https://education.github.com/pack', '/deals/student-perks/'],
@@ -144,10 +147,10 @@
 
   var DAILY_ITEMS = [
     { id: 'd-modelscope', label: '魔搭每日 2000 次免费 AI API', url: 'https://modelscope.cn/' },
+    { id: 'd-cf-ai', label: 'Cloudflare 每日万次免费 AI 推理', url: 'https://developers.cloudflare.com/workers-ai/' },
     { id: 'd-jimeng', label: '即梦 AI 每日登录领免费积分', url: 'https://jimeng.jianying.com/' },
     { id: 'd-pixverse', label: 'PixVerse 早 8 点重置 30 积分', url: 'https://app.pixverse.ai/' },
     { id: 'd-suno', label: 'Suno 每日重置 50 积分写歌', url: 'https://suno.com/' },
-    { id: 'd-leonardo', label: 'Leonardo 每日 150 生图 Token', url: 'https://leonardo.ai/' },
     { id: 'd-wechat', label: '微信「提现笔笔省」领免提现券', url: 'https://pay.weixin.qq.com/' }
   ];
 
@@ -359,10 +362,40 @@
     var activeCat = 'all';
     var activeTag = '';
     var searchQuery = '';
+    var sortMode = 'default';
     var totalAllValue = DEALS.reduce(function (sum, d) { return sum + d.value; }, 0);
+
+    var CAT_TITLES = {
+      all: '全部',
+      policy: '国家补贴退税',
+      china: '国内生活出行',
+      edu_free: '免费名校考证',
+      ai_api: 'AI 免费 API',
+      ai_media: 'AI 视频音乐',
+      dev_cloud: 'X爆火编程云',
+      student: '大学生正版',
+      alt: '平替与素材',
+      claimed: '我已领取'
+    };
 
     function getClaimedItems() {
       return DEALS.filter(function (d) { return claimed.indexOf(d.id) !== -1; });
+    }
+
+    function syncTabCounts() {
+      document.querySelectorAll('#dealsCatTabs .seg-item').forEach(function (tab) {
+        var c = tab.dataset.cat;
+        var base = CAT_TITLES[c];
+        if (!base) return;
+        if (c === 'all') {
+          tab.textContent = '全部 ' + DEALS.length + ' 项';
+        } else if (c === 'claimed') {
+          tab.textContent = '我已领取 (' + getClaimedItems().length + ')';
+        } else {
+          var cnt = DEALS.filter(function (d) { return d.cat === c; }).length;
+          tab.textContent = base + ' (' + cnt + ')';
+        }
+      });
     }
 
     function updateMetrics() {
@@ -371,6 +404,7 @@
       $('dealsTotalVal').textContent = '¥' + totalAllValue.toLocaleString('zh-CN') + '+';
       $('dealsClaimedCount').textContent = items.length + ' / ' + DEALS.length;
       $('dealsSavedVal').textContent = '¥' + saved.toLocaleString('zh-CN');
+      syncTabCounts();
     }
 
     function render() {
@@ -384,6 +418,17 @@
         }
         return true;
       });
+
+      if (sortMode === 'value_desc') {
+        list = list.slice().sort(function (a, b) { return b.value - a.value; });
+      } else if (sortMode === 'unclaimed') {
+        list = list.slice().sort(function (a, b) {
+          var ca = claimed.indexOf(a.id) !== -1 ? 1 : 0;
+          var cb = claimed.indexOf(b.id) !== -1 ? 1 : 0;
+          if (ca !== cb) return ca - cb;
+          return b.value - a.value;
+        });
+      }
 
       var countEl = $('dealsMatchCount');
       if (countEl) countEl.textContent = '当前显示 ' + list.length + ' / 共 ' + DEALS.length + ' 项补贴与官方免费羊毛';
@@ -462,6 +507,40 @@
         render();
       });
     }
+
+    var sortEl = $('dealsSortSelect');
+    if (sortEl) {
+      sortEl.addEventListener('change', function () {
+        sortMode = sortEl.value || 'default';
+        render();
+      });
+    }
+
+    // Apply URL query parameters (?q=... & ?cat=... & ?tag=...)
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var initQ = (sp.get('q') || '').trim();
+      var initCat = (sp.get('cat') || '').trim();
+      var initTag = (sp.get('tag') || '').trim();
+      if (initQ && searchEl) {
+        searchEl.value = initQ;
+        searchQuery = initQ.toLowerCase();
+      }
+      if (initCat && CAT_TITLES[initCat]) {
+        activeCat = initCat;
+        tabs.forEach(function (t) {
+          var a = t.dataset.cat === initCat;
+          t.classList.toggle('is-active', a);
+          t.setAttribute('aria-selected', String(a));
+        });
+      }
+      if (initTag) {
+        activeTag = initTag;
+        tagBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.dealTag === activeTag);
+        });
+      }
+    } catch (e) {}
 
     var quickCnBtn = $('quickPickChinaBtn');
     if (quickCnBtn) {

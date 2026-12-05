@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>免费身份证与图片加水印工具 · 纯本地离线不上传防盗用 · 自在小站</title>
   <meta name="description" content="免费纯本地浏览器证件照与图片加防盗水印工具，支持自定义用途文字、倾斜角度、透明度、字号与间距，100% 离线运行绝不上传身份证照片，一键导出高清 JPG/PNG。">
-  <meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1412" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://zjzy.loc.cc/tools/watermark/">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E5641'/%3E%3Cpath d='M19 22h26l-24 20h24' fill='none' stroke='%23F6F5F0' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -116,7 +116,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/styles.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -187,20 +187,20 @@
       <div class="split-panel">
         <div class="panel-col">
           <div class="tool-step-head">
-            <span class="tool-step-num" aria-hidden="true">01</span>
-            <span>选择或拖入本地证件照片</span>
+            <span class="tool-step-num">第一步</span>
+            <span>选择、拖入或按 Ctrl+V 粘贴本地证件照片</span>
           </div>
           <label class="dropzone" id="wmDropzone">
             <input type="file" id="wmFileInput" accept="image/*" hidden>
-            <strong>点击选择身份证 / 照片，或直接拖到这里</strong>
+            <strong>点击选择身份证 / 照片、拖到这里，或直接按 Ctrl+V 粘贴</strong>
             <span class="helper-text">纯前端 Canvas 本地处理，断网同样可用，绝不上传服务器</span>
           </label>
 
           <div class="tool-divider" aria-hidden="true"></div>
 
           <div class="tool-step-head">
-            <span class="tool-step-num" aria-hidden="true">02</span>
-            <span>填写用途文字与调整平铺参数</span>
+            <span class="tool-step-num">第二步</span>
+            <span>选择场景模板（自动带入今日日期）与平铺参数</span>
           </div>
           <div class="field-group">
             <label class="field-label" for="wmText">水印文字（写明具体用途与日期更安全）</label>
@@ -359,7 +359,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/tools-v4.js?v=7"></script>
-  <script src="/app.js?v=7"></script>
+  <script src="/tools-v4.js?v=11"></script>
+  <script src="/app.js?v=11"></script>
 </body>
 </html>

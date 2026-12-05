@@ -48,6 +48,11 @@
 
     var loadedImg = null;
     var loadedName = 'watermarked-image';
+    var nowDt = new Date();
+    var todayIso = nowDt.getFullYear() + '-' + String(nowDt.getMonth() + 1).padStart(2, '0') + '-' + String(nowDt.getDate()).padStart(2, '0');
+    if (textEl && textEl.value === '仅供办理 XX 业务使用，他用无效') {
+      textEl.value = '仅供办理 XX 业务使用，' + todayIso + '，他用无效';
+    }
 
     function drawPlaceholder() {
       canvas.width = 900;
@@ -151,9 +156,30 @@
 
     document.querySelectorAll('[data-wm-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        textEl.value = btn.dataset.wmPreset;
+        var preset = btn.dataset.wmPreset || '';
+        if (preset.indexOf('，他用无效') !== -1 && preset.indexOf(todayIso) === -1) {
+          preset = preset.replace('，他用无效', '，' + todayIso + '，他用无效');
+        }
+        textEl.value = preset;
         renderWatermark();
       });
+    });
+
+    document.addEventListener('paste', function (e) {
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      var items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf('image/') === 0) {
+          var f = items[i].getAsFile();
+          if (f) {
+            e.preventDefault();
+            loadFile(f);
+            return;
+          }
+        }
+      }
     });
 
     [textEl, colorEl, opacityEl, sizeEl, angleEl, gapEl].forEach(function (el) {

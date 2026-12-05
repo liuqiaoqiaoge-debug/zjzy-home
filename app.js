@@ -32,7 +32,7 @@
   ];
 
   var SEARCH_ENGINES = {
-    local: { label: '筛选', placeholder: '输入关键词即时筛选收藏、提示词与笔记（按 / 聚焦，Tab 切换引擎）' },
+    local: { label: '检索', placeholder: '搜全站 106 项补贴羊毛、13 款本地工具、书签与笔记（按 / 或 Ctrl+K 聚焦）' },
     baidu: { label: '百度搜索', placeholder: '在百度中搜索内容，按回车新标签页打开', url: 'https://www.baidu.com/s?wd=' },
     google: { label: 'Google 搜索', placeholder: '在 Google 中搜索内容，按回车新标签页打开', url: 'https://www.google.com/search?q=' },
     github: { label: '搜 GitHub', placeholder: '搜索开源仓库与代码，按回车新标签页打开', url: 'https://github.com/search?q=' },
@@ -40,6 +40,36 @@
     zhihu: { label: '搜知乎', placeholder: '在知乎搜索经验与讨论，按回车新标签页打开', url: 'https://www.zhihu.com/search?type=content&q=' },
     metaso: { label: '秘塔 AI 搜', placeholder: '使用秘塔 AI 搜索问答，按回车新标签页打开', url: 'https://metaso.cn/?q=' }
   };
+
+  var SITE_OMNI_INDEX = [
+    { group: '本地零上传工具', title: '2026 国补与个税退税自测计算器', sub: '10 秒测算租房/房贷/赡养父母退税与手机家电 15% 国补', url: '/tools/subsidy-calc/', kw: '国补 退税 个税 房贷 租房 赡养 考证 补贴 计算器 12月确认' },
+    { group: '本地零上传工具', title: '证件与图片防盗水印', sub: '断网可用，给身份证/营业执照斜向平铺用途水印（支持 Ctrl+V）', url: '/tools/watermark/', kw: '水印 身份证 防盗 证件照 租房 入职 离线' },
+    { group: '本地零上传工具', title: '本地批量图片压缩与 WebP 转换', sub: '批量转 WebP / JPG / PNG 与限宽缩放，绝不上传服务器', url: '/tools/image-compress/', kw: '图片 压缩 webp jpg png 变小 证件照 2mb' },
+    { group: '本地零上传工具', title: 'PDF 断行合并与文本清洗', sub: '一键修复知网/论文 PDF 复制换行、去重与字数统计', url: '/tools/text-cleaner/', kw: 'pdf 断行 换行 文本 清洗 去重 字数 markdown' },
+    { group: '本地零上传工具', title: '小红书与朋友圈金句卡片生成器', sub: '把摘录或 AI 总结一键转成 3:4 / 1:1 高清无水印 PNG', url: '/tools/text-card/', kw: '小红书 朋友圈 金句 卡片 海报 长图 3:4' },
+    { group: '本地零上传工具', title: '12 场景交互式 AI 提示词工坊', sub: '文章精读、周报润色、简历 STAR、代码排错结构化提问', url: '/tools/ai-prompts/', kw: 'ai 提示词 prompt 周报 简历 翻译 sql excel' },
+    { group: '本地零上传工具', title: '复利储蓄与房贷双模式计算器', sub: '定投逐年收益表，等额本息与等额本金省息同屏对比', url: '/tools/calculator/', kw: '复利 定投 房贷 等额本息 等额本金 利息 理财' },
+    { group: '本地零上传工具', title: '在线文本差异对比（Diff）', sub: '合同条款、论文修改稿与代码逐行绿增红删对比', url: '/tools/text-diff/', kw: 'diff 对比 差异 合同 论文 代码 找不同' },
+    { group: '本地零上传工具', title: '高清二维码本地生成器', sub: '网址、中文与 Wi-Fi 纯前端编码，导出高清 PNG', url: '/tools/qrcode/', kw: '二维码 qr 扫码 png wifi' },
+    { group: '本地零上传工具', title: '在线配色与 WCAG 对比度检测', sub: 'HEX / RGB / HSL 互转与网页 PPT 可读性评分', url: '/tools/color-picker/', kw: '配色 颜色 hex rgb hsl 对比度 wcag' },
+    { group: '本地零上传工具', title: '番茄钟与今日待办清单', sub: '25/5/15 分钟专注倒计时，带柔和提示音与完成进度', url: '/tools/pomodoro/', kw: '番茄钟 专注 倒计时 待办 todo' },
+    { group: '本地零上传工具', title: 'JSON 格式化 · 时间戳 · 强密码', sub: 'JSON 校验压缩、Unix 时间戳互转与加密级随机密码', url: '/tools/dev-tools/', kw: 'json 格式化 时间戳 unix 随机密码 开发者' },
+    { group: '本地零上传工具', title: '本地多篇 Markdown 灵感本', sub: '输入即自动保存，支持实时预览与导出 .md / .txt', url: '/tools/markdown-note/', kw: '笔记 markdown 灵感本 备忘录 本地保存' },
+    { group: '补贴与免费羊毛百科', title: '2026 全网 106 项国家补贴与免费羊毛总汇', sub: '总价值 ¥137,000+，含每日签到板、分类筛选与战报生成', url: '/deals/', kw: '羊毛 百科 100项 106项 免费 福利 签到' },
+    { group: '补贴与免费羊毛百科', title: '国家补贴、个税退税与公卫福利攻略', sub: '个税 7 项扣除、手机家电 15% 国补、换车 2 万与 65 岁父母免费体检', url: '/deals/china-gov-subsidies/', kw: '国家补贴 国补 个税 退税 家电 手机 换车 考证 技能补贴 父母体检 两癌筛查 婚检 公积金 医保共济' },
+    { group: '补贴与免费羊毛百科', title: '国内隐藏生活与出行羊毛（免知网 / 12306）', sub: '国家数字图书馆免费下知网论文、12306 换高铁、话费积分防清零、微信免提现', url: '/deals/china-life-perks/', kw: '知网 cnki 论文 国家图书馆 12306 高铁 话费 移动 联通 电信 积分 微信提现 西藏 博物馆 飞书' },
+    { group: '补贴与免费羊毛百科', title: '2026 免费大模型 API 额度横向对比', sub: '魔搭每日 2000 次、Gemini、硅基流动、智谱 Flash、Mistral 与 Workers AI', url: '/deals/ai-free-api/', kw: 'api key 免费大模型 gemini 魔搭 modelscope 硅基流动 智谱 deepseek groq openrouter mistral codestral cloudflare' },
+    { group: '补贴与免费羊毛百科', title: 'Twitter/X 爆火 AI 编程零元购全家桶', sub: 'Gemini CLI、Cursor 学生 Pro、Trae、Kiro、OpenCode、R2 与 Supabase', url: '/deals/twitter-dev-stack/', kw: 'cursor trae kiro gemini cli opencode zed v0 bolt cloudflare pages r2 supabase neon vercel' },
+    { group: '补贴与免费羊毛百科', title: '大学生与教师正版软件大礼包', sub: 'GitHub 学生包 Copilot、JetBrains、Notion、Figma、Azure 免卡 $100', url: '/deals/student-perks/', kw: '大学生 学生 教师 教育邮箱 学信网 github copilot jetbrains notion figma canva azure autocad office' },
+    { group: '补贴与免费羊毛百科', title: 'AI 视频 / 生图 / 音乐 / PPT 每日免费积分', sub: '即梦、可灵、海螺、Treblo 无限商用音乐、Suno、Gamma 与 NotebookLM', url: '/deals/ai-media-free/', kw: '视频 生图 音乐 ppt 播客 即梦 可灵 海螺 suno treblo gamma napkin notebooklm 配音' },
+    { group: '补贴与免费羊毛百科', title: '国家级免费名校公开课与电子书库', sub: '国家智慧教育平台、中国大学 MOOC 免费证书、CARSI、Hello 算法与书格', url: '/deals/free-courses-books/', kw: '公开课 网课 考证 电子书 mooc 慕课 学堂在线 carsi 算法 freecodecamp 书格 arxiv' },
+    { group: '补贴与免费羊毛百科', title: '免费商用素材与大牌软件开源平替', sub: '达芬奇剪辑、Photopea 网页 PS、LocalSend 互传、沉浸式翻译与商用字体', url: '/deals/free-alternatives/', kw: '平替 剪辑 达芬奇 ps photopea localsend 翻译 obs 录屏 字体 思源 图库 iconfont' },
+    { group: '补贴与免费羊毛百科', title: '零成本建站与免费云服务器避坑清单', sub: 'Cloudflare Pages 无限流量、Vercel、Oracle 4核24G 与 AWS 免费套餐', url: '/deals/free-cloud-hosting/', kw: '建站 服务器 vps 云主机 cloudflare vercel oracle 甲骨文 aws 域名' },
+    { group: '实用指南', title: '2026 主流 AI 助手真实场景对比指南', sub: 'DeepSeek、ChatGPT、Claude、Gemini、Kimi 日常组合建议', url: '/guide/ai-tools/', kw: 'ai选型 对比 chatgpt claude deepseek kimi gemini' },
+    { group: '实用指南', title: '身份证电子版安全加防盗水印规范写法', sub: '三要素标准文案、28% 黄金透明度与防裁剪角度说明', url: '/guide/id-card-watermark/', kw: '身份证水印 写法 复印件 防盗指南' },
+    { group: '实用指南', title: 'PDF 复制断行乱码 3 步修复教程', sub: '把论文与电子书断行文本快速还原为整洁段落', url: '/guide/pdf-copy-fix/', kw: 'pdf换行 复制乱码 教程' },
+    { group: '实用指南', title: '网页与公众号配图无损压缩黄金参数', sub: 'WebP + 限宽 1280px + 80% 画质实测对比', url: '/guide/webp-compress/', kw: 'webp指南 图片压缩参数 公众号配图' }
+  ];
 
   var PROMPT_SCENES = [
     {
@@ -333,8 +363,29 @@
     state.activeNoteId = state.notes[0].id;
   }
 
-  // Theme
+  // Theme & Header Navigation Polish
   function initTheme() {
+    var header = document.querySelector('.site-header');
+    if (header) {
+      var onScroll = function () {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Highlight active page link in header nav across all subpages
+    var curPath = window.location.pathname || '/';
+    document.querySelectorAll('.site-nav a').forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return;
+      if (href === '/' && curPath === '/') {
+        link.setAttribute('aria-current', 'page');
+      } else if (href !== '/' && curPath.indexOf(href) === 0) {
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+
     var btn = $('themeToggle');
     if (!btn) return;
     btn.addEventListener('click', function () {
@@ -357,7 +408,7 @@
     el.textContent = dateText + ' · 待办 ' + pending + ' 项 · 专注 ' + state.pomo.count + ' 个番茄';
   }
 
-  // Aggregate Search
+  // Aggregate Search + Omnibox Quick Results
   function initSearch() {
     var form = $('globalSearchForm');
     if (!form) return;
@@ -365,6 +416,56 @@
     var input = $('globalSearchInput');
     var submitBtn = $('searchSubmitBtn');
     var clearBtn = $('clearSearchBtn');
+    var kbdHint = $('searchKbdHint');
+    var resultsPanel = $('quickSearchResults');
+
+    function renderQuickResults(rawQuery) {
+      if (!resultsPanel) return;
+      var q = (rawQuery || '').trim().toLowerCase();
+      if (!q || state.engine !== 'local') {
+        resultsPanel.hidden = true;
+        resultsPanel.innerHTML = '';
+        return;
+      }
+
+      var tokens = q.split(/\s+/).filter(Boolean);
+      var matched = SITE_OMNI_INDEX.map(function (item) {
+        var tLow = item.title.toLowerCase();
+        var sLow = item.sub.toLowerCase();
+        var kLow = (item.kw + ' ' + item.group).toLowerCase();
+        var hay = tLow + ' ' + sLow + ' ' + kLow;
+        if (!tokens.every(function (tk) { return hay.indexOf(tk) !== -1; })) return null;
+        var score = 0;
+        tokens.forEach(function (tk) {
+          if (tLow.indexOf(tk) !== -1) score += 10;
+          if (sLow.indexOf(tk) !== -1) score += 4;
+          if (kLow.indexOf(tk) !== -1) score += 1;
+        });
+        return { item: item, score: score };
+      }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 8).map(function (x) { return x.item; });
+
+      var html = '';
+      if (matched.length > 0) {
+        html += '<div class="search-group-label">站内工具与专题直达（匹配 ' + matched.length + ' 项）</div>';
+        html += '<ul class="search-hit-list">' + matched.map(function (m, idx) {
+          return '<li><a class="search-hit-link' + (idx === 0 ? ' is-active' : '') + '" href="' + escapeHtml(m.url) + '">' +
+            '<span class="search-hit-main">' +
+              '<span class="search-hit-title">' + escapeHtml(m.title) + '</span>' +
+              '<span class="search-hit-sub">' + escapeHtml(m.sub) + '</span>' +
+            '</span>' +
+            '<span class="search-hit-tag">' + (m.group === '本地零上传工具' ? '打开工具 ↗' : '查看专题 ↗') + '</span>' +
+          '</a></li>';
+        }).join('') + '</ul>';
+      }
+
+      html += '<div class="action-bar" style="padding:4px 6px 0;">' +
+        '<span class="helper-text">下方书签与灵感本已同步按「' + escapeHtml(rawQuery.trim()) + '」过滤</span>' +
+        '<a class="text-btn" href="/deals/?q=' + encodeURIComponent(rawQuery.trim()) + '">在 106 项补贴羊毛百科中全文搜「' + escapeHtml(rawQuery.trim()) + '」↗</a>' +
+      '</div>';
+
+      resultsPanel.innerHTML = html;
+      resultsPanel.hidden = false;
+    }
 
     function setEngine(engineKey) {
       state.engine = engineKey;
@@ -380,10 +481,12 @@
         state.query = input.value.trim().toLowerCase();
         renderBookmarks();
         renderNoteList();
+        renderQuickResults(input.value);
       } else {
         state.query = '';
         renderBookmarks();
         renderNoteList();
+        renderQuickResults('');
       }
     }
 
@@ -395,11 +498,14 @@
     });
 
     input.addEventListener('input', function () {
-      clearBtn.hidden = input.value.length === 0;
+      var hasVal = input.value.length > 0;
+      clearBtn.hidden = !hasVal;
+      if (kbdHint) kbdHint.hidden = hasVal;
       if (state.engine === 'local') {
         state.query = input.value.trim().toLowerCase();
         renderBookmarks();
         renderNoteList();
+        renderQuickResults(input.value);
       }
     });
 
@@ -409,15 +515,26 @@
         var keys = Object.keys(SEARCH_ENGINES);
         var nextIdx = (keys.indexOf(state.engine) + 1) % keys.length;
         setEngine(keys[nextIdx]);
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (input.value) {
+          e.preventDefault();
+          clearBtn.click();
+        } else {
+          input.blur();
+        }
       }
     });
 
     clearBtn.addEventListener('click', function () {
       input.value = '';
       clearBtn.hidden = true;
+      if (kbdHint) kbdHint.hidden = false;
       state.query = '';
       renderBookmarks();
       renderNoteList();
+      renderQuickResults('');
       input.focus();
     });
 
@@ -425,10 +542,16 @@
       e.preventDefault();
       var q = input.value.trim();
       if (state.engine === 'local') {
-        state.query = q.toLowerCase();
-        renderBookmarks();
-        renderNoteList();
-        if (q) $('bookmarks').scrollIntoView({ behavior: 'smooth' });
+        if (!q) {
+          input.focus();
+          return;
+        }
+        var firstHit = resultsPanel && resultsPanel.querySelector('.search-hit-link');
+        if (firstHit) {
+          window.location.href = firstHit.getAttribute('href');
+          return;
+        }
+        window.location.href = '/deals/?q=' + encodeURIComponent(q);
         return;
       }
       if (!q) {
@@ -440,8 +563,14 @@
       window.open(target, '_blank', 'noopener,noreferrer');
     });
 
-    // Global keyboard shortcut: '/' focuses search
+    // Global keyboard shortcuts: '/' or Ctrl/Cmd+K focuses search
     document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        input.focus();
+        input.select();
+        return;
+      }
       if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var tag = document.activeElement && document.activeElement.tagName;
         if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
@@ -1353,17 +1482,19 @@
     if ($('footerBackupBtn')) $('footerBackupBtn').addEventListener('click', openBackup);
 
     if ($('exportAllDataBtn')) $('exportAllDataBtn').addEventListener('click', function () {
+      var claimedDeals = loadJson('zjzy_deals_claimed_v3', []);
       var payload = {
         app: 'zjzy.loc.cc',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         bookmarks: state.bookmarks,
         todos: state.todos,
         pomo: state.pomo,
-        notes: state.notes
+        notes: state.notes,
+        dealsClaimed: claimedDeals
       };
       downloadFile('zjzy-backup-' + formatDateKey() + '.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
-      showToast('已导出全量 JSON 备份');
+      showToast('已导出全量 JSON 备份（含书签、待办、笔记与羊毛勾选记录）');
     });
 
     if ($('importAllDataInput')) $('importAllDataInput').addEventListener('change', function (e) {
@@ -1388,6 +1519,9 @@
             saveJson(STORAGE_KEYS.notes, state.notes);
             loadActiveNote();
             renderNoteList();
+          }
+          if (Array.isArray(data.dealsClaimed)) {
+            saveJson('zjzy_deals_claimed_v3', data.dealsClaimed);
           }
           $('backupDialog').close();
           showToast('备份已成功导入恢复');

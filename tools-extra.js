@@ -85,6 +85,7 @@
     var listEl = rootEl.querySelector('[data-img-list]');
     var summaryEl = rootEl.querySelector('[data-img-summary]');
     var clearBtn = rootEl.querySelector('[data-img-clear]');
+    var downloadAllBtn = rootEl.querySelector('[data-img-download-all]');
 
     var sourceFiles = [];
     var results = [];
@@ -97,11 +98,13 @@
     function renderList() {
       listEl.innerHTML = '';
       if (results.length === 0) {
-        summaryEl.textContent = '支持批量拖入 JPG / PNG / WebP，纯本地浏览器压缩，图片绝不上传服务器。';
+        summaryEl.textContent = '支持批量拖入或 Ctrl+V 粘贴 JPG / PNG / WebP，纯本地浏览器压缩，图片绝不上传服务器。';
         if (clearBtn) clearBtn.hidden = true;
+        if (downloadAllBtn) downloadAllBtn.hidden = true;
         return;
       }
       if (clearBtn) clearBtn.hidden = false;
+      if (downloadAllBtn) downloadAllBtn.hidden = results.length < 2;
       var totalOrig = 0;
       var totalNew = 0;
       results.forEach(function (r, idx) {
@@ -190,6 +193,42 @@
         renderList();
       });
     }
+
+    if (downloadAllBtn) {
+      downloadAllBtn.addEventListener('click', function () {
+        results.forEach(function (r, idx) {
+          setTimeout(function () {
+            var a = document.createElement('a');
+            a.href = r.url;
+            a.download = r.name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }, idx * 140);
+        });
+        if (notify) notify('已触发全部 ' + results.length + ' 张压缩图片下载');
+      });
+    }
+
+    // Support Ctrl+V / Cmd+V clipboard screenshot paste when compressor panel is visible
+    document.addEventListener('paste', function (e) {
+      if (rootEl.hidden || rootEl.offsetParent === null) return;
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      var items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      var pasted = [];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf('image/') === 0) {
+          var f = items[i].getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length > 0) {
+        e.preventDefault();
+        addFiles(pasted);
+      }
+    });
   }
 
   global.ZizaiExtra = {

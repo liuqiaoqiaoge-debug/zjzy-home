@@ -64,6 +64,22 @@
       $('outTradeIn').textContent = fmt(tradeInTotal);
       $('outSkillAndHealth').textContent = fmt(skillCash + elderCheckup);
       $('outGrandSubsidy').textContent = fmt(grandTotal);
+
+      var segTax = $('segTax');
+      var segTrade = $('segTrade');
+      var segCash = $('segCash');
+      if (segTax && segTrade && segCash) {
+        var denom = grandTotal > 0 ? grandTotal : 1;
+        var pTax = grandTotal > 0 ? Math.round((estTaxSaved / denom) * 100) : 34;
+        var pTrade = grandTotal > 0 ? Math.round((tradeInTotal / denom) * 100) : 33;
+        var pCash = grandTotal > 0 ? Math.max(0, 100 - pTax - pTrade) : 33;
+        segTax.style.width = pTax + '%';
+        segTrade.style.width = pTrade + '%';
+        segCash.style.width = pCash + '%';
+        if ($('pctTax')) $('pctTax').textContent = pTax + '%';
+        if ($('pctTrade')) $('pctTrade').textContent = pTrade + '%';
+        if ($('pctCash')) $('pctCash').textContent = pCash + '%';
+      }
     }
 
     root.querySelectorAll('input, select').forEach(function (el) {

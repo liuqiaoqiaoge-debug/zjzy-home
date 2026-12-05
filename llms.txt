@@ -1,20 +1,20 @@
 ﻿# 自在小站 (zjzy.loc.cc)
 
-> 2026 全网 100 项国家真金白银补贴与官方免费羊毛百科 + 国补退税自测计算器 + 13 款纯本地零上传神器。
+> 2026 全网 106 项国家真金白银补贴与官方免费羊毛百科（总价值 ¥140,500+）+ 国补退税自测计算器 + 13 款纯本地零上传神器。
 
 ## 核心入口
-- [自在小站首页](https://zjzy.loc.cc/): 100 项补贴羊毛精选、国补退税测算、聚合搜索、自定义书签、纯本地工具箱、12 场景 AI 提示词工坊与 Markdown 灵感本。
+- [自在小站首页](https://zjzy.loc.cc/): 全站即时检索面板、106 项补贴羊毛精选、每日 12:00 合规羊毛动态、国补退税测算、自定义书签、纯本地工具箱、12 场景 AI 提示词工坊与 Markdown 灵感本。
 
-## 2026 全网 100 项国家补贴与免费羊毛专栏（10 个专题页）
-- [2026 全网 100 项国家补贴与官方免费羊毛百科](https://zjzy.loc.cc/deals/): 全网最全 100 项 2026 官方真金白银补贴与免费白嫖百科（总价值 ¥130,000+）：覆盖个税7项退税、家电手机15%国补、考证领2000补贴、国家图书馆免知网、12306换高铁、冬游西藏免票、Cursor学生免费一年Pro、魔搭每日2000次AI、达芬奇免费剪辑等，内置每日重置签到板与战报海报生成。
+## 2026 全网 106 项国家补贴与免费羊毛专栏（10 个专题页）
+- [2026 全网 106 项国家补贴与官方免费羊毛百科](https://zjzy.loc.cc/deals/): 全网 106 项 2026 官方真金白银补贴与免费白嫖百科（总价值 ¥140,500+）：覆盖个税7项退税（含12月年度确认提醒）、家电手机15%国补、考证领2000补贴、国家图书馆免知网、12306换高铁、Google Gemini CLI、Cursor学生免费一年Pro、魔搭每日2000次AI、Mistral Codestral、Cloudflare Workers AI、达芬奇免费剪辑等，内置每日重置签到板、金额排序与战报海报生成。
 - [2026 国家补贴与退税申领全攻略](https://zjzy.loc.cc/deals/china-gov-subsidies/): 把国家发给普通人的真金白银红利领到位：详解 2026 个税 7 项专项附加扣除、家电数码与汽车以旧换新国补、人社失业保险技能提升现金补贴、公积金租房按月提取及 65 岁父母社区免费体检办理流程。
 - [国家级免费公开课与考证电子书库](https://zjzy.loc.cc/deals/free-courses-books/): 别再花几千块买注水网课！盘点教育部国家智慧教育公共服务平台、中国大学MOOC免费电子证书、清华学堂在线、国家开放大学终身教育、freeCodeCamp编程认证、Hello算法与书格古籍馆。
-- [2026 免费 AI API 额度大全](https://zjzy.loc.cc/deals/ai-free-api/): 2026 最新免费大模型 API 羊毛实测对比：覆盖 Google AI Studio (Gemini)、硅基流动、智谱 GLM-Flash、DeepSeek、火山引擎、阿里云百炼、Groq 与 OpenRouter，附 OpenAI 兼容一键切换代码与 429 限流避坑。
+- [2026 免费 AI API 额度大全](https://zjzy.loc.cc/deals/ai-free-api/): 2026 最新免费大模型 API 羊毛实测对比：覆盖魔搭社区每日 2000 次、Google AI Studio (Gemini)、硅基流动、智谱 GLM-Flash、DeepSeek、Mistral Codestral、Cloudflare Workers AI、NVIDIA NIM、Groq 与 OpenRouter，附 OpenAI 兼容一键切换代码与 429 限流避坑。
 - [2026 零成本建站与免费云清单](https://zjzy.loc.cc/deals/free-cloud-hosting/): 不用花钱买服务器也能做出高速全球访问的网站：全面拆解 Cloudflare Pages 无限流量、Vercel、Netlify、GitHub Pages、Oracle Cloud 4核24G 永久免费云主机与 AWS 免费套餐，附防反薅账单避坑指南。
 - [2026 大学生与开发者正版羊毛](https://zjzy.loc.cc/deals/student-perks/): 在校大学生别浪费学生身份！一文领全 GitHub Student Developer Pack（含 Copilot 免费）、JetBrains 全家桶、Notion Plus、Figma Pro、Canva 教育版与国内大厂云工开物福利，附学信网认证避坑指南。
 - [免费商用素材与大牌软件平替](https://zjzy.loc.cc/deals/free-alternatives/): 告别动辄上千元的软件年费和字体图片版权坑！精选 Photopea 网页版 PS、Inkscape、ShareX、HandBrake、LibreOffice、Unsplash/Pexels 无版权图库、猫啃网/Google Fonts 免费商用字体与阿里 Iconfont。
 - [中国国内 10 项隐藏生活与学术羊毛](https://zjzy.loc.cc/deals/china-life-perks/): 人人都能直接领、零门槛免梯子的国内官方隐藏福利：国家数字图书馆免费下载知网论文、12306 最高 15 倍积分换免费高铁票、移动联通电信防清零兑话费口令、微信免费提现新通路、医保家庭共济与飞书免费神器。
-- [Twitter/X 爆火 AI 编程零元购全家桶](https://zjzy.loc.cc/deals/twitter-dev-stack/): 同步 Twitter/X 独立开发者圈 2026 最火的 0 成本 AI 全栈白嫖闭环：用 Trae/Kiro 搭配魔搭社区每天 2000 次免费 API 写代码，再用 Cloudflare Pages/R2 + Supabase Auth + Neon Postgres 免费上线运营。
+- [Twitter/X 爆火 AI 编程零元购全家桶](https://zjzy.loc.cc/deals/twitter-dev-stack/): 同步 Twitter/X 独立开发者圈 2026 最火的 0 成本 AI 全栈白嫖闭环：用 Google Gemini CLI / OpenCode / Trae / Kiro / Zed 搭配魔搭社区每天 2000 次免费 API 写代码，再用 Cloudflare Pages/R2 + Supabase Auth + Neon Postgres 免费上线运营。
 - [AI 视频/生图/音乐每日白嫖积分大全](https://zjzy.loc.cc/deals/ai-media-free/): 做短视频、自媒体和播客不想充一堆会员？盘点 2026 最全每日/每月免费重置 AI 创作积分：即梦 AI、可灵 Kling、海螺、PixVerse 每日 30 积分、Treblo 无上限免费商用 AI 音乐、Suno、Leonardo AI 与 NotebookLM。
 
 ## 13 个免费纯本地零上传工具专题页

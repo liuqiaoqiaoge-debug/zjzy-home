@@ -37,3 +37,19 @@
   - 扩充常见问题至 5 项（新增「手机证件照超 2MB 如何本地压缩」与「为何斜向平铺优于角落单个水印」），同步更新 `<head>` 中的 `FAQPage` 结构化数据与 `2026-12-05` 示例日期；更新 `sitemap.xml` 中 `/tools/watermark/` 的 `<lastmod>` 为 `2026-12-05`。
 - **质量巡检**：
   - 已校验 `tools/watermark/index.html` 标签闭合、`title`/`meta`/`canonical`、JSON-LD 语法、26 处站内链接与资源路径，以及 `tools-v4.js` 所需全部 DOM ID 完整性；已校验 `styles.css` 括号闭合（319 组）与深浅色变量兼容性。
+
+## 2026-12-05（v11 全站视觉重构、即时检索与年底专题深度升级）
+- **改动文件**：`styles.css`、`index.html`、`app.js`、`deals.js`、`tools-extra.js`、`tools-v4.js`、`subsidy-calc.js`、`sw.js`、`404.html`、`sitemap.xml`、`llms.txt` 及全站 28 个专题/工具/指南 HTML 页面
+- **设计系统与排版重构（遵循 Gemini Frontend Design 规范）**：
+  - 升级深浅色高对比度色彩令牌（浅色冷矿石纸感 `#F5F6F2` + 深松绿 `#1A5640`，深色 `#0F1412` + `#48B386`），确保正文与辅助文字对比度全面优于 WCAG AA（`>6.4:1`）。
+  - 严格锁定三阶正文字号纪律（`--text-h2: 1.375rem`、`--text-body: 0.9375rem`、`--text-sm: 0.8125rem`），彻底消除 `< 13px` 微小字号与零散中间字号；移除非交互胶囊徽章（`.radar-badge`、`.trust-pill`）与嵌套外框感（`.daily-radar`、`.deals-spotlight`、`.tips-callout`），改用纯排版层级与分割线组织信息。
+  - 新增顶部导航滚动景深分离（`.site-header.is-scrolled`）与全站当前页导航高亮（`aria-current="page"`），重构 `404.html` 为带主题切换与四大核心入口的引导恢复页。
+- **全站交互与工具能力升级**：
+  - **首页全局命令检索面板（Omnibox）**：支持 `/` 与 `Ctrl+K` 快捷键唤醒、高频直达热词条、按标题权重排序的跨 13 款工具 + 14 篇专题指南即时跳转下拉框，并与 `/deals/?q=...` 全文搜索无缝打通。
+  - **羊毛百科总汇升级**：支持 URL 参数（`?q=`、`?cat=`、`?tag=`）直达过滤、新增「按估省金额从高到低 / 未领取优先」排序器，以及分类 Tab 数量动态对齐（共 106 项，总估值 `¥140,500+`）。
+  - **效率工具细节增强**：证件防盗水印支持预设模板自动带入当日真实日期与 `Ctrl+V` 剪贴板直接贴图；图片压缩工具支持 `Ctrl+V` 截图粘贴与多图一键批量下载；国补退税计算器新增三段式构成比例可视化进度条；全量 JSON 备份新增 `dealsClaimed` 勾选进度持久化。
+- **今日合规内容更新（`2026-12-05`）**：
+  - 同步首页与 `/deals/` 的「每日最新合规羊毛动态」至 `2026-12-05`：重点提示 **12月1日–31日 2027 年度个税 7 项专项附加扣除确认窗口**、**年底三大运营商话费积分清零口令与 15% 国补三合一实名核验**，并新增收录 **Google Gemini CLI 官方开源终端 Agent**、**Mistral La Plateforme（Codestral 免费补全与实验层 API）** 与 **Zed 极速开源编辑器**。
+- **缓存一致性与工程巡检**：
+  - 统一全站 29 个 HTML 页面资源引用至 `?v=11`，升级 `sw.js` 至 `zjzy-static-v11`（静态资源采用 Stale-While-Revalidate 策略），补齐首页 OpenGraph / Twitter Card / `SearchAction` JSON-LD，同步 `sitemap.xml` 与 `llms.txt`。
+  - 通过自动化脚本校验 29 个 HTML、7 个 JS 语法、JSON-LD 解析、站内链接及 `ego-browser` 桌面（`1366×860`）与移动（`390×844`）双端实测，零报错、零横向溢出。
