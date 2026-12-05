@@ -74,7 +74,7 @@
           "name": "证件防盗水印写什么内容最规范？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "建议写清三要素：「仅供办理 + 具体单位/业务 + 使用，他用无效」，例如「仅供 XX 房产租房签约使用，2026-11-30，他用无效」，同时透明度设在 25%-35%，确保既盖住关键边缘又不影响审核辨认文字。"
+            "text": "建议写清三要素：「仅供办理 + 具体单位/业务 + 使用，他用无效」，例如「仅供 XX 房产租房签约使用，2026-12-05，他用无效」，同时透明度设在 25%-35%，确保既盖住关键边缘又不影响审核辨认文字。"
           }
         },
         {
@@ -83,6 +83,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "工具会严格按照你上传图片的原始像素尺寸渲染 Canvas，不会主动缩小分辨率，并支持无损 PNG 导出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机拍的证件照体积超过 2MB，加完水印怎么压缩？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在导出格式中选择「JPG（体积轻巧）」即可大幅减小文件体积；如果政务或招聘平台仍限制单张 500KB 以内，可先在本站纯本地图片压缩工具按最大宽度 1280px 压缩后再上传。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么建议斜向平铺满屏，而不是只在角落打一个水印？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "角落单个水印极易被直接裁剪或用修图工具擦除；将倾斜角度设为 -25° 至 -35° 并斜向平铺，让文字轻压证件边角、头像边缘与空白处，既能大幅提高盗用篡改成本，又不会遮挡姓名和身份证号导致审核不通过。"
           }
         }
       ]
@@ -100,7 +116,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=7">
+  <link rel="stylesheet" href="/styles.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -157,6 +173,11 @@
         <div class="deck-title-group">
           <h1 id="pageTitle">纯本地证件照与图片防盗水印工具</h1>
           <p class="deck-subtitle">租房、入职、办卡需要发身份证或营业执照电子版？在本地浏览器直接铺满用途水印，照片绝不离开你的设备。</p>
+          <div class="tool-trust-strip" aria-label="隐私与运行保障">
+            <span class="trust-pill">100% 本地 Canvas 处理</span>
+            <span class="trust-pill">断网可用 · 绝不上传</span>
+            <span class="trust-pill">原图分辨率导出</span>
+          </div>
         </div>
         <button type="button" class="btn-subtle" data-share-page>复制推荐链接</button>
       </div>
@@ -165,21 +186,32 @@
     <section class="tool-panel" aria-label="纯本地图片加水印">
       <div class="split-panel">
         <div class="panel-col">
+          <div class="tool-step-head">
+            <span class="tool-step-num" aria-hidden="true">01</span>
+            <span>选择或拖入本地证件照片</span>
+          </div>
           <label class="dropzone" id="wmDropzone">
             <input type="file" id="wmFileInput" accept="image/*" hidden>
             <strong>点击选择身份证 / 照片，或直接拖到这里</strong>
             <span class="helper-text">纯前端 Canvas 本地处理，断网同样可用，绝不上传服务器</span>
           </label>
 
+          <div class="tool-divider" aria-hidden="true"></div>
+
+          <div class="tool-step-head">
+            <span class="tool-step-num" aria-hidden="true">02</span>
+            <span>填写用途文字与调整平铺参数</span>
+          </div>
           <div class="field-group">
             <label class="field-label" for="wmText">水印文字（写明具体用途与日期更安全）</label>
             <input type="text" id="wmText" class="field-input" value="仅供办理 XX 业务使用，他用无效" maxlength="60">
           </div>
 
-          <div class="action-group">
+          <div class="action-group" aria-label="常用防盗水印快捷模板">
             <button type="button" class="btn-subtle" data-wm-preset="仅供租房签约核验使用，他用无效">租房核验</button>
             <button type="button" class="btn-subtle" data-wm-preset="仅供入职实名认证使用，他用无效">入职认证</button>
             <button type="button" class="btn-subtle" data-wm-preset="仅供办理宽带/手机卡使用，他用无效">办卡业务</button>
+            <button type="button" class="btn-subtle" data-wm-preset="仅供办理银行/政务核验使用，他用无效">银行/政务</button>
             <button type="button" class="btn-subtle" data-wm-preset="原创作品 · 禁止未经授权搬运">原创防搬运</button>
           </div>
 
@@ -231,6 +263,27 @@
       </div>
     </section>
 
+    <section class="tips-callout" aria-labelledby="tipsTitle">
+      <div class="tips-callout-head">
+        <h2 id="tipsTitle">防盗又过审：3 个实用细节</h2>
+        <a class="text-btn" href="/guide/id-card-watermark/">阅读完整防盗指南 ↗</a>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 文案写清三要素</strong>
+          <p>写明「仅供 + 具体单位/业务 + 日期 + 他用无效」，例如 <code>仅供 XX 公寓签约，2026-12-05，他用无效</code>，避免笼统写「仅限本人」。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 黄金参数不挡 OCR</strong>
+          <p>透明度设为 <strong>25%–32%</strong>、倾斜 <strong>-25° 至 -35°</strong>、间距 150px 左右，既能压住边缘防裁剪，又不会挡死姓名和号码。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 遇体积超限先压缩</strong>
+          <p>政务或招聘系统常限制单图 500KB–2MB，导出选 JPG 仍超限时，可搭配 <a href="/tools/image-compress/">本地图片压缩工具</a> 离线减重。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="faqTitle">
       <div class="section-head">
         <div>
@@ -245,11 +298,19 @@
         </details>
         <details class="faq-item">
           <summary>证件防盗水印写什么内容最规范？</summary>
-          <p>建议写清三要素：「仅供办理 + 具体单位/业务 + 使用，他用无效」，例如「仅供 XX 房产租房签约使用，2026-11-30，他用无效」，同时透明度设在 25%-35%，确保既盖住关键边缘又不影响审核辨认文字。</p>
+          <p>建议写清三要素：「仅供办理 + 具体单位/业务 + 使用，他用无效」，例如「仅供 XX 房产租房签约使用，2026-12-05，他用无效」，同时透明度设在 25%-35%，确保既盖住关键边缘又不影响审核辨认文字。</p>
         </details>
         <details class="faq-item">
           <summary>支持高清原图导出吗？会被压缩变糊吗？</summary>
           <p>工具会严格按照你上传图片的原始像素尺寸渲染 Canvas，不会主动缩小分辨率，并支持无损 PNG 导出。</p>
+        </details>
+        <details class="faq-item">
+          <summary>手机拍的证件照体积超过 2MB，加完水印怎么压缩？</summary>
+          <p>在导出格式中选择「JPG（体积轻巧）」即可大幅减小文件体积；如果政务或招聘平台仍限制单张 500KB 以内，可先在 <a href="/tools/image-compress/">纯本地图片压缩工具</a> 按最大宽度 1280px 压缩后再上传，全程同样不联网。</p>
+        </details>
+        <details class="faq-item">
+          <summary>为什么建议斜向平铺满屏，而不是只在角落打一个水印？</summary>
+          <p>角落单个水印极易被直接裁剪或用修图工具擦除；将倾斜角度设为 -25° 至 -35° 并斜向平铺，让文字轻压证件边角、头像边缘与空白处，既能大幅提高盗用篡改成本，又不会遮挡姓名和身份证号导致审核不通过。</p>
         </details>
       </div>
     </section>

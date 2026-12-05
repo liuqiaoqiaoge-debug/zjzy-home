@@ -25,3 +25,15 @@
   - 在首页 `index.html` 与总汇页 `deals/index.html` 首次建立 **「每日最新合规羊毛动态」** 板块（`.daily-radar`），适配深浅色主题与移动端单列排布；更新样式版本号至 `/styles.css?v=9` 与 `deals/index.html` 的 `dateModified` 为 `2026-12-02`。
 - **合规与质量巡检**：
   - 逐条复核新增外链均为官方域名且无 `aff/ref` 参数；已验证 `deals.js` 语法及改动页面 HTML 结构完整。
+
+## 2026-12-05（工具页轮换优化）
+- **改动文件**：`styles.css`、`tools/watermark/index.html`、`sitemap.xml`、`OPTIMIZATION_LOG.md`
+- **视觉与层次感优化**：
+  - 升级全局工具容器 `.tool-panel` 与折叠问答 `.faq-item` 的分层阴影与内高光（`--inner-highlight`、`--shadow-card`），并为 `.faq-item` 增设展开态边框高亮及 `+` / `−` 折叠指示标。
+  - 优化 `.dropzone` 拖拽上传区的底色对比与悬停聚焦态光环，提升 `.canvas-stage` 画布舞台的凹陷景深，并在桌面端（`>=861px`）启用粘性吸顶预览，调整左侧参数时无需来回滚动。
+  - 在 `tools/watermark/index.html` 引入隐私保障标签条（`.tool-trust-strip`）、分步序号标题（`.tool-step-head`）与三栏实用细节卡片（`.tips-callout`，移动端 `<=860px` 自动单列排布），同步更新样式引用至 `/styles.css?v=10`。
+- **内容更新**：
+  - 在 `tools/watermark/index.html` 补充「银行/政务」常用防盗水印快捷模板（沿用 `data-wm-preset` 交互），新增「防盗又过审：3 个实用细节」提示区并联动 `/guide/id-card-watermark/` 与 `/tools/image-compress/`。
+  - 扩充常见问题至 5 项（新增「手机证件照超 2MB 如何本地压缩」与「为何斜向平铺优于角落单个水印」），同步更新 `<head>` 中的 `FAQPage` 结构化数据与 `2026-12-05` 示例日期；更新 `sitemap.xml` 中 `/tools/watermark/` 的 `<lastmod>` 为 `2026-12-05`。
+- **质量巡检**：
+  - 已校验 `tools/watermark/index.html` 标签闭合、`title`/`meta`/`canonical`、JSON-LD 语法、26 处站内链接与资源路径，以及 `tools-v4.js` 所需全部 DOM ID 完整性；已校验 `styles.css` 括号闭合（319 组）与深浅色变量兼容性。
