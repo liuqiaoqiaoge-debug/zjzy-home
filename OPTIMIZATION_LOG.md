@@ -73,3 +73,18 @@
   - 书签区整体收入雾蓝工作区底板，每张站点卡片配备专属品牌色顶条、实心品牌色双字徽标与柔和渐变底色，点击卡片任意空白处即可直接打开目标网站。
   - 默认 16 站点全面面向国内高频直连场景：内置 DeepSeek、豆包、Kimi、腾讯元宝、通义千问、飞书文档、语雀、可画 Canva、即梦 AI、魔搭社区、稀土掘金、哔哩哔哩、微信读书、国家数字图书馆，同时保留 GitHub 与 ChatGPT（自动保留用户此前手动新增的自定义书签）；提示词工坊快捷 AI 入口与顶部搜索引擎顺序同步优先国内直连。
   - 统一全站 29 个 HTML 页面版本至 `?v=13` 并升级 `sw.js` 至 `zjzy-static-v13`。
+
+
+## 2026-12-06（指南页轮换、每日动态同步与全站 v16 缓存对齐）
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`guide/ai-tools/index.html`、`sw.js`、`sitemap.xml`、`llms.txt`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=16`）
+- **每日合规羊毛动态同步（`2026-12-06`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-06`，校准年底窗口倒计时提醒（距 12 月 31 日个税专项附加扣除确认与运营商话费积分/15% 国补收官余 25 天），并更新 `deals/index.html` 的 `dateModified` 为 `2026-12-06`。
+  - 保持零盗版、零返佣链接，所有外链均指向官方 App 说明、GitHub 官方仓库（`google-gemini/gemini-cli`）与官方开发者控制台（`console.mistral.ai`）。
+- **轮换页面与视觉层次感优化（`guide/ai-tools/` + `styles.css`）**：
+  - **三阶字号与反胶囊纪律修复**：将 `styles.css` 中 `.tax-opt-badge` 的 `0.75rem` 非合规小字号与 `999px` 非交互胶囊外框修正为 `var(--text-sm)`（`0.8125rem`）纯排版色差标识，杜绝 `< 0.8125rem` 字号与 `transition: all`。
+  - **指南页信息层级与移动端适配**：在 `guide/ai-tools/index.html` 首屏下方新增「30 秒选型结论速查」三栏指标条，补充国内直连（DeepSeek / Kimi / 豆包）与免费开源编程（Gemini CLI / Kiro + 魔搭每日 2000 次 API）组合对比，更新 `dateModified` 为 `2026-12-06`；同时升级 `.compare-table-wrap` 与 `.article-body` 的分层阴影与段落分隔留白，并在 `<=720px` 移动端启用对比表首列粘性固定（`position: sticky; left: 0`），横滑对比不丢行名。
+- **全站工具数、缓存与索引同步**：
+  - 对齐 `index.html`（标题/描述/检索占位符/AI 参谋文案）与 `llms.txt` 中纯本地离线工具总数（由 `13` 同步为 `15`，在 `llms.txt` 补录 `/tools/id-photo/` 与 `/tools/pdf-merge/`）。
+  - 统一全站 31 个活跃 HTML 页面的样式表版本至 `/styles.css?v=16`，升级 `sw.js` 为 `zjzy-static-v16`，并同步更新 `sitemap.xml` 中 `/`、`/deals/`、`/guide/ai-tools/` 的 `<lastmod>` 为 `2026-12-06`。
+- **质量巡检**：
+  - 脚本实测通过全部 31 个 HTML 标签闭合校验、27 段 JSON-LD 解析、10 个 JS 文件 `node --check` 语法校验、460 处站内路径引用、553 组 CSS 括号闭合及 30 条 `sitemap.xml` URL 完整性校验，零报错。

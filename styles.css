@@ -1849,6 +1849,7 @@ input[type="range"] {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
+  box-shadow: var(--inner-highlight), var(--shadow-card);
 }
 
 .compare-table {
@@ -1860,19 +1861,48 @@ input[type="range"] {
 
 .compare-table th,
 .compare-table td {
-  padding: 13px 14px;
+  padding: 14px 16px;
   text-align: left;
+  line-height: 1.6;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 
 .compare-table th {
   font-weight: 700;
-  background: var(--surface-subtle);
+  color: var(--ink);
+  background: var(--surface-tinted);
+}
+
+.compare-table tbody tr {
+  transition: background-color 150ms var(--ease);
+}
+
+.compare-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
 }
 
 .compare-table tr:last-child td {
   border-bottom: none;
+}
+
+@media (max-width: 720px) {
+  .compare-table th:first-child,
+  .compare-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: 2px 0 8px rgba(10, 19, 43, 0.06);
+  }
+
+  .compare-table th:first-child {
+    background: var(--surface-tinted);
+  }
+
+  .compare-table tbody tr:hover td:first-child {
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  }
 }
 
 /* v4 Tools: Watermark, Share Card, Calculator, Diff, Color */
@@ -2176,7 +2206,8 @@ input[type="range"] {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: var(--inner-highlight), var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -2185,12 +2216,21 @@ input[type="range"] {
 .article-body h2 {
   font-size: var(--text-h2);
   margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.article-body h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
 .article-body p,
 .article-body li {
   max-width: 68ch;
   color: var(--ink);
+  line-height: 1.75;
 }
 
 .article-body ul,
@@ -2199,7 +2239,7 @@ input[type="range"] {
   padding-left: 1.4em;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 @media (max-width: 640px) {
@@ -3556,22 +3596,17 @@ input[type="range"] {
 }
 
 .tax-opt-badge {
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--signal-ok-soft);
   color: var(--signal-ok);
   white-space: nowrap;
 }
 
 .tax-opt-item.is-warn .tax-opt-badge {
-  background: rgba(217, 119, 6, 0.14);
   color: #B45309;
 }
 
 .tax-opt-item.is-info .tax-opt-badge {
-  background: var(--accent-soft);
   color: var(--accent);
 }
 

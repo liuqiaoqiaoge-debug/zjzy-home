@@ -1,6 +1,6 @@
 ﻿# 自在小站 (zjzy.loc.cc)
 
-> 2026 全网 106 项国家真金白银补贴与官方免费羊毛百科（总价值 ¥140,500+）+ 国补退税自测计算器 + 13 款纯本地零上传神器。
+> 2026 全网 106 项国家真金白银补贴与官方免费羊毛百科（总价值 ¥140,500+）+ 国补退税自测计算器 + 15 款纯本地零上传神器。
 
 ## 核心入口
 - [自在小站首页](https://zjzy.loc.cc/): 全站即时检索面板、106 项补贴羊毛精选、每日 12:00 合规羊毛动态、国补退税测算、自定义书签、纯本地工具箱、12 场景 AI 提示词工坊与 Markdown 灵感本。
@@ -17,8 +17,10 @@
 - [Twitter/X 爆火 AI 编程零元购全家桶](https://zjzy.loc.cc/deals/twitter-dev-stack/): 同步 Twitter/X 独立开发者圈 2026 最火的 0 成本 AI 全栈白嫖闭环：用 Google Gemini CLI / OpenCode / Trae / Kiro / Zed 搭配魔搭社区每天 2000 次免费 API 写代码，再用 Cloudflare Pages/R2 + Supabase Auth + Neon Postgres 免费上线运营。
 - [AI 视频/生图/音乐每日白嫖积分大全](https://zjzy.loc.cc/deals/ai-media-free/): 做短视频、自媒体和播客不想充一堆会员？盘点 2026 最全每日/每月免费重置 AI 创作积分：即梦 AI、可灵 Kling、海螺、PixVerse 每日 30 积分、Treblo 无上限免费商用 AI 音乐、Suno、Leonardo AI 与 NotebookLM。
 
-## 13 个免费纯本地零上传工具专题页
+## 15 个免费纯本地零上传工具专题页
 - [2026 国补与个税退税自测计算器](https://zjzy.loc.cc/tools/subsidy-calc/): 免费免登录的 2026 国家补贴与个税退税自测计算器：勾选租房/首套房贷/赡养老人/子女婴幼儿/继续教育考证，搭配手机平板家电 15% 以旧换新国补、汽车置换补贴与人社考证技能补贴，3 秒算出今年预计可省可领总额。
+- [纯本地证件照裁剪与一键换底色](https://zjzy.loc.cc/tools/id-photo/): 支持一寸、小二寸、大二寸、考公与社保标准像素裁剪，边缘智能换白底/蓝底/红底，100% 在浏览器离线完成，绝不上传人脸隐私。
+- [纯本地多图合拼转 PDF 工具](https://zjzy.loc.cc/tools/pdf-merge/): 把多张 JPG/PNG/WebP 照片、发票、合同或身份证正反面拖拽排序、旋转并一键合拼成标准 A4 多页 PDF，100% 离线零上传。
 - [图片压缩转换](https://zjzy.loc.cc/tools/image-compress/): 免费批量在线图片压缩与格式转换工具，支持把 JPG、PNG 转为体积更小的 WebP 或限制最大宽度。100% 在本地浏览器完成，不上传服务器、无水印、不限次数。
 - [PDF 断行合并与文本清洗](https://zjzy.loc.cc/tools/text-cleaner/): 一键修复从 PDF、论文、网页复制出来的乱序断行，支持清理多余空行、按行去重、去除 Markdown 符号、全角转半角及中英字数与阅读时长实时统计。
 - [AI 提示词工坊](https://zjzy.loc.cc/tools/ai-prompts/): 覆盖文章精读、视频字幕提纲、会议纪要、周报润色、简历 STAR、小红书改写、代码排错、Excel/SQL 公式等 12 个高频场景，按输出结构与深度一键生成高质量提示词并支持分享配置。
