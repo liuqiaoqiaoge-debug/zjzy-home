@@ -212,7 +212,10 @@
     var authorEl = $('cardAuthorInput');
     var ratioEl = $('cardRatio');
     var themeEl = $('cardTheme');
+    var fontSizeEl = $('cardFontSize');
+    var fontSizeValEl = $('cardFontSizeVal');
     var badgeCheck = $('cardShowBrand');
+    var copyImgBtn = $('cardCopyImgBtn');
     var downloadBtn = $('cardDownloadBtn');
 
     var THEMES = {
@@ -314,7 +317,9 @@
       }
 
       var bodyText = (bodyEl.value || '').trim();
-      var bodySize = ratioEl.value === '16:9' ? 30 : 35;
+      var baseBodySize = fontSizeEl ? (Number(fontSizeEl.value) || 35) : 35;
+      if (fontSizeValEl) fontSizeValEl.textContent = baseBodySize + 'px';
+      var bodySize = ratioEl.value === '16:9' ? Math.max(22, baseBodySize - 4) : baseBodySize;
       var bodyFont = '400 ' + bodySize + 'px "PingFang SC","Microsoft YaHei",sans-serif';
       var lineH = Math.round(bodySize * 1.65);
       var footerReserve = 100;
@@ -356,10 +361,26 @@
       ctx.textAlign = 'left';
     }
 
-    [titleEl, bodyEl, authorEl, ratioEl, themeEl, badgeCheck].forEach(function (el) {
+    [titleEl, bodyEl, authorEl, ratioEl, themeEl, fontSizeEl, badgeCheck].filter(Boolean).forEach(function (el) {
       el.addEventListener('input', renderCard);
       el.addEventListener('change', renderCard);
     });
+
+    if (copyImgBtn) {
+      copyImgBtn.addEventListener('click', function () {
+        renderCard();
+        if (!navigator.clipboard || !window.ClipboardItem) {
+          showToast('当前浏览器不支持直接复制图片，请点「下载高清 PNG」');
+          return;
+        }
+        canvas.toBlob(function (blob) {
+          if (!blob) return;
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+            .then(function () { showToast('已复制高清卡片图片，可直接 Ctrl+V 粘贴到微信/小红书'); })
+            .catch(function () { showToast('复制图片被浏览器拦截，请改点「下载高清 PNG」'); });
+        }, 'image/png');
+      });
+    }
 
     downloadBtn.addEventListener('click', function () {
       renderCard();
@@ -421,25 +442,45 @@
     });
     calcCompound();
 
-    function calcMortgage() {
-      var loanWan = Math.max(1, Number($('mgAmount').value) || 100);
-      var principal = loanWan * 10000;
-      var years = Math.min(40, Math.max(1, Number($('mgYears').value) || 30));
-      var annualRate = Math.max(0.1, Number($('mgRate').value) || 3.1) / 100;
-      var months = years * 12;
+    function calcSingleLoan(principal, months, annualRate) {
+      if (principal <= 0) return { monthlyEq: 0, interestEq: 0, firstMonthEp: 0, monthlyDrop: 0, interestEp: 0 };
       var r = annualRate / 12;
-
-      // Equal payment (等额本息)
-      var pow = Math.pow(1 + r, months);
-      var monthlyEq = (principal * r * pow) / (pow - 1);
-      var totalEq = monthlyEq * months;
-      var interestEq = totalEq - principal;
-
-      // Equal principal (等额本金)
+      var monthlyEq, interestEq;
+      if (r === 0) {
+        monthlyEq = principal / months;
+        interestEq = 0;
+      } else {
+        var pow = Math.pow(1 + r, months);
+        monthlyEq = (principal * r * pow) / (pow - 1);
+        interestEq = monthlyEq * months - principal;
+      }
       var monthlyPrin = principal / months;
       var firstMonthEp = monthlyPrin + principal * r;
       var monthlyDrop = monthlyPrin * r;
       var interestEp = (months + 1) * principal * r / 2;
+      return { monthlyEq: monthlyEq, interestEq: interestEq, firstMonthEp: firstMonthEp, monthlyDrop: monthlyDrop, interestEp: interestEp };
+    }
+
+    function calcMortgage() {
+      var rawLoan = String($('mgAmount').value || '').trim();
+      var loanWan = rawLoan === '' ? 0 : Math.max(0, Number(rawLoan) || 0);
+      var rawFund = $('mgFundAmount') ? String($('mgFundAmount').value || '').trim() : '0';
+      var fundWan = rawFund === '' ? 0 : Math.max(0, Number(rawFund) || 0);
+      var years = Math.min(40, Math.max(1, Number($('mgYears').value) || 30));
+      var rawRate = String($('mgRate').value || '').trim();
+      var annualRate = (rawRate === '' ? 3.1 : Math.max(0, Number(rawRate))) / 100;
+      var rawFundRate = $('mgFundRate') ? String($('mgFundRate').value || '').trim() : '2.6';
+      var fundRate = (rawFundRate === '' ? 2.6 : Math.max(0, Number(rawFundRate))) / 100;
+      var months = years * 12;
+
+      var comm = calcSingleLoan(loanWan * 10000, months, annualRate);
+      var fund = calcSingleLoan(fundWan * 10000, months, fundRate);
+
+      var monthlyEq = comm.monthlyEq + fund.monthlyEq;
+      var interestEq = comm.interestEq + fund.interestEq;
+      var firstMonthEp = comm.firstMonthEp + fund.firstMonthEp;
+      var monthlyDrop = comm.monthlyDrop + fund.monthlyDrop;
+      var interestEp = comm.interestEp + fund.interestEp;
 
       $('mgEqMonth').textContent = fmtMoney(monthlyEq);
       $('mgEqInterest').textContent = fmtMoney(interestEq);
@@ -447,12 +488,77 @@
       $('mgEpDrop').textContent = '每月递减约 ' + fmtMoney(monthlyDrop);
       $('mgEpInterest').textContent = fmtMoney(interestEp);
       $('mgSaveDiff').textContent = fmtMoney(Math.max(0, interestEq - interestEp));
+
+      // Prepayment PK (Shorten Term vs Lower Monthly Payment)
+      if ($('ppRemainWan')) {
+        var remPrin = Math.max(1, Number($('ppRemainWan').value) || 80) * 10000;
+        var remMonths = Math.min(40, Math.max(1, Number($('ppRemainYears').value) || 20)) * 12;
+        var prepay = Math.min(remPrin, Math.max(0, Number($('ppPrepayWan').value) || 0) * 10000);
+        var r = annualRate / 12;
+        var orig = calcSingleLoan(remPrin, remMonths, annualRate);
+        var newPrin = Math.max(0, remPrin - prepay);
+
+        // Option B: Keep term, lower monthly payment
+        var lower = calcSingleLoan(newPrin, remMonths, annualRate);
+        var saveLower = Math.max(0, orig.interestEq - lower.interestEq);
+
+        // Option A: Keep monthly payment, shorten term
+        var saveShort = saveLower;
+        var monthsCut = 0;
+        if (newPrin <= 0) {
+          saveShort = orig.interestEq;
+          monthsCut = remMonths;
+        } else if (r > 0 && orig.monthlyEq > newPrin * r) {
+          var newMonths = Math.ceil(Math.log(orig.monthlyEq / (orig.monthlyEq - newPrin * r)) / Math.log(1 + r));
+          newMonths = Math.min(remMonths, Math.max(1, newMonths));
+          var totalPaidShort = orig.monthlyEq * newMonths;
+          var intShort = Math.max(0, totalPaidShort - newPrin);
+          saveShort = Math.max(0, orig.interestEq - intShort);
+          monthsCut = Math.max(0, remMonths - newMonths);
+        } else if (r === 0) {
+          monthsCut = Math.round(prepay / (orig.monthlyEq || 1));
+          saveShort = 0;
+        }
+
+        $('ppSaveShort').textContent = fmtMoney(saveShort);
+        $('ppMonthsCut').textContent = '可提前约 ' + monthsCut + ' 个月（' + (monthsCut / 12).toFixed(1) + ' 年）还清';
+        $('ppSaveLower').textContent = fmtMoney(saveLower);
+        $('ppNewMonth').textContent = '新月供约 ' + fmtMoney(lower.monthlyEq) + '/月';
+        $('ppExtraDiff').textContent = fmtMoney(Math.max(0, saveShort - saveLower));
+      }
     }
 
-    ['mgAmount', 'mgYears', 'mgRate'].forEach(function (id) {
-      $(id).addEventListener('input', calcMortgage);
+    ['mgAmount', 'mgFundAmount', 'mgYears', 'mgRate', 'mgFundRate', 'ppRemainWan', 'ppRemainYears', 'ppPrepayWan'].forEach(function (id) {
+      if ($(id)) $(id).addEventListener('input', calcMortgage);
     });
     calcMortgage();
+
+    // Real Hourly Wage Calculator
+    function calcHourlyWage() {
+      if (!$('hrMonthlyPay')) return;
+      var pay = Math.max(0, Number($('hrMonthlyPay').value) || 0);
+      var days = Math.max(1, Number($('hrWorkDays').value) || 21.75);
+      var workH = Math.max(0.5, Number($('hrDailyHours').value) || 9);
+      var commuteH = Math.max(0, Number($('hrCommuteHours').value) || 0);
+      var workMonth = days * workH;
+      var commuteMonth = days * commuteH;
+      var totalH = workMonth + commuteMonth;
+      var realWage = totalH > 0 ? pay / totalH : 0;
+      var nomWage = workMonth > 0 ? pay / workMonth : 0;
+      var dailyWage = pay / days;
+
+      $('hrRealWage').textContent = '¥' + realWage.toFixed(1) + '/时';
+      $('hrNominalWage').textContent = '不含通勤时薪 ¥' + nomWage.toFixed(1) + '/时';
+      $('hrTotalHours').textContent = Math.round(totalH) + ' 小时';
+      $('hrCommuteMonth').textContent = '其中通勤占 ' + Math.round(commuteMonth) + ' 小时';
+      $('hrDailyWage').textContent = fmtMoney(dailyWage) + '/天';
+      $('hrPerMin').textContent = '每分钟约 ¥' + (realWage / 60).toFixed(2);
+    }
+
+    ['hrMonthlyPay', 'hrWorkDays', 'hrDailyHours', 'hrCommuteHours'].forEach(function (id) {
+      if ($(id)) $(id).addEventListener('input', calcHourlyWage);
+    });
+    calcHourlyWage();
   }
 
   /* =========================================================
@@ -593,8 +699,16 @@
 
     fgEl.addEventListener('input', updateColor);
     bgEl.addEventListener('input', updateColor);
-    fgHex.addEventListener('change', function () { if (hexToRgb(fgHex.value)) { fgEl.value = fgHex.value; updateColor(); } });
-    bgHex.addEventListener('change', function () { if (hexToRgb(bgHex.value)) { bgEl.value = bgHex.value; updateColor(); } });
+    function normalizeHex6(hex) {
+      var c = (hex || '').replace('#', '').trim();
+      if (c.length === 3 && /^[0-9a-fA-F]{3}$/.test(c)) {
+        c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+      }
+      return /^[0-9a-fA-F]{6}$/.test(c) ? ('#' + c.toUpperCase()) : null;
+    }
+
+    fgHex.addEventListener('change', function () { var h = normalizeHex6(fgHex.value); if (h) { fgEl.value = h; updateColor(); } });
+    bgHex.addEventListener('change', function () { var h = normalizeHex6(bgHex.value); if (h) { bgEl.value = h; updateColor(); } });
 
     document.querySelectorAll('[data-palette-pair]').forEach(function (btn) {
       btn.addEventListener('click', function () {

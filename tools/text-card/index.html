@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=13">
+  <link rel="stylesheet" href="/styles.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -156,9 +156,8 @@
       <div class="deck-head">
         <div class="deck-title-group">
           <h1 id="pageTitle">金句与笔记转高清分享卡片</h1>
-          <p class="deck-subtitle">写好一段读书笔记、干货清单或 AI 总结，挑好比例与配色，3 秒导出适合小红书、朋友圈和公众号的高清卡片图。</p>
+          <p class="deck-subtitle">写好一段读书笔记、干货清单或 AI 总结，挑好比例、字号与配色，3 秒复制或导出适合小红书、朋友圈的高清卡片图。</p>
         </div>
-        <button type="button" class="btn-subtle" data-share-page>复制推荐链接</button>
       </div>
     </section>
 
@@ -204,14 +203,22 @@
                 <option value="amber">暖杏手账（温和文艺）</option>
               </select>
             </div>
-            <div class="field-group checkbox-align">
-              <label><input type="checkbox" id="cardShowBrand" checked> 显示右下角来源角标</label>
+            <div>
+              <label class="field-label" for="cardFontSize">正文字号：<span class="tnum" id="cardFontSizeVal">35px</span></label>
+              <input type="range" id="cardFontSize" min="24" max="48" value="35" step="1" style="width:100%;margin-top:8px;">
             </div>
           </div>
 
+          <div class="checkbox-row" style="margin-top:4px;">
+            <label><input type="checkbox" id="cardShowBrand"> 显示右下角来源角标</label>
+          </div>
+
           <div class="action-bar">
-            <span class="helper-text">纯本地高清渲染，可自由取消角标，完全无强制水印。</span>
-            <button type="button" class="btn-primary" id="cardDownloadBtn">下载高清 PNG</button>
+            <span class="helper-text">纯本地高清渲染，默认纯净无角标。</span>
+            <div class="action-group">
+              <button type="button" class="btn-subtle" id="cardCopyImgBtn">复制图片到剪贴板</button>
+              <button type="button" class="btn-primary" id="cardDownloadBtn">下载高清 PNG</button>
+            </div>
           </div>
         </div>
 
@@ -288,7 +295,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/tools-v4.js?v=13"></script>
+  <script src="/tools-v4.js?v=15"></script>
   <script src="/app.js?v=13"></script>
 </body>
 </html>

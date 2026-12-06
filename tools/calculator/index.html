@@ -100,7 +100,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=13">
+  <link rel="stylesheet" href="/styles.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -155,10 +155,9 @@
       </nav>
       <div class="deck-head">
         <div class="deck-title-group">
-          <h1 id="pageTitle">复利储蓄与房贷双模式计算器</h1>
-          <p class="deck-subtitle">输入本金、利率与年限，实时查看复利增长明细，或同屏对比房贷「等额本息」与「等额本金」到底差多少利息。</p>
+          <h1 id="pageTitle">组合房贷 · 提前还贷 · 复利与真实时薪计算器</h1>
+          <p class="deck-subtitle">支持公积金+商贷组合房贷、提前还贷「缩年限 vs 降月供」省息对比、按月定投复利，以及扣除通勤加班后的打工人真实时薪测算。</p>
         </div>
-        <button type="button" class="btn-subtle" data-share-page>复制推荐链接</button>
       </div>
     </section>
 
@@ -217,28 +216,36 @@
       </div>
     </section>
 
-    <section class="tool-panel" aria-label="房贷月供对比计算器">
+    <section class="tool-panel" aria-label="组合房贷与提前还贷计算器">
       <div class="sub-block-head">
-        <h3>房贷对比：等额本息 vs 等额本金</h3>
-        <span class="helper-text">一目了然对比每月还款压力与总利息差额</span>
+        <h3>组合房贷对比（商贷 + 公积金）&amp; 提前还贷省息</h3>
+        <span class="helper-text">没用公积金把公积金贷款额填 0 即可</span>
       </div>
 
-      <div class="metric-grid-3">
+      <div class="form-grid-2">
         <div>
-          <label class="field-label" for="mgAmount">贷款总额（万元）</label>
-          <input type="number" id="mgAmount" class="field-input tnum" value="100" min="1" step="5">
+          <label class="field-label" for="mgAmount">商业贷款总额（万元）</label>
+          <input type="number" id="mgAmount" class="field-input tnum" value="100" min="0" step="5">
         </div>
         <div>
-          <label class="field-label" for="mgYears">贷款年限（年）</label>
-          <input type="number" id="mgYears" class="field-input tnum" value="30" min="1" max="40">
+          <label class="field-label" for="mgRate">商贷年利率（%）</label>
+          <input type="number" id="mgRate" class="field-input tnum" value="3.1" min="0" max="15" step="0.05">
         </div>
         <div>
-          <label class="field-label" for="mgRate">年利率（%）</label>
-          <input type="number" id="mgRate" class="field-input tnum" value="3.1" min="0.1" max="15" step="0.05">
+          <label class="field-label" for="mgFundAmount">公积金贷款总额（万元，无则填 0）</label>
+          <input type="number" id="mgFundAmount" class="field-input tnum" value="0" min="0" step="5">
+        </div>
+        <div>
+          <label class="field-label" for="mgFundRate">公积金年利率（%，首套常见 2.6%）</label>
+          <input type="number" id="mgFundRate" class="field-input tnum" value="2.6" min="0" max="10" step="0.05">
         </div>
       </div>
+      <div style="margin-top:8px;max-width:220px;">
+        <label class="field-label" for="mgYears">贷款年限（年）</label>
+        <input type="number" id="mgYears" class="field-input tnum" value="30" min="1" max="40">
+      </div>
 
-      <div class="metric-grid-3">
+      <div class="metric-grid-3" style="margin-top:14px;">
         <div class="metric-box">
           <span>等额本息 · 每月固定还款</span>
           <strong class="tnum" id="mgEqMonth">¥0</strong>
@@ -253,6 +260,86 @@
           <span>等额本金比本息少付利息</span>
           <strong class="tnum" id="mgSaveDiff">¥0</strong>
           <span>等额本金总利息 <span class="tnum" id="mgEpInterest">¥0</span></span>
+        </div>
+      </div>
+
+      <div class="sub-block" style="margin-top:18px;padding-top:16px;border-top:1px dashed var(--border);">
+        <div class="sub-block-head">
+          <h3>提前还房贷 PK：缩短年限 vs 减少月供（基于等额本息）</h3>
+          <span class="helper-text">按当前剩余本金与剩余年限直接测算</span>
+        </div>
+        <div class="metric-grid-3">
+          <div>
+            <label class="field-label" for="ppRemainWan">当前剩余本金（万元）</label>
+            <input type="number" id="ppRemainWan" class="field-input tnum" value="80" min="1" step="5">
+          </div>
+          <div>
+            <label class="field-label" for="ppRemainYears">剩余还款年限（年）</label>
+            <input type="number" id="ppRemainYears" class="field-input tnum" value="20" min="1" max="35">
+          </div>
+          <div>
+            <label class="field-label" for="ppPrepayWan">计划一次性提前还（万元）</label>
+            <input type="number" id="ppPrepayWan" class="field-input tnum" value="20" min="1" step="5">
+          </div>
+        </div>
+        <div class="metric-grid-3" style="margin-top:12px;">
+          <div class="metric-box">
+            <span>选「月供不变、缩短年限」省息</span>
+            <strong class="tnum" id="ppSaveShort">¥0</strong>
+            <span class="tnum" id="ppMonthsCut">可提前 0 个月还清</span>
+          </div>
+          <div class="metric-box">
+            <span>选「年限不变、减少月供」省息</span>
+            <strong class="tnum" id="ppSaveLower">¥0</strong>
+            <span class="tnum" id="ppNewMonth">新月供 ¥0/月</span>
+          </div>
+          <div class="metric-box">
+            <span>缩短年限比降月供多省利息</span>
+            <strong class="tnum" id="ppExtraDiff">¥0</strong>
+            <span>月供吃得消优先选「缩短年限」</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel" aria-label="真实时薪与通勤加班折算器">
+      <div class="sub-block-head">
+        <h3>打工人真实时薪测算（扣掉通勤与加班）</h3>
+        <span class="helper-text">看清这份工作每小时真正值多少钱</span>
+      </div>
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label" for="hrMonthlyPay">每月税后到手工资（元）</label>
+          <input type="number" id="hrMonthlyPay" class="field-input tnum" value="10000" min="0" step="500">
+        </div>
+        <div>
+          <label class="field-label" for="hrWorkDays">每月实际出勤天数（天，双休约 21.75）</label>
+          <input type="number" id="hrWorkDays" class="field-input tnum" value="21.75" min="1" max="31" step="0.25">
+        </div>
+        <div>
+          <label class="field-label" for="hrDailyHours">每日工作 + 加班时长（小时）</label>
+          <input type="number" id="hrDailyHours" class="field-input tnum" value="9" min="1" max="20" step="0.5">
+        </div>
+        <div>
+          <label class="field-label" for="hrCommuteHours">每日往返通勤总时长（小时）</label>
+          <input type="number" id="hrCommuteHours" class="field-input tnum" value="1.5" min="0" max="8" step="0.5">
+        </div>
+      </div>
+      <div class="metric-grid-3" style="margin-top:12px;">
+        <div class="metric-box">
+          <span>扣除通勤后的真实时薪</span>
+          <strong class="tnum" id="hrRealWage">¥0/时</strong>
+          <span class="tnum" id="hrNominalWage">表面工时时薪 ¥0/时</span>
+        </div>
+        <div class="metric-box">
+          <span>每月为工作投入总时间</span>
+          <strong class="tnum" id="hrTotalHours">0 小时</strong>
+          <span class="tnum" id="hrCommuteMonth">其中通勤占 0 小时</span>
+        </div>
+        <div class="metric-box">
+          <span>折算日薪 / 分钟价值</span>
+          <strong class="tnum" id="hrDailyWage">¥0/天</strong>
+          <span class="tnum" id="hrPerMin">每分钟约 ¥0.00</span>
         </div>
       </div>
     </section>
@@ -324,7 +411,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/tools-v4.js?v=13"></script>
+  <script src="/tools-v4.js?v=15"></script>
   <script src="/app.js?v=13"></script>
 </body>
 </html>

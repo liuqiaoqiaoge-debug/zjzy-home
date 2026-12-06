@@ -8,9 +8,21 @@
   </url>
   <url>
     <loc>https://zjzy.loc.cc/tools/subsidy-calc/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://zjzy.loc.cc/tools/id-photo/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://zjzy.loc.cc/tools/pdf-merge/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
   </url>
   <url>
     <loc>https://zjzy.loc.cc/tools/image-compress/</loc>

@@ -53,7 +53,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=13">
+  <link rel="stylesheet" href="/styles.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -74,6 +74,7 @@
       </a>
 
       <nav class="site-nav" aria-label="站内导航">
+        <a href="#ai-advisor">AI 参谋</a>
         <a href="/deals/">100项羊毛百科</a>
         <a href="/tools/subsidy-calc/">国补退税测算</a>
         <a href="#bookmarks">常用导航</a>
@@ -122,7 +123,7 @@
             <span class="metric-label">合规羊毛通路</span>
           </div>
           <div class="metric-cell">
-            <strong class="metric-val">13</strong>
+            <strong class="metric-val">15</strong>
             <span class="metric-label">零上传离线神器</span>
           </div>
         </div>
@@ -159,15 +160,15 @@
 
         <div class="search-quick-row" id="searchQuickRow" aria-label="高频功能直达">
           <span>高频直达：</span>
-          <a href="/tools/subsidy-calc/">12月个税退税与国补测算</a>
+          <a href="/tools/subsidy-calc/">2026个税退税精算</a>
           <span aria-hidden="true">·</span>
-          <a href="/tools/watermark/">身份证断网加水印</a>
+          <a href="/tools/id-photo/">证件照换底色</a>
           <span aria-hidden="true">·</span>
-          <a href="/deals/?q=%E7%9F%A5%E7%BD%91">国图免费下知网</a>
+          <a href="/tools/pdf-merge/">多图合拼PDF</a>
           <span aria-hidden="true">·</span>
-          <a href="/deals/ai-free-api/">免费大模型 API</a>
+          <a href="/tools/watermark/">身份证加水印</a>
           <span aria-hidden="true">·</span>
-          <a href="/tools/text-cleaner/">PDF 断行合并</a>
+          <a href="/tools/calculator/">组合房贷与提前还贷</a>
         </div>
 
         <div class="search-results-panel" id="quickSearchResults" hidden aria-live="polite"></div>
@@ -176,6 +177,44 @@
       <div class="deck-meta-bar">
         <span>所有书签、待办、笔记与打卡记录仅存于本机浏览器</span>
         <div class="deck-status" id="todaySummary" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- AI Savings & Tools Advisor (Amazon Bedrock Powered) -->
+    <section class="ai-advisor-section" id="ai-advisor" aria-labelledby="aiAdvisorTitle">
+      <div class="ai-advisor-card" data-glow>
+        <div class="ai-advisor-head">
+          <div>
+            <h2 id="aiAdvisorTitle">AI 省钱与工具参谋</h2>
+            <p class="section-desc">接入 Amazon Bedrock 云端大模型，结合全站 106 项国补羊毛与 13 款本地工具，一句话给你定制最优省钱路径。</p>
+          </div>
+          <div class="ai-advisor-meta">
+            <span class="ai-quota-note" id="aiAdvisorQuota">免登录直用 · 每日免费 20 次</span>
+            <button type="button" class="text-btn" id="aiAdvisorClear" hidden>清空对话</button>
+          </div>
+        </div>
+
+        <div class="ai-chip-row" id="aiAdvisorChips" aria-label="快捷提问示例">
+          <button type="button" class="ai-chip" data-prompt="我打算买一台 4500 元的一级能效空调和一台 3999 元手机，2026 国补怎么领最划算？">买空调+手机怎么叠 15% 国补？</button>
+          <button type="button" class="ai-chip" data-prompt="我是租房上班族且父母满 60 岁，2026 年底个税专项附加扣除怎么填能多退税？">租房+赡养父母个税能退多少？</button>
+          <button type="button" class="ai-chip" data-prompt="推荐几个国内直连、免信用卡、适合日常写代码的免费大模型 API，对比一下额度。">国内免信用卡免费编程 AI API 推荐</button>
+          <button type="button" class="ai-chip" data-prompt="我要把身份证照片加防盗水印并压缩到 2MB 以内上传政务网，怎么安全操作？">证件照怎么安全加水印并压缩？</button>
+        </div>
+
+        <div class="ai-chat-log" id="aiAdvisorLog" hidden aria-live="polite"></div>
+
+        <form class="ai-input-bar" id="aiAdvisorForm">
+          <input
+            type="text"
+            id="aiAdvisorInput"
+            class="ai-input"
+            maxlength="400"
+            autocomplete="off"
+            placeholder="输入你的消费计划、个税情况或想找的免费工具，例如：考软考能领补贴或扣税吗？"
+            aria-label="向 AI 参谋提问"
+          >
+          <button type="submit" class="btn-primary ai-submit" id="aiAdvisorSubmit">提问</button>
+        </form>
       </div>
     </section>
 
@@ -721,13 +760,21 @@
       <div class="section-head">
         <div>
           <h2 id="directoryTitle">独立工具专题与实用指南目录</h2>
-          <p class="section-desc">全部 17 项工具与图文指南均支持独立全屏访问与单页分享</p>
+          <p class="section-desc">全部 19 项工具与图文指南均支持独立全屏访问，纯本地零上传</p>
         </div>
       </div>
 
       <div class="index-ledger">
         <a class="index-row" href="/tools/subsidy-calc/">
-          <span class="index-row-main"><strong>国补与个税退税自测计算器</strong><span>10 秒测算个税 7 项扣除退税、家电手机 15% 国补与考证补贴</span></span>
+          <span class="index-row-main"><strong>2026 个税退税精算 &amp; 购物国补计算器</strong><span>月薪/五险一金/年终奖 PK/多退钱智能诊断 + 个税 App 4 步实操</span></span>
+          <span class="index-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="index-row" href="/tools/id-photo/">
+          <span class="index-row-main"><strong>纯本地证件照裁剪与一键换底色</strong><span>一寸/二寸/考公标准像素裁剪 + 白蓝红底一键切换，人脸不上传</span></span>
+          <span class="index-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="index-row" href="/tools/pdf-merge/">
+          <span class="index-row-main"><strong>纯本地多图合拼转标准 A4 PDF</strong><span>发票/合同/身份证正反面离线排序、旋转并合拼成多页 PDF</span></span>
           <span class="index-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="index-row" href="/tools/watermark/">
@@ -751,7 +798,7 @@
           <span class="index-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="index-row" href="/tools/calculator/">
-          <span class="index-row-main"><strong>复利储蓄与房贷双模式计算器</strong><span>定投复利逐年明细，等额本息与等额本金省息同屏对比</span></span>
+          <span class="index-row-main"><strong>组合房贷 · 提前还贷 · 复利与真实时薪</strong><span>公积金+商贷组合月供、提前还贷缩年限 vs 降月供省息对比与时薪折算</span></span>
           <span class="index-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="index-row" href="/tools/text-diff/">
@@ -883,5 +930,6 @@
   <script src="/qr.js?v=13"></script>
   <script src="/tools-extra.js?v=13"></script>
   <script src="/app.js?v=13"></script>
+  <script src="/ai-advisor.js?v=14" defer></script>
 </body>
 </html>
