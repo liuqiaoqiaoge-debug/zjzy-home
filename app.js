@@ -3,7 +3,7 @@
 
   var STORAGE_KEYS = {
     theme: 'zjzy_theme',
-    bookmarks: 'zjzy_bookmarks_v2',
+    bookmarks: 'zjzy_bookmarks_v3',
     todos: 'zjzy_todos_v2',
     pomo: 'zjzy_pomo_v2',
     notes: 'zjzy_notes_v2'
@@ -12,23 +12,34 @@
   var CATEGORY_LABELS = {
     ai: 'AI 助手',
     create: '创作效率',
-    dev: '开发工具',
+    dev: '开发算力',
     learn: '学习资讯'
   };
 
+  var CATEGORY_COLORS = {
+    ai: '#0038D4',
+    create: '#0E7A5F',
+    dev: '#3730A3',
+    learn: '#0284C7'
+  };
+
   var DEFAULT_BOOKMARKS = [
-    { id: 'bm-chatgpt', name: 'ChatGPT', url: 'https://chatgpt.com/', desc: '通用对话、资料整理与多模态提问', cat: 'ai', pinned: true },
-    { id: 'bm-claude', name: 'Claude', url: 'https://claude.ai/', desc: '长文本精读、写作润色与代码协作', cat: 'ai', pinned: true },
-    { id: 'bm-deepseek', name: 'DeepSeek', url: 'https://chat.deepseek.com/', desc: '中文深度思考与逻辑推理助手', cat: 'ai', pinned: true },
-    { id: 'bm-gemini', name: 'Gemini', url: 'https://gemini.google.com/', desc: '多模态理解、资料检索与灵感探索', cat: 'ai', pinned: false },
-    { id: 'bm-kimi', name: 'Kimi', url: 'https://kimi.moonshot.cn/', desc: '长文档解析、网页摘要与中文检索', cat: 'ai', pinned: false },
-    { id: 'bm-notion', name: 'Notion', url: 'https://www.notion.so/', desc: '个人知识库、项目文档与信息归档', cat: 'create', pinned: false },
-    { id: 'bm-canva', name: 'Canva', url: 'https://www.canva.cn/', desc: '海报、配图与演示文稿快速排版', cat: 'create', pinned: false },
-    { id: 'bm-excalidraw', name: 'Excalidraw', url: 'https://excalidraw.com/', desc: '手绘风流程图、架构草图与白板', cat: 'create', pinned: false },
-    { id: 'bm-github', name: 'GitHub', url: 'https://github.com/', desc: '开源项目、代码托管与技术检索', cat: 'dev', pinned: true },
-    { id: 'bm-kiro', name: 'Kiro', url: 'https://kiro.dev/', desc: '面向规格驱动开发的 AI 编程工具', cat: 'dev', pinned: false },
-    { id: 'bm-mdn', name: 'MDN Web Docs', url: 'https://developer.mozilla.org/zh-CN/', desc: '权威前端 HTML、CSS 与 JS 文档', cat: 'dev', pinned: false },
-    { id: 'bm-bilibili', name: '哔哩哔哩', url: 'https://www.bilibili.com/', desc: '课程教程、科普视频与技术分享', cat: 'learn', pinned: false }
+    { id: 'bm-deepseek', name: 'DeepSeek', url: 'https://chat.deepseek.com/', desc: '国产深度思考与代码推理首选，国内直连免费', cat: 'ai', pinned: true, color: '#2E5BFF', glyph: 'DS' },
+    { id: 'bm-doubao', name: '豆包', url: 'https://www.doubao.com/', desc: '字节全能 AI 助手，写作、语音与生图国内秒开', cat: 'ai', pinned: true, color: '#1664FF', glyph: '豆包' },
+    { id: 'bm-kimi', name: 'Kimi', url: 'https://kimi.moonshot.cn/', desc: '长文档精读、论文总结与联网搜索神器', cat: 'ai', pinned: true, color: '#1B2238', glyph: 'Ki' },
+    { id: 'bm-yuanbao', name: '腾讯元宝', url: 'https://yuanbao.tencent.com/', desc: '接入公众号文章源，混元与 DeepSeek 双模型直连', cat: 'ai', pinned: false, color: '#07B960', glyph: '元宝' },
+    { id: 'bm-tongyi', name: '通义千问', url: 'https://tongyi.aliyun.com/', desc: '阿里全能大模型，音视频转写与文档整理免费强', cat: 'ai', pinned: false, color: '#5A52E8', glyph: '通义' },
+    { id: 'bm-chatgpt', name: 'ChatGPT', url: 'https://chatgpt.com/', desc: '通用多模态对话与英文资料辅助（需自备网络）', cat: 'ai', pinned: false, color: '#10A37F', glyph: 'GP' },
+    { id: 'bm-feishu', name: '飞书文档', url: 'https://www.feishu.cn/', desc: '在线云文档、多维表格与高效个人知识协作', cat: 'create', pinned: true, color: '#00A896', glyph: '飞书' },
+    { id: 'bm-yuque', name: '语雀', url: 'https://www.yuque.com/', desc: '清爽好用的中文结构化笔记与文档花园', cat: 'create', pinned: false, color: '#00A859', glyph: '语雀' },
+    { id: 'bm-canva', name: '可画 Canva', url: 'https://www.canva.cn/', desc: '公众号封面、小红书图文与 PPT 快捷模板', cat: 'create', pinned: false, color: '#00A3C4', glyph: '可画' },
+    { id: 'bm-jimeng', name: '即梦 AI', url: 'https://jimeng.jianying.com/', desc: '剪映出品中文生图与视频创作，每日送免费积分', cat: 'create', pinned: false, color: '#E11D48', glyph: '即梦' },
+    { id: 'bm-github', name: 'GitHub', url: 'https://github.com/', desc: '全球开源代码仓库与优质免费工具发现中心', cat: 'dev', pinned: true, color: '#181C24', glyph: 'GH' },
+    { id: 'bm-modelscope', name: '魔搭社区', url: 'https://modelscope.cn/', desc: '阿里开源模型社区，国内直连每日 2000 次免费 API', cat: 'dev', pinned: false, color: '#5B4BFF', glyph: '魔搭' },
+    { id: 'bm-juejin', name: '稀土掘金', url: 'https://juejin.cn/', desc: '中文前端、AI 与全栈技术实战文章社区', cat: 'dev', pinned: false, color: '#1E80FF', glyph: '掘金' },
+    { id: 'bm-bilibili', name: '哔哩哔哩', url: 'https://www.bilibili.com/', desc: '免费名校公开课、科普教程与高效学习视频库', cat: 'learn', pinned: true, color: '#FB7299', glyph: 'B站' },
+    { id: 'bm-weread', name: '微信读书', url: 'https://weread.qq.com/', desc: '网页端高清电子书阅读、划线笔记与想法交流', cat: 'learn', pinned: false, color: '#1A88FF', glyph: '微读' },
+    { id: 'bm-nlc', name: '国家数字图书馆', url: 'http://www.nlc.cn/', desc: '实名注册即可免费查阅知网、万方论文与古籍', cat: 'learn', pinned: false, color: '#B91C1C', glyph: '国图' }
   ];
 
   var SEARCH_ENGINES = {
@@ -321,12 +332,32 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
+  function loadInitialBookmarks() {
+    var savedV3 = loadJson(STORAGE_KEYS.bookmarks, null);
+    if (Array.isArray(savedV3) && savedV3.length > 0) return savedV3;
+    var oldV2 = loadJson('zjzy_bookmarks_v2', null);
+    var merged = DEFAULT_BOOKMARKS.slice();
+    if (Array.isArray(oldV2)) {
+      var legacyDefaultIds = {
+        'bm-chatgpt': 1, 'bm-claude': 1, 'bm-deepseek': 1, 'bm-gemini': 1, 'bm-kimi': 1,
+        'bm-notion': 1, 'bm-canva': 1, 'bm-excalidraw': 1, 'bm-github': 1, 'bm-kiro': 1,
+        'bm-mdn': 1, 'bm-bilibili': 1
+      };
+      oldV2.forEach(function (item) {
+        if (item && item.id && !legacyDefaultIds[item.id] && normalizeUrl(item.url)) {
+          merged.unshift(item);
+        }
+      });
+    }
+    return merged;
+  }
+
   // State
   var state = {
     engine: 'local',
     query: '',
     bookmarkCat: 'all',
-    bookmarks: loadJson(STORAGE_KEYS.bookmarks, null) || DEFAULT_BOOKMARKS.slice(),
+    bookmarks: loadInitialBookmarks(),
     todos: loadJson(STORAGE_KEYS.todos, []),
     pomo: loadJson(STORAGE_KEYS.pomo, { date: formatDateKey(), count: 0 }),
     promptScene: 'read',
@@ -612,8 +643,11 @@
     list.forEach(function (bm) {
       var card = document.createElement('article');
       card.className = 'bm-card' + (bm.pinned ? ' is-pinned' : '');
+      var brandColor = bm.color || CATEGORY_COLORS[bm.cat] || '#0038D4';
+      card.style.setProperty('--bm-color', brandColor);
+      card.dataset.bmUrl = bm.url;
       var host = getHost(bm.url);
-      var glyph = (bm.name || '?').trim().slice(0, 2);
+      var glyph = bm.glyph || (bm.name || '?').trim().slice(0, 2);
 
       card.innerHTML =
         '<div class="bm-top">' +
@@ -696,6 +730,12 @@
       if (editBtn) {
         var target = state.bookmarks.find(function (b) { return b.id === editBtn.dataset.bmEdit; });
         if (target) openBookmarkModal(target);
+        return;
+      }
+      if (e.target.closest('a, button')) return;
+      var cardEl = e.target.closest('.bm-card');
+      if (cardEl && cardEl.dataset.bmUrl) {
+        window.open(cardEl.dataset.bmUrl, '_blank', 'noopener,noreferrer');
       }
     });
 
@@ -1535,12 +1575,12 @@
     });
 
     if ($('resetDefaultBookmarksBtn')) $('resetDefaultBookmarksBtn').addEventListener('click', function () {
-      if (!window.confirm('确认恢复为默认 12 个精选书签？你的笔记和待办不受影响。')) return;
+      if (!window.confirm('确认恢复为默认 16 个国内精选书签？你的笔记和待办不受影响。')) return;
       state.bookmarks = DEFAULT_BOOKMARKS.slice();
       saveJson(STORAGE_KEYS.bookmarks, state.bookmarks);
       renderBookmarks();
       $('backupDialog').close();
-      showToast('已恢复默认书签');
+      showToast('已恢复默认 16 个国内精选书签');
     });
 
     if ($('copySiteUrlBtn')) $('copySiteUrlBtn').addEventListener('click', function () {
@@ -1556,6 +1596,25 @@
     });
   }
 
+  // Pointer Spotlight Craft (Linear / Raycast tactile surface response)
+  function initPointerGlow() {
+    if (window.matchMedia && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches)) {
+      return;
+    }
+    document.querySelectorAll('[data-glow]').forEach(function (el) {
+      var raf = 0;
+      el.addEventListener('pointermove', function (e) {
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () {
+          raf = 0;
+          var rect = el.getBoundingClientRect();
+          el.style.setProperty('--mx', Math.round(e.clientX - rect.left) + 'px');
+          el.style.setProperty('--my', Math.round(e.clientY - rect.top) + 'px');
+        });
+      }, { passive: true });
+    });
+  }
+
   // Boot
   initTheme();
   initSearch();
@@ -1564,6 +1623,7 @@
   initPromptWorkshop();
   initNotebook();
   initDialogsAndBackup();
+  initPointerGlow();
   updateTodaySummary();
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

@@ -1,17 +1,17 @@
-/* Lightweight PWA Service Worker for zjzy.loc.cc (v11) */
-var CACHE_NAME = 'zjzy-static-v11';
+/* Lightweight PWA Service Worker for zjzy.loc.cc (v13) */
+var CACHE_NAME = 'zjzy-static-v13';
 var PRECACHE = [
   '/',
   '/deals/',
   '/tools/subsidy-calc/',
   '/tools/watermark/',
-  '/styles.css?v=11',
-  '/app.js?v=11',
-  '/qr.js?v=11',
-  '/tools-extra.js?v=11',
-  '/tools-v4.js?v=11',
-  '/deals.js?v=11',
-  '/subsidy-calc.js?v=11',
+  '/styles.css?v=13',
+  '/app.js?v=13',
+  '/qr.js?v=13',
+  '/tools-extra.js?v=13',
+  '/tools-v4.js?v=13',
+  '/deals.js?v=13',
+  '/subsidy-calc.js?v=13',
   '/site.webmanifest'
 ];
 
