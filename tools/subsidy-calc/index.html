@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2026 个税退税精算神器（含多退税诊断 + 个税 App 4步实操）· 自在小站</title>
-  <meta name="description" content="2026 实用个人所得税与年度汇算退税精算神器：填月薪/年薪、五险一金与公积金、年终奖、7项专项附加扣除与个人养老金，按官方七级累进税率算出精准退补税额，附「怎么退钱多」智能诊断与个税 App 实操步骤。">
+  <title>2026 个税 App 全流程模拟与退税精算器（多笔年终奖勾选避坑）· 自在小站</title>
+  <meta name="description" content="1:1 还原官方「个人所得税」App 综合所得年度汇算全流程：支持多笔年终奖「单独计税 vs 全部并入」组合 PK、自动揪出多扣 3000 元陷阱与 6 大年终奖计税盲区，附 6 步 App 界面图解实操与独立 2026 购物国补计算器。">
   <meta name="theme-color" content="#ECF1FA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#070B16" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://zjzy.loc.cc/tools/subsidy-calc/">
@@ -14,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="自在小站">
-  <meta property="og:title" content="2026 个税退税精算神器（含多退税诊断 + 个税 App 4步实操）· 自在小站">
-  <meta property="og:description" content="填月薪/年薪、五险一金、专项扣除与年终奖，实时算出真实个税、退补税额与还能多退多少钱；附个税 App 一眼看懂的 4 步退税攻略与独立 2026 购物国补计算器。">
+  <meta property="og:title" content="2026 个税 App 全流程模拟与退税精算器（多笔年终奖勾选避坑）· 自在小站">
+  <meta property="og:description" content="照着个税 App 从第 1 步到最后一步填：支持多笔年终奖勾选 PK、一键切换最省钱方案、识别 36,001 等 6 大计税盲区，实时算出精准退补税额。">
   <meta property="og:url" content="https://zjzy.loc.cc/tools/subsidy-calc/">
   <meta property="og:image" content="https://zjzy.loc.cc/og-cover.png">
 
@@ -28,7 +28,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=16">
+  <link rel="stylesheet" href="/styles.css?v=17">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -77,12 +77,12 @@
       <nav class="breadcrumb" aria-label="面包屑导航">
         <a href="/">自在小站</a>
         <span aria-hidden="true">/</span>
-        <span>2026 个税退税精算与国补计算器</span>
+        <span>2026 个税 App 全流程模拟与国补计算器</span>
       </nav>
       <div class="deck-head">
         <div class="deck-title-group">
-          <h1 id="pageTitle">2026 个税退税精算器（一眼看懂怎么多退钱）</h1>
-          <p class="deck-subtitle">填入月薪/年薪、社保公积金、年终奖和专项扣除，实时按官方 7 级税率算出能退多少钱、还有哪些合法多退税空间；买手机家电国补在右侧独立 Tab 计算，绝不混在一起。</p>
+          <h1 id="pageTitle">2026 个税 App 全流程模拟与退税精算器</h1>
+          <p class="deck-subtitle">严格按照官方「个人所得税」App 综合所得年度汇算的每一步还原：支持多笔年终奖勾选对比（揪出选错多扣 3000 元的坑）、自动识别 6 大年终奖计税盲区，照着手机 App 一行一行对就能拿到最高退税。</p>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@
     <section class="tool-panel" id="subsidyCalcRoot" aria-label="个税与国补计算器">
       <div class="calc-mode-tabs" role="tablist" aria-label="选择计算模式">
         <button type="button" class="calc-mode-tab is-active" role="tab" aria-selected="true" data-calc-tab="tax">
-          个税计算 · 退税精算 · 怎么多退钱
+          个税 App 全流程精算 · 多笔年终奖避坑
         </button>
         <button type="button" class="calc-mode-tab" role="tab" aria-selected="false" data-calc-tab="subsidy">
           2026 买手机 / 家电 / 换车国补计算
@@ -98,17 +98,18 @@
       </div>
 
       <!-- =====================================================
-           TAB 1: 个税退税神器（顶部即时看板 + 左右精算 + 诊断 + 4步实操）
+           TAB 1: 1:1 还原官方「个人所得税」App 年度汇算全流程
            ===================================================== -->
       <div class="calc-panel" data-calc-panel="tax">
-        <!-- High-Position Instant Live Dashboard (User preferred keeping key summary high up!) -->
+        <!-- 顶部高频即时看板（保持靠上位置，改任何数字/切换奖金立刻看到变化） -->
         <div class="tax-top-strip" aria-live="polite">
-          <div class="tax-top-cell is-primary">
-            <span id="topTaxHeroTitle">已填专项扣除 · 全年可省/退税</span>
+          <div class="tax-top-cell is-primary" id="topTaxPrimaryCell">
+            <span id="topTaxHeroTitle">已填扣除 · 全年可省/退税</span>
             <strong class="tnum" id="topTaxHeroVal">¥0.00</strong>
+            <small id="topBonusStatusNote">实时按官方 7 级税率计算</small>
           </div>
           <div class="tax-top-cell">
-            <span>全年实际应缴个税</span>
+            <span>全年应纳税额合计</span>
             <strong class="tnum" id="topAnnualTaxVal">¥0.00</strong>
             <small id="topTaxBracket">0%</small>
           </div>
@@ -119,43 +120,153 @@
           </div>
         </div>
 
+        <!-- 真实高发避坑案例一键体验 + App 流程快速定位 -->
+        <div class="tax-preset-bar" aria-label="高发退税避坑案例一键演示">
+          <div class="tax-preset-label">
+            <strong>一秒看懂「为什么换一笔勾选少扣几千元」：</strong>
+          </div>
+          <div class="tax-preset-btns">
+            <button type="button" class="preset-chip is-hot" data-tax-preset="multi-trap">
+              案例1：2 笔奖金选错多扣 ¥3,020
+            </button>
+            <button type="button" class="preset-chip" data-tax-preset="cliff-36500">
+              案例2：¥36,500 踩盲区多交 ¥1,533
+            </button>
+            <button type="button" class="preset-chip" data-tax-preset="low-merge">
+              案例3：取消单独计税直接全额退税
+            </button>
+            <button type="button" class="preset-chip" data-tax-preset="default">
+              恢复常规示例
+            </button>
+          </div>
+        </div>
+
+        <!-- App 真实申报 5 步导航 -->
+        <nav class="app-flow-bar" aria-label="个税 App 申报步骤定位">
+          <a href="#appStepPrep" class="app-flow-pill"><span>1</span>查数与汇缴地</a>
+          <a href="#appStepIncome" class="app-flow-pill is-highlight"><span>2</span>收入 &amp; 奖金计税方式</a>
+          <a href="#appStepDeduct" class="app-flow-pill"><span>3</span>费用与税前扣除</a>
+          <a href="#appStepPaid" class="app-flow-pill"><span>4</span>已缴税与减免</a>
+          <a href="#appVisualGuide" class="app-flow-pill"><span>5</span>App 6 屏界面图解 ↓</a>
+        </nav>
+
         <div class="tax-workbench">
-          <!-- Left: Clean 3-Step Input Form -->
+          <!-- 左侧：1:1 还原官方个税 App「收入和税前扣除」表单顺序 -->
           <div class="tax-form-col">
-            <div class="tax-step-card">
-              <div class="tax-step-title">
+
+            <!-- App 第 1 步：准备查数与基本信息 -->
+            <details class="tax-step-card app-prep-card" id="appStepPrep">
+              <summary class="app-prep-summary">
                 <span class="step-num">1</span>
-                <h3>收入、年终奖与已交税额（税前）</h3>
+                <div class="app-prep-head">
+                  <strong>申报前查数 &amp; 基本信息（对应 App 前两屏）</strong>
+                  <span>不会填数字？展开看去 App 哪里抄原始数据 ▾</span>
+                </div>
+              </summary>
+              <div class="app-prep-body">
+                <ol class="app-prep-list">
+                  <li>打开官方<b>「个人所得税」App</b> → 底部点 <b>「办&amp;查」</b> → 点 <b>「收入纳税明细」</b>，选年份查询，即可看到全年<b>工资薪金总额</b>、每一笔<b>全年一次性奖金</b>金额，以及<b>已申报税额合计</b>。</li>
+                  <li>回到 App 首页点 <b>「综合所得年度汇算」</b> → 选 <b>「使用已申报数据填写」</b>（官方预填最省事）→ 核对姓名/身份证并选择 <b>「任职受雇单位（汇缴地）」</b> → 点下一步就进入下面的「收入和税前扣除」页。</li>
+                </ol>
               </div>
+            </details>
+
+            <!-- App 第 2 步：收入（核心！1:1 还原 工资薪金 -> 奖金计税方式选择） -->
+            <div class="tax-step-card" id="appStepIncome">
+              <div class="tax-step-title">
+                <span class="step-num">2</span>
+                <h3>收入（对应 App「收入」模块）</h3>
+              </div>
+
               <div class="form-grid-2">
                 <div>
-                  <label class="field-label" for="taxMonthlySalary">税前月薪（元/月）</label>
+                  <label class="field-label" for="taxMonthlySalary">日常税前月薪（元/月，不含下方单列奖金）</label>
                   <input type="number" id="taxMonthlySalary" class="field-input tnum" value="12000" min="0" step="500">
                 </div>
                 <div>
-                  <label class="field-label" for="taxAnnualSalary">全年税前工资（元/年，自动联动）</label>
+                  <label class="field-label" for="taxAnnualSalary">全年日常工资薪金（元/年，自动联动）</label>
                   <input type="number" id="taxAnnualSalary" class="field-input tnum" value="144000" min="0" step="1000">
                 </div>
               </div>
-              <div class="form-grid-2" style="margin-top:10px;">
-                <div>
-                  <label class="field-label" for="taxBonus">年终奖（元，选填，自动 PK 单独/合并计税）</label>
-                  <input type="number" id="taxBonus" class="field-input tnum" value="0" min="0" step="1000">
+
+              <!-- 拟真还原 App「奖金计税方式选择」子界面 -->
+              <div class="bonus-app-box" id="bonusAppBox">
+                <div class="bonus-app-header">
+                  <div>
+                    <div class="bonus-app-title">
+                      <strong>工资薪金 → 奖金计税方式选择</strong>
+                      <span class="app-red-badge">存在奖金，请在下方勾选确认</span>
+                    </div>
+                    <p class="helper-text">政策规定：一个纳税年度内<b>最多只能勾选 1 笔奖金「单独计税」</b>，其余奖金自动并入综合所得。不同勾选方式常相差 ¥1,500–¥5,000+！</p>
+                  </div>
                 </div>
-                <div>
-                  <label class="field-label" for="taxAlreadyPaid">今年已预缴个税（元，选填，精准算退/补差额）</label>
-                  <input type="number" id="taxAlreadyPaid" class="field-input tnum" value="" min="0" step="100" placeholder="在个税 App「收入纳税明细」查">
+
+                <!-- 选项 0：全部并入综合所得计税 -->
+                <label class="bonus-merge-option" id="bonusAllMergeLabel">
+                  <input type="radio" name="bonusSeparatePick" value="all-merged" id="bonusPickMerged">
+                  <div class="bonus-merge-copy">
+                    <strong>全部并入综合所得计税（不勾选任何单独计税）</strong>
+                    <span>把下面所有奖金和工资合在一起扣完 ¥60,000 和专项扣除后统一算税（中低收入或扣除项多时常常最省钱）</span>
+                  </div>
+                </label>
+
+                <!-- 动态多笔奖金列表 -->
+                <div class="bonus-rows-list" id="bonusRowsList" aria-label="全年一次性奖金列表"></div>
+
+                <div class="bonus-toolbar">
+                  <button type="button" class="btn-subtle" id="addBonusBtn">+ 添加一笔奖金（测多笔奖金选法）</button>
+                  <button type="button" class="btn-primary btn-sm" id="applyBestBonusBtn" hidden>一键切换为最省钱选法</button>
+                </div>
+
+                <!-- 年终奖 6 大计税盲区预警 -->
+                <div class="bonus-cliff-alert" id="bonusCliffAlert" hidden></div>
+
+                <!-- 所有合法勾选方案实时 PK 对比表 -->
+                <div class="bonus-combo-box" id="bonusComboBox" hidden>
+                  <div class="bonus-combo-head">
+                    <h4>所有合法勾选方案实时 PK（点任意一行可模拟 App 切换效果）</h4>
+                    <span class="bonus-combo-spread tnum" id="bonusSpreadBadge"></span>
+                  </div>
+                  <div class="bonus-combo-list" id="bonusComboList"></div>
                 </div>
               </div>
+
+              <!-- 可折叠：其他综合所得（劳务报酬 / 稿酬 / 特许权使用费） -->
+              <details class="sub-collapse" id="otherIncomeCollapse">
+                <summary>选填：劳务报酬 / 稿酬 / 特许权使用费（副业兼职按官方折算计入）</summary>
+                <div class="metric-grid-3" style="margin-top:10px;">
+                  <div>
+                    <label class="field-label" for="taxLaborIncome">劳务报酬（元/年，×80% 计入）</label>
+                    <input type="number" id="taxLaborIncome" class="field-input tnum" value="0" min="0" step="500">
+                  </div>
+                  <div>
+                    <label class="field-label" for="taxRoyaltyBook">稿酬收入（元/年，×56% 计入）</label>
+                    <input type="number" id="taxRoyaltyBook" class="field-input tnum" value="0" min="0" step="500">
+                  </div>
+                  <div>
+                    <label class="field-label" for="taxFranchiseIncome">特许权使用费（元/年，×80% 计入）</label>
+                    <input type="number" id="taxFranchiseIncome" class="field-input tnum" value="0" min="0" step="500">
+                  </div>
+                </div>
+                <p class="helper-text" id="otherIncomeSummaryNote">按税法规定：劳务报酬与特许权使用费减除 20% 费用（按 80% 计入），稿酬再减按 70%（按 56% 计入）并入综合所得。</p>
+              </details>
             </div>
 
-            <div class="tax-step-card">
+            <!-- App 第 3 步：费用和税前扣除 -->
+            <div class="tax-step-card" id="appStepDeduct">
               <div class="tax-step-title">
-                <span class="step-num">2</span>
-                <h3>五险一金（社保 + 公积金个人缴纳）</h3>
-                <div class="mini-seg-group" role="group" aria-label="五险一金输入方式">
+                <span class="step-num">3</span>
+                <h3>费用和税前扣除（对应 App「税前扣除」模块）</h3>
+                <span class="fixed-std-badge tnum">减除费用固定 ¥60,000/年</span>
+              </div>
+
+              <!-- 3.1 专项扣除（三险一金） -->
+              <div class="deduct-subhead">
+                <strong>① 专项扣除（三险一金个人缴纳）</strong>
+                <div class="mini-seg-group" role="group" aria-label="三险一金输入方式">
                   <button type="button" class="mini-seg is-active" data-ins-mode="rate" aria-pressed="true">按比例算</button>
-                  <button type="button" class="mini-seg" data-ins-mode="amount" aria-pressed="false">直接填金额</button>
+                  <button type="button" class="mini-seg" data-ins-mode="amount" aria-pressed="false">填月扣金额</button>
+                  <button type="button" class="mini-seg" data-ins-mode="annual" aria-pressed="false">照 App 填年总额</button>
                 </div>
               </div>
 
@@ -181,7 +292,7 @@
                     </select>
                   </div>
                 </div>
-                <p class="helper-text">默认三险个人比例 10.5%（养老 8% + 医疗 2% + 失业 0.5%），没交公积金直接选「0%」。</p>
+                <p class="helper-text">默认养老 8% + 医疗 2% + 失业 0.5% = 10.5%；没交公积金选「0%」。若手里正看着个税 App，可直接切右侧「照 App 填年总额」。</p>
               </div>
 
               <div id="insAmountBox" hidden>
@@ -195,18 +306,23 @@
                     <input type="number" id="taxFundFixed" class="field-input tnum" value="840" min="0" step="50">
                   </div>
                 </div>
-                <p class="helper-text">照着工资条上的「个人社保 + 个人公积金」直接填，结果最精准。</p>
               </div>
-            </div>
 
-            <div class="tax-step-card">
-              <div class="tax-step-title">
-                <span class="step-num">3</span>
-                <h3>7 项专项附加扣除 + 养老金 &amp; 税优健康险</h3>
+              <div id="insAnnualBox" hidden>
+                <div style="max-width:340px;">
+                  <label class="field-label" for="taxInsAnnualDirect">App「专项扣除」全年合计（元/年）</label>
+                  <input type="number" id="taxInsAnnualDirect" class="field-input tnum" value="25200" min="0" step="500">
+                </div>
+                <p class="helper-text">直接抄个税 App 汇算页「专项扣除」那一行的全年合计数（养老+医疗+失业+公积金）。</p>
+              </div>
+
+              <!-- 3.2 专项附加扣除（7 项全齐） -->
+              <div class="deduct-subhead" style="margin-top:16px;">
+                <strong>② 专项附加扣除（7 项全齐）</strong>
               </div>
               <div class="form-grid-2">
                 <div>
-                  <label class="field-label" for="subRent">租房扣除（元/月，免房东房产证）</label>
+                  <label class="field-label" for="subRent">住房租金（元/月，免房东房产证）</label>
                   <select id="subRent" class="field-select">
                     <option value="0">未租房 / 自有住房</option>
                     <option value="1500" selected>直辖市/省会/计划单列市（1500 元/月）</option>
@@ -215,7 +331,7 @@
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" for="subElder">赡养 60 岁及以上父母</label>
+                  <label class="field-label" for="subElder">赡养老人（父母任一方满 60 周岁）</label>
                   <select id="subElder" class="field-select">
                     <option value="0" selected>暂未满 60 岁 / 不填报</option>
                     <option value="3000">独生子女（3000 元/月）</option>
@@ -227,47 +343,87 @@
                   <input type="number" id="subKids" class="field-input tnum" value="0" min="0" max="6">
                 </div>
                 <div>
-                  <label class="field-label" for="taxPension">个人养老金年缴存额（元/年，最高抵 12000）</label>
-                  <input type="number" id="taxPension" class="field-input tnum" value="0" min="0" max="12000" step="1000">
-                </div>
-              </div>
-
-              <div class="form-grid-2" style="margin-top:10px;">
-                <div>
-                  <label class="field-label" for="taxHealthIns">商业健康险/税优险（元/年，最高抵 2400）</label>
-                  <input type="number" id="taxHealthIns" class="field-input tnum" value="0" min="0" max="2400" step="200">
-                </div>
-                <div>
                   <label class="field-label" for="taxMedical">大病医疗超 1.5 万自付部分（元/年，最高 80000）</label>
                   <input type="number" id="taxMedical" class="field-input tnum" value="0" min="0" max="80000" step="500">
                 </div>
               </div>
 
               <div class="checkbox-row" style="margin-top:10px;">
-                <label><input type="checkbox" id="subMortgage"> 首套房贷利息（1000 元/月）</label>
-                <label><input type="checkbox" id="subDegreeEdu"> 在读学历继续教育（400 元/月）</label>
-                <label><input type="checkbox" id="subCertTax"> 当年考取职业资格证（3600 元/年）</label>
+                <label><input type="checkbox" id="subMortgage"> 首套住房贷款利息（1000 元/月）</label>
+                <label><input type="checkbox" id="subDegreeEdu"> 学历（学位）继续教育（400 元/月）</label>
+                <label><input type="checkbox" id="subCertTax"> 当年考取职业资格继续教育（3600 元/年）</label>
               </div>
-              <p class="helper-text" id="subHousingHint">租房扣除与首套房贷利息二选一填报。</p>
+              <p class="helper-text" id="subHousingHint">住房租金与首套住房贷款利息二选一填报。</p>
+
+              <!-- 3.3 其他扣除 & 准予扣除的捐赠额 -->
+              <div class="deduct-subhead" style="margin-top:16px;">
+                <strong>③ 其他扣除 &amp; 准予扣除的捐赠额</strong>
+              </div>
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label" for="taxPension">个人养老金年缴存额（元/年，最高 12000）</label>
+                  <input type="number" id="taxPension" class="field-input tnum" value="0" min="0" max="12000" step="1000">
+                </div>
+                <div>
+                  <label class="field-label" for="taxHealthIns">商业健康险 / 税优险（元/年，最高 2400）</label>
+                  <input type="number" id="taxHealthIns" class="field-input tnum" value="0" min="0" max="2400" step="200">
+                </div>
+                <div>
+                  <label class="field-label" for="taxAnnuity">企业年金 / 职业年金个人部分（元/年）</label>
+                  <input type="number" id="taxAnnuity" class="field-input tnum" value="0" min="0" step="500">
+                </div>
+                <div>
+                  <label class="field-label" for="taxDonation">准予扣除的公益捐赠额（元/年）</label>
+                  <input type="number" id="taxDonation" class="field-input tnum" value="0" min="0" step="100">
+                </div>
+              </div>
+              <p class="helper-text" id="donationHint">一般公益捐赠限额为综合所得应纳税所得额的 30%，超出部分不计入当年扣除。</p>
+            </div>
+
+            <!-- App 第 4 步：已缴税额与减免税额 -->
+            <div class="tax-step-card" id="appStepPaid">
+              <div class="tax-step-title">
+                <span class="step-num">4</span>
+                <h3>已缴税额与减免税额（对应 App「税款计算」页）</h3>
+              </div>
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label" for="taxAlreadyPaid">全年已预缴税额（元，在 App「收入纳税明细」抄合计）</label>
+                  <input type="number" id="taxAlreadyPaid" class="field-input tnum" value="" min="0" step="100" placeholder="留空则先算全年应缴与扣除省税">
+                </div>
+                <div>
+                  <label class="field-label" for="taxRelief">减免税额（元，选填，如残疾/孤老/烈属等法定减免）</label>
+                  <input type="number" id="taxRelief" class="field-input tnum" value="0" min="0" step="100">
+                </div>
+              </div>
             </div>
 
             <div class="tax-form-actions">
-              <button type="button" class="btn-primary" id="taxCalcNowBtn">立即精算</button>
-              <button type="button" class="btn-subtle" id="taxResetBtn">恢复默认</button>
+              <button type="button" class="btn-primary" id="taxCalcNowBtn">立即精算并核对结算单</button>
+              <button type="button" class="btn-subtle" id="taxResetBtn">恢复常规示例</button>
             </div>
           </div>
 
-          <!-- Right: Sticky Live Result, Formula & Personalized Refund Optimizer -->
+          <!-- 右侧：1:1 还原官方个税 App「税款计算」结算单 + 多退税诊断 -->
           <aside class="tax-result-col" id="taxResultAnchor" aria-live="polite">
             <div class="tax-hero-box is-refund" id="taxHeroBox">
-              <span class="tax-hero-label" id="taxHeroTitle">已填专项扣除 · 全年可省/退税</span>
+              <span class="tax-hero-label" id="taxHeroTitle">已填扣除 · 全年可省/退税</span>
               <strong class="tax-hero-val tnum" id="taxHeroValue">¥0.00</strong>
-              <p class="tax-hero-sub" id="taxHeroSub">修改左侧任意数字自动实时计算</p>
+              <p class="tax-hero-sub" id="taxHeroSub">修改左侧任意数字或切换奖金单选实时更新</p>
+            </div>
+
+            <!-- 当用户当前勾选的奖金方式不是最省钱时，立刻红色警示并给出一键修复！ -->
+            <div class="bonus-suboptimal-banner" id="bonusSuboptimalBanner" hidden>
+              <div>
+                <strong id="suboptimalTitle">⚠️ 当前奖金勾选方式不是最省钱！</strong>
+                <p id="suboptimalDesc"></p>
+              </div>
+              <button type="button" class="btn-primary btn-sm" id="quickFixBonusBtn">一键改选最省钱方案</button>
             </div>
 
             <div class="tax-kpi-pair">
               <div class="tax-kpi">
-                <span>全年实际应缴个税</span>
+                <span>全年应纳税额合计</span>
                 <strong class="tnum" id="outAnnualTaxDue">¥0.00</strong>
                 <small id="outTaxBracket">0%</small>
               </div>
@@ -278,66 +434,155 @@
               </div>
             </div>
 
-            <div class="bonus-pk-card" id="bonusPkCard" hidden>
-              <h4>年终奖计税方式 PK（2026–2027 政策有效）</h4>
-              <div class="bonus-pk-grid tnum">
-                <div><span>单独计税总个税</span><strong id="pkSeparateTax">¥0</strong></div>
-                <div><span>合并综合所得总个税</span><strong id="pkMergedTax">¥0</strong></div>
+            <!-- 1:1 对应个税 App「税款计算」结算明细单 -->
+            <div class="tax-formula-box">
+              <h4>1:1 对照个税 App「税款计算」结算单</h4>
+              <dl class="tax-formula-list tnum">
+                <div><dt>综合所得收入额（含并入奖金/折算副业）</dt><dd id="rowCompIncome">¥0</dd></div>
+                <div><dt>减：减除费用（基本起征点）</dt><dd id="rowStandard">−¥60,000</dd></div>
+                <div><dt>减：专项扣除（三险一金）</dt><dd id="rowIns">−¥0</dd></div>
+                <div><dt>减：专项附加扣除（7 项）</dt><dd id="rowSpec">−¥0</dd></div>
+                <div><dt>减：其他扣除与准予捐赠</dt><dd id="rowOtherDeduct">−¥0</dd></div>
+                <div class="is-divider"><dt>= 综合所得应纳税所得额</dt><dd id="rowTaxable">¥0</dd></div>
+                <div><dt>综合所得应纳税额</dt><dd id="rowCompTax">¥0.00</dd></div>
+                <div id="rowSepBonusWrap" hidden><dt id="rowSepBonusLabel">加：单独计税奖金应纳税额</dt><dd id="rowSepBonusTax">¥0.00</dd></div>
+                <div id="rowReliefWrap" hidden><dt>减：减免税额</dt><dd id="rowReliefVal">−¥0.00</dd></div>
+                <div class="is-total"><dt>= 全年应纳税额合计</dt><dd id="rowTaxDue">¥0.00</dd></div>
+                <div id="rowPaidWrap" hidden><dt>减：已缴税额</dt><dd id="rowPaidVal">−¥0.00</dd></div>
+                <div class="is-final-diff" id="rowFinalDiffWrap" hidden><dt id="rowFinalDiffLabel">= 应退税额</dt><dd id="rowFinalDiffVal">¥0.00</dd></div>
+              </dl>
+              <div class="tax-result-footer">
+                <button type="button" class="btn-subtle" id="copyTaxSummaryBtn">复制 App 对照结算单</button>
+                <a class="text-btn" href="#appVisualGuide">看 App 6 步界面图解 ↓</a>
               </div>
-              <p class="bonus-pk-advice" id="pkAdvice"></p>
             </div>
 
-            <!-- Personalized "How to Get More Tax Refund" Diagnostics -->
+            <!-- 专属「怎么合法多退钱」诊断 -->
             <div class="tax-opt-box">
               <h4>你的专属「怎么合法多退钱」诊断</h4>
               <ul class="tax-opt-list" id="taxOptList"></ul>
             </div>
-
-            <div class="tax-formula-box">
-              <h4>透明算式（官方 7 级超额累进公式）</h4>
-              <dl class="tax-formula-list tnum">
-                <div><dt>全年税前收入（含年终奖）</dt><dd id="rowGross">¥0</dd></div>
-                <div><dt>基本减除费用（起征点）</dt><dd id="rowStandard">−¥60,000</dd></div>
-                <div><dt>五险一金个人缴纳</dt><dd id="rowIns">−¥0</dd></div>
-                <div><dt>专项附加扣除 + 养老/健康险</dt><dd id="rowSpec">−¥0</dd></div>
-                <div class="is-divider"><dt>全年应纳税所得额</dt><dd id="rowTaxable">¥0</dd></div>
-                <div class="is-total"><dt>全年实际应缴个税</dt><dd id="rowTaxDue">¥0.00</dd></div>
-              </dl>
-              <div class="tax-result-footer">
-                <button type="button" class="btn-subtle" id="copyTaxSummaryBtn">复制算式明细</button>
-                <a class="text-btn" href="#appGuide">看个税 App 4 步退税实操 ↓</a>
-              </div>
-            </div>
           </aside>
         </div>
 
-        <!-- Step-by-Step Practical Guide Inside 个税 App -->
-        <section class="app-guide-section" id="appGuide" aria-labelledby="appGuideTitle">
+        <!-- =====================================================
+             个税 App 从第 1 步到最后一步 · 6 屏拟真界面图解
+             ===================================================== -->
+        <section class="app-guide-section" id="appVisualGuide" aria-labelledby="appVisualGuideTitle">
           <div class="app-guide-head">
-            <h3 id="appGuideTitle">打开「个人所得税」App 照着这 4 步点，一眼拿到最高退税</h3>
-            <p class="helper-text">所有操作均在国家税务总局官方「个人所得税」App 完成，不需找第三方代办，谨防假链接。</p>
+            <h3 id="appVisualGuideTitle">官方「个人所得税」App 完整 6 步界面图解（从第 1 步到退税到账）</h3>
+            <p class="helper-text">红框标出每一屏最容易点错的关键位置，打开手机官方「个人所得税」App 照着一步一步点即可（全程免费，切勿轻信任何第三方“代退税”收费链接）。</p>
           </div>
-          <div class="app-guide-grid">
-            <div class="app-guide-step">
-              <span class="guide-step-tag">第 1 步 · 补齐扣除</span>
-              <strong>先把 7 项专项扣除调到最优</strong>
-              <p>打开 App → 首页点 <b>「专项附加扣除填报」</b>：核对租房（不用房东房产证）、父母满 60 岁赡养、子女/婴幼儿、当年考证（¥3,600）。<b>关键技巧：夫妻税率不同，把子女和房贷 100% 放给收入/税率更高的一方！</b></p>
-            </div>
-            <div class="app-guide-step">
-              <span class="guide-step-tag">第 2 步 · 12/31 前加码</span>
-              <strong>10% 以上税率档可补个人养老金</strong>
-              <p>如果你在 10%–45% 档，年底 12 月 31 日前存入个人养老金账户 → App 点 <b>「办&amp;查 → 个人养老金扣除管理」</b> 扫码导入缴费凭证，直接再退 ¥1,200–¥5,400（3% 档没必要存）。有税优健康险同理录入 18 位识别码。</p>
-            </div>
-            <div class="app-guide-step">
-              <span class="guide-step-tag">第 3 步 · 必试开关</span>
-              <strong>3–6 月汇算一定要切一次年终奖！</strong>
-              <p>次年 3 月 1 日起进入 <b>「综合所得年度汇算」</b> → 点进 <b>「工资薪金 → 奖金计税方式选择」</b>，把「单独计税」和「全部并入综合所得」<b>各点一次对比页面底部退税额</b>，哪个退得多就选哪个（最容易白捡几千块的一步）。</p>
-            </div>
-            <div class="app-guide-step">
-              <span class="guide-step-tag">第 4 步 · 安全到账</span>
-              <strong>绑本人一类卡提交退税 / 免补税</strong>
-              <p>确认税额无误 → 绑定本人名下 <b>一类银行卡</b> → 点「申请退税」，一般 3–10 个工作日打入卡内。若算出需补税但 <b>年收入 ≤ ¥12 万或补税 ≤ ¥400</b>，符合条件直接免予补税！</p>
-            </div>
+
+          <div class="app-mock-grid">
+            <!-- Screen 1 -->
+            <article class="app-mock-card">
+              <div class="app-mock-phone">
+                <div class="app-mock-bar"><span>第 1 屏 · 首页入口</span><span>个人所得税 App</span></div>
+                <div class="app-mock-body">
+                  <div class="mock-row"><span>常用业务</span><span class="mock-muted">2026 年度汇算</span></div>
+                  <div class="mock-tap-box">
+                    <strong>综合所得年度汇算 → 开始申报</strong>
+                    <small>选「使用已申报数据填写」（官方已自动拉取工资和税款）</small>
+                  </div>
+                </div>
+              </div>
+              <div class="app-mock-caption">
+                <strong>Step 1：进对入口、选预填数据</strong>
+                <p>先在底部「办&amp;查 → 收入纳税明细」确认没有陌生公司冒领工资，再从首页点「综合所得年度汇算」→ 选「使用已申报数据填写」。</p>
+              </div>
+            </article>
+
+            <!-- Screen 2 -->
+            <article class="app-mock-card">
+              <div class="app-mock-phone">
+                <div class="app-mock-bar"><span>第 2 屏 · 基本信息</span><span>标准申报</span></div>
+                <div class="app-mock-body">
+                  <div class="mock-row"><span>姓名 / 证件号</span><span class="mock-muted">系统自动带出</span></div>
+                  <div class="mock-tap-box">
+                    <strong>任职受雇单位（汇缴地）</strong>
+                    <small>跳槽有多家公司时，任选一家主要单位或常住地 → 点「下一步」</small>
+                  </div>
+                </div>
+              </div>
+              <div class="app-mock-caption">
+                <strong>Step 2：确认个人信息与汇缴地</strong>
+                <p>核对身份信息无误，若一年内换过工作出现多家公司，选当前在职或主要发薪的单位即可，不影响最终退税金额。</p>
+              </div>
+            </article>
+
+            <!-- Screen 3 -->
+            <article class="app-mock-card">
+              <div class="app-mock-phone">
+                <div class="app-mock-bar"><span>第 3 屏 · 收入和税前扣除</span><span>最易漏点！</span></div>
+                <div class="app-mock-body">
+                  <div class="mock-tap-box is-urgent">
+                    <strong>工资薪金 ▸</strong>
+                    <small class="mock-red-text">存在奖金，请在详情中进行确认</small>
+                  </div>
+                  <div class="mock-row"><span>专项扣除（三险一金）</span><span class="mock-muted">已预填</span></div>
+                  <div class="mock-row"><span>专项附加扣除 / 个人养老金</span><span class="mock-muted">可补填 ▸</span></div>
+                </div>
+              </div>
+              <div class="app-mock-caption">
+                <strong>Step 3：一定要点开「工资薪金」红字！</strong>
+                <p>很多人直接点下一步导致少退几千块！看到红字<b>「存在奖金，请在详情中进行确认」</b>必须点进去，同时顺手核对 7 项专项附加扣除和个人养老金有没有漏填。</p>
+              </div>
+            </article>
+
+            <!-- Screen 4 -->
+            <article class="app-mock-card">
+              <div class="app-mock-phone">
+                <div class="app-mock-bar"><span>第 4 屏 · 奖金计税方式选择</span><span>省 ¥3,000+ 核心！</span></div>
+                <div class="app-mock-body">
+                  <div class="mock-radio-row">○ 全部并入综合所得计税</div>
+                  <div class="mock-tap-box is-urgent">
+                    <strong>● 单独计税（全年仅限勾选 1 笔）</strong>
+                    <small>若有多笔奖金（如 ¥1万 + ¥3.6万），把每一笔分别勾一次看底部退税额！</small>
+                  </div>
+                </div>
+              </div>
+              <div class="app-mock-caption">
+                <strong>Step 4：多笔奖金逐个试一遍，哪个退得多选哪个</strong>
+                <p>如果勾选第 1 笔后发现多扣 ¥3,000，立刻回来改勾另一笔或改选「全部并入综合所得」！也可以先用本页上方模拟器 1 秒算出最优勾选法。</p>
+              </div>
+            </article>
+
+            <!-- Screen 5 -->
+            <article class="app-mock-card">
+              <div class="app-mock-phone">
+                <div class="app-mock-bar"><span>第 5 屏 · 税款计算</span><span>核对底部数字</span></div>
+                <div class="app-mock-body">
+                  <div class="mock-row"><span>应纳税额 / 已缴税额</span><span class="mock-muted">自动对账</span></div>
+                  <div class="mock-tap-box">
+                    <strong>底部显示：应退税额 ¥X,XXX → 提交申报</strong>
+                    <small>若显示补税：年入 ≤ ¥12 万或补税 ≤ ¥400 可直接享免补税</small>
+                  </div>
+                </div>
+              </div>
+              <div class="app-mock-caption">
+                <strong>Step 5：确认应退/应补税额并提交</strong>
+                <p>切完最优奖金方式后回到总览页，确认底部「应退税额」已达到最大值，点击「提交申报」（若不小心提交错了，在汇算期内还可点「更正/作废」重新选）。</p>
+              </div>
+            </article>
+
+            <!-- Screen 6 -->
+            <article class="app-mock-card">
+              <div class="app-mock-phone">
+                <div class="app-mock-bar"><span>第 6 屏 · 申请退税到账</span><span>最后一步</span></div>
+                <div class="app-mock-body">
+                  <div class="mock-tap-box">
+                    <strong>选择本人名下「一类储蓄银行卡」→ 申请退税</strong>
+                    <small>进度：税务机关审核 → 国库处理 → 退税成功</small>
+                  </div>
+                  <div class="mock-row"><span>查询进度</span><span class="mock-muted">申报查询 → 退税记录</span></div>
+                </div>
+              </div>
+              <div class="app-mock-caption">
+                <strong>Step 6：绑本人一类卡，坐等 3–10 个工作日到账</strong>
+                <p>务必选本人名下状态正常的<b>一类储蓄卡</b>（二类卡有限额可能退税失败）。提交后无需其他操作，国库审核通过后钱直接打到卡里。</p>
+              </div>
+            </article>
           </div>
         </section>
       </div>
@@ -468,7 +713,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/subsidy-calc.js?v=15"></script>
+  <script src="/subsidy-calc.js?v=16"></script>
   <script src="/app.js?v=13"></script>
 </body>
 </html>

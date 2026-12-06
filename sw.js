@@ -1,5 +1,5 @@
-/* Lightweight PWA Service Worker for zjzy.loc.cc (v16) */
-var CACHE_NAME = 'zjzy-static-v16';
+/* Lightweight PWA Service Worker for zjzy.loc.cc (v17) */
+var CACHE_NAME = 'zjzy-static-v17';
 var PRECACHE = [
   '/',
   '/deals/',
@@ -7,14 +7,14 @@ var PRECACHE = [
   '/tools/id-photo/',
   '/tools/pdf-merge/',
   '/tools/watermark/',
-  '/styles.css?v=16',
+  '/styles.css?v=17',
   '/ai-advisor.js?v=14',
   '/app.js?v=13',
   '/qr.js?v=13',
   '/tools-extra.js?v=13',
   '/tools-v4.js?v=15',
   '/deals.js?v=13',
-  '/subsidy-calc.js?v=15',
+  '/subsidy-calc.js?v=16',
   '/id-photo.js?v=15',
   '/pdf-merge.js?v=15',
   '/site.webmanifest'
