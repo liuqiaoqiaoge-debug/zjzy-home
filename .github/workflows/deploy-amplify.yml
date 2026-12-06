@@ -1,5 +1,5 @@
 name: Auto Deploy to AWS Amplify (zjzy.loc.cc)
-# Triggered automatically on every push to main via AWS OIDC (zero static secrets)
+# Triggered automatically on every push to main via AWS OIDC (zero static secrets, us-east-2)
 
 on:
   push:
