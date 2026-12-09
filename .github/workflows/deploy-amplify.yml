@@ -1,14 +1,8 @@
 name: Auto Deploy to AWS Amplify (zjzy.loc.cc)
 # Triggered automatically on every push to main via AWS OIDC (zero static secrets, us-east-2)
 
+# Auto-push trigger paused while zjzy.loc.cc is hosted on GitHub Pages (AWS project under review)
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "**.md"
-      - "_growth/**"
-      - "_backup_v1/**"
   workflow_dispatch:
 
 permissions:
