@@ -88,3 +88,16 @@
   - 统一全站 31 个活跃 HTML 页面的样式表版本至 `/styles.css?v=16`，升级 `sw.js` 为 `zjzy-static-v16`，并同步更新 `sitemap.xml` 中 `/`、`/deals/`、`/guide/ai-tools/` 的 `<lastmod>` 为 `2026-12-06`。
 - **质量巡检**：
   - 脚本实测通过全部 31 个 HTML 标签闭合校验、27 段 JSON-LD 解析、10 个 JS 文件 `node --check` 语法校验、460 处站内路径引用、553 组 CSS 括号闭合及 30 条 `sitemap.xml` URL 完整性校验，零报错。
+
+## 2026-12-12（国补专题页轮换、每日动态同步与全站 v18 缓存对齐）
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`deals/china-gov-subsidies/index.html`、`sw.js`、`sitemap.xml`、`llms.txt`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=18`）
+- **每日合规羊毛动态同步（`2026-12-12`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-12`，校准年底窗口倒计时提醒（距 12 月 31 日个税专项附加扣除确认与家电数码 15% 国补/三大运营商积分兑换收官余 19 天），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-12`。
+  - 结合最新核验结果，补充个税「房贷利息与住房租金互斥 / 换单位更新扣缴义务人」提醒、多地商务部门公开辟谣「国补提前停办」及 2027 年政策延续优化动向，并将 Gemini CLI 条目校准为「开源客户端搭配 Google AI Studio 免费 API Key / OpenCode / 魔搭每日 2000 次免费推理」及 Cloudflare Workers AI 原生托管免费边界提示，零盗版、零返佣。
+- **轮换页面与视觉层次感优化（`deals/china-gov-subsidies/` + `styles.css`）**：
+  - **三阶字号、反胶囊与无障碍动效修复**：将 `styles.css` 中 12 处低于 `0.8125rem` 的微字号（`0.75rem`–`0.8rem`）全部统一为 `var(--text-sm)`（`0.8125rem`）；移除 `.app-red-badge`、`.bonus-row-tag`、`.combo-tag`、`.fixed-std-badge` 的非交互 `999px` 胶囊圆角改用 `4px` 编辑部标签；新增 `.metric-grid-3:last-child` 去底线收口与 `.compare-table-wrap` 的 `touch-action: pan-x` 移动端横滑优化；优化 `@media (prefers-reduced-motion: reduce)`，停止动画与位移同时保留色态反馈（消除 `0.01ms !important` 警告）。
+  - **国补专题页信息层级升级**：在 `deals/china-gov-subsidies/index.html` 首屏下方新增「2026 年底补贴与退税核心指标速览」三栏数据条（`.metric-grid-3`），更新 `.deadline-banner` 实时核验提示，在正文补充「12 月收官 4 步实操核验清单」，并将 `FAQPage` JSON-LD 与页面问答扩充至 4 项，同步 `dateModified` 为 `2026-12-12`。
+- **缓存、索引与 GEO 同步**：
+  - 统一全站 31 个活跃 HTML 页面的样式表引用至 `/styles.css?v=18`，升级 `sw.js` 缓存至 `zjzy-static-v18`，同步更新 `sitemap.xml` 中 `/`、`/deals/`、`/deals/china-gov-subsidies/` 的 `<lastmod>` 为 `2026-12-12`，并移除 `llms.txt` 文件头部的 UTF-8 BOM。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`）；CSS 括号闭合校验（666 组）与 `< 0.8125rem` 字号清零校验全部通过。

@@ -1846,6 +1846,8 @@ input[type="range"] {
 .compare-table-wrap {
   width: 100%;
   overflow-x: auto;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -2053,6 +2055,11 @@ input[type="range"] {
   gap: 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
+}
+
+.metric-grid-3:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .metric-box {
@@ -3782,12 +3789,12 @@ input[type="range"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--bg);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -3880,10 +3887,10 @@ input[type="range"] {
 
 .app-red-badge {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(217, 45, 32, 0.1);
   color: #B42318;
 }
@@ -3985,10 +3992,10 @@ input[type="range"] {
 }
 
 .bonus-row-tag {
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--ink-muted);
   border: 1px solid var(--border);
@@ -4011,7 +4018,7 @@ input[type="range"] {
   color: var(--ink-muted);
   border-radius: var(--radius-sm);
   padding: 5px 8px;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 
@@ -4150,10 +4157,10 @@ input[type="range"] {
 }
 
 .combo-tag {
-  font-size: 0.75rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .combo-tag.is-best {
@@ -4193,7 +4200,7 @@ input[type="range"] {
 }
 
 .combo-row-right small {
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -4222,10 +4229,10 @@ input[type="range"] {
 
 .fixed-std-badge {
   margin-left: auto;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--ink-muted);
@@ -4322,7 +4329,7 @@ input[type="range"] {
   padding: 7px 10px;
   background: #1A62D6;
   color: #FFFFFF;
-  font-size: 0.76rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -4337,7 +4344,7 @@ input[type="range"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   color: var(--ink);
   padding: 5px 8px;
   border-radius: 6px;
@@ -4349,7 +4356,7 @@ input[type="range"] {
 }
 
 .mock-radio-row {
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
   padding: 5px 8px;
   border-radius: 6px;
@@ -4372,13 +4379,13 @@ input[type="range"] {
 }
 
 .mock-tap-box strong {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--ink);
 }
 
 .mock-tap-box small {
-  font-size: 0.75rem;
-  line-height: 1.4;
+  font-size: var(--text-sm);
+  line-height: 1.45;
   color: var(--ink-muted);
 }
 
@@ -4432,8 +4439,9 @@ input[type="range"] {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 0.12s !important;
   }
 }
 
