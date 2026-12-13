@@ -1,8 +1,8 @@
-/* 自在小站 · AI 省钱与工具参谋（Amazon Bedrock us-east-2 Serverless 驱动） */
+/* 自在小站 · AI 省钱与工具参谋（AWS ap-southeast-2 Serverless 驱动） */
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://r9o4xetuj7.execute-api.us-east-2.amazonaws.com/api/site-assistant';
+  var ENDPOINT = 'https://dwtvzg2ol6.execute-api.ap-southeast-2.amazonaws.com/api/site-assistant';
   var ROUTE_LABELS = {
     '/tools/subsidy-calc/': '打开 2026 个税退税与国补计算器',
     '/tools/id-photo/': '打开证件照裁剪与换底色工具',
