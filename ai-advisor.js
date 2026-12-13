@@ -173,7 +173,7 @@
       }
     } catch (err) {
       pending.remove();
-      addMessage('assistant', '网络连接异常，未能连上云端 AI 参谋；站内 106 项羊毛百科和 13 款本地工具依然可离线使用。', true);
+      addMessage('assistant', '网络连接异常，未能连上云端 AI 参谋；站内 106 项羊毛百科和 15 款本地工具依然可离线使用。', true);
     } finally {
       setBusy(false);
       input.focus();
