@@ -47,6 +47,45 @@ jobs:
           print(f'Packed {count} files into /tmp/site-deploy.zip')
           PY
 
+      - name: Sync Amplify custom cache headers (short s-maxage for HTML & sw.js)
+        env:
+          APP_ID: d3m021i1p92bhz
+          AWS_REGION: ap-southeast-2
+        run: |
+          CUSTOM_HEADERS=$(cat <<'YAML'
+          customHeaders:
+            - pattern: '**/*'
+              headers:
+                - key: 'Cache-Control'
+                  value: 'public, max-age=0, s-maxage=60, must-revalidate'
+            - pattern: '**/*.css'
+              headers:
+                - key: 'Cache-Control'
+                  value: 'public, max-age=31536000, s-maxage=31536000, immutable'
+            - pattern: '**/*.js'
+              headers:
+                - key: 'Cache-Control'
+                  value: 'public, max-age=31536000, s-maxage=31536000, immutable'
+            - pattern: '/sw.js'
+              headers:
+                - key: 'Cache-Control'
+                  value: 'public, max-age=0, s-maxage=0, must-revalidate'
+            - pattern: '**/*.png'
+              headers:
+                - key: 'Cache-Control'
+                  value: 'public, max-age=604800, s-maxage=604800'
+            - pattern: '**/*.webp'
+              headers:
+                - key: 'Cache-Control'
+                  value: 'public, max-age=604800, s-maxage=604800'
+          YAML
+          )
+          if aws amplify update-app --app-id "$APP_ID" --region "$AWS_REGION" --custom-headers "$CUSTOM_HEADERS" --output json > /dev/null 2>&1; then
+            echo "Updated Amplify customHeaders successfully."
+          else
+            echo "Warning: amplify:UpdateApp skipped (insufficient permission or unchanged)."
+          fi
+
       - name: Deploy zip to AWS Amplify (d3m021i1p92bhz / main)
         env:
           APP_ID: d3m021i1p92bhz
@@ -69,3 +108,19 @@ jobs:
           done
           echo "Timed out waiting for Amplify deployment"
           exit 1
+
+      - name: Invalidate outer CloudFront cache (if present)
+        run: |
+          DIST_IDS=$(aws cloudfront list-distributions \
+            --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, 'zjzy.loc.cc')].Id" \
+            --output text 2>/dev/null || true)
+          if [ -z "$DIST_IDS" ] || [ "$DIST_IDS" = "None" ]; then
+            echo "No matching outer CloudFront distribution found (or cloudfront:ListDistributions not granted)."
+            exit 0
+          fi
+          for DID in $DIST_IDS; do
+            echo "Invalidating CloudFront distribution: $DID"
+            aws cloudfront create-invalidation --distribution-id "$DID" --paths "/*" --output json > /dev/null 2>&1 \
+              && echo "Invalidation submitted for $DID" \
+              || echo "Warning: cloudfront:CreateInvalidation failed for $DID"
+          done
