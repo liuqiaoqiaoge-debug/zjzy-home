@@ -1,4 +1,4 @@
-/* Viral & High-Search Client-Side Tools Engine (v4) for zjzy.loc.cc
+/* Viral & High-Search Client-Side Tools Engine (v4) for main.d3m021i1p92bhz.amplifyapp.com
    1. Privacy ID/Photo Watermark (Canvas)
    2. Text-to-Share-Card PNG Generator (Xiaohongshu 3:4 / Square 1:1 / Wide 16:9)
    3. Compound Interest & Mortgage Calculator
@@ -356,7 +356,7 @@
       if (badgeCheck.checked) {
         ctx.textAlign = 'right';
         ctx.fillStyle = t.accent;
-        ctx.fillText('自在小站 · zjzy.loc.cc', contentX + contentW, footY);
+        ctx.fillText('自在小站 · main.d3m021i1p92bhz.amplifyapp.com', contentX + contentW, footY);
       }
       ctx.textAlign = 'left';
     }

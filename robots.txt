@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zjzy.loc.cc/sitemap.xml
+Sitemap: https://main.d3m021i1p92bhz.amplifyapp.com/sitemap.xml

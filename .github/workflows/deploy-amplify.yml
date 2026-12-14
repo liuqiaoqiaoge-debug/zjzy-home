@@ -1,4 +1,4 @@
-name: Auto Deploy to AWS Amplify (zjzy.loc.cc)
+name: Auto Deploy to AWS Amplify (main.d3m021i1p92bhz.amplifyapp.com)
 # Push to main -> GitHub Actions -> AWS Amplify (ap-southeast-2), via OIDC (zero static secrets)
 
 on:
@@ -112,7 +112,7 @@ jobs:
       - name: Invalidate outer CloudFront cache (if present)
         run: |
           DIST_IDS=$(aws cloudfront list-distributions \
-            --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, 'zjzy.loc.cc')].Id" \
+            --query "DistributionList.Items[?Aliases.Items && contains(Aliases.Items, 'main.d3m021i1p92bhz.amplifyapp.com')].Id" \
             --output text 2>/dev/null || true)
           if [ -z "$DIST_IDS" ] || [ "$DIST_IDS" = "None" ]; then
             echo "No matching outer CloudFront distribution found (or cloudfront:ListDistributions not granted)."

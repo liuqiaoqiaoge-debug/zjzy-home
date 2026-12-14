@@ -1,5 +1,5 @@
-/* Lightweight PWA Service Worker for zjzy.loc.cc (v20) */
-var CACHE_NAME = 'zjzy-static-v20';
+/* Lightweight PWA Service Worker for main.d3m021i1p92bhz.amplifyapp.com (v21) */
+var CACHE_NAME = 'zjzy-static-v21';
 var PRECACHE = [
   '/',
   '/deals/',
@@ -7,9 +7,9 @@ var PRECACHE = [
   '/tools/id-photo/',
   '/tools/pdf-merge/',
   '/tools/watermark/',
-  '/styles.css?v=20',
+  '/styles.css?v=21',
   '/ai-advisor.js?v=15',
-  '/app.js?v=13',
+  '/app.js?v=14',
   '/qr.js?v=13',
   '/tools-extra.js?v=13',
   '/tools-v4.js?v=15',

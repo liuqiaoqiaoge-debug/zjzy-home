@@ -909,7 +909,7 @@
     // 2. Local QR Generator
     function renderQrCode() {
       if (!$('qrCanvas') || !window.ZizaiQR) return;
-      var val = $('qrInput').value.trim() || 'https://zjzy.loc.cc/';
+      var val = $('qrInput').value.trim() || 'https://main.d3m021i1p92bhz.amplifyapp.com/';
       var size = Number($('qrSize').value) || 420;
       var style = $('qrStyle').value;
       var fg = style === 'moss' ? '#1E5641' : '#171C18';
@@ -930,7 +930,7 @@
       $('qrSize').addEventListener('change', renderQrCode);
       $('qrStyle').addEventListener('change', renderQrCode);
       $('qrUseCurrentBtn').addEventListener('click', function () {
-        $('qrInput').value = 'https://zjzy.loc.cc/';
+        $('qrInput').value = 'https://main.d3m021i1p92bhz.amplifyapp.com/';
         renderQrCode();
       });
       $('qrDownloadBtn').addEventListener('click', function () {
@@ -1524,7 +1524,7 @@
     if ($('exportAllDataBtn')) $('exportAllDataBtn').addEventListener('click', function () {
       var claimedDeals = loadJson('zjzy_deals_claimed_v3', []);
       var payload = {
-        app: 'zjzy.loc.cc',
+        app: 'zjzy-home',
         version: 3,
         exportedAt: new Date().toISOString(),
         bookmarks: state.bookmarks,

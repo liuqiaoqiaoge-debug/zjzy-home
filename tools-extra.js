@@ -1,4 +1,4 @@
-/* Shared client-side Image Compressor & Share Helpers for zjzy.loc.cc */
+/* Shared client-side Image Compressor & Share Helpers for main.d3m021i1p92bhz.amplifyapp.com */
 (function (global) {
   'use strict';
 

@@ -301,11 +301,11 @@
     ctx.fillText('扫码查 100 项补贴羊毛 + 测算今年退税国补金额', 112, footTop + 14);
     ctx.fillStyle = '#525B55';
     ctx.font = '500 24px "PingFang SC","Microsoft YaHei",sans-serif';
-    ctx.fillText('zjzy.loc.cc/deals/ · 免登录 · 官方正规通路', 112, footTop + 62);
+    ctx.fillText('main.d3m021i1p92bhz.amplifyapp.com/deals/ · 免登录 · 官方正规通路', 112, footTop + 62);
 
     if (window.ZizaiQR) {
       try {
-        var qr = window.ZizaiQR.encode('https://zjzy.loc.cc/deals/');
+        var qr = window.ZizaiQR.encode('https://main.d3m021i1p92bhz.amplifyapp.com/deals/');
         var qrBox = 126;
         var qrX = W - 112 - qrBox;
         var qrY = footTop - 2;
@@ -582,8 +582,8 @@
         var items = getClaimedItems();
         var saved = items.reduce(function (s, d) { return s + d.value; }, 0);
         var msg = items.length > 0
-          ? '我刚在自在小站对照「2026 全网 100 项国家补贴与官方免费羊毛百科」勾选了 ' + items.length + ' 项（预计可省/可领 ¥' + saved.toLocaleString('zh-CN') + '），含个税7项退税、手机家电15%国补、考证领2000补贴、免费知网和 AI 零元购：https://zjzy.loc.cc/deals/'
-          : '吐血整理！2026 全网 100 项国家补贴与官方免费羊毛百科（总价值 ¥' + totalAllValue.toLocaleString('zh-CN') + '+），从个税退税、家电手机国补、父母免费体检到 Cursor/魔搭/即梦免费 AI 全收录：https://zjzy.loc.cc/deals/';
+          ? '我刚在自在小站对照「2026 全网 100 项国家补贴与官方免费羊毛百科」勾选了 ' + items.length + ' 项（预计可省/可领 ¥' + saved.toLocaleString('zh-CN') + '），含个税7项退税、手机家电15%国补、考证领2000补贴、免费知网和 AI 零元购：https://main.d3m021i1p92bhz.amplifyapp.com/deals/'
+          : '吐血整理！2026 全网 100 项国家补贴与官方免费羊毛百科（总价值 ¥' + totalAllValue.toLocaleString('zh-CN') + '+），从个税退税、家电手机国补、父母免费体检到 Cursor/魔搭/即梦免费 AI 全收录：https://main.d3m021i1p92bhz.amplifyapp.com/deals/';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(msg).then(function () { showToast('已复制 100 项百科分享文案，可直接转发微信群或朋友圈'); });
         }
