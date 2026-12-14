@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://zjzy.loc.cc/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://zjzy.loc.cc/tools/id-photo/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://zjzy.loc.cc/deals/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>

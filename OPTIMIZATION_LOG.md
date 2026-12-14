@@ -101,3 +101,16 @@
   - 统一全站 31 个活跃 HTML 页面的样式表引用至 `/styles.css?v=18`，升级 `sw.js` 缓存至 `zjzy-static-v18`，同步更新 `sitemap.xml` 中 `/`、`/deals/`、`/deals/china-gov-subsidies/` 的 `<lastmod>` 为 `2026-12-12`，并移除 `llms.txt` 文件头部的 UTF-8 BOM。
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`）；CSS 括号闭合校验（666 组）与 `< 0.8125rem` 字号清零校验全部通过。
+
+## 2026-12-14（证件照工具页轮换、每日动态同步与全站 v20 缓存对齐）
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`tools/id-photo/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=20`）
+- **每日合规羊毛动态同步（`2026-12-14`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-14`，更新年底窗口倒计时为 **余 17 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），补充夫妻分摊比例合计不超过 100%、移动 `HF→10658999`/`JF→10086`、联通 `JFJF→10010` 及防范清零钓鱼短信提醒，同步 `deals/index.html` 的 `dateModified` 为 `2026-12-14`。
+  - 所有收录动态均为可核验官方政务渠道与开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`tools/id-photo/` + `styles.css`）**：
+  - **补齐 `styles.css` 缺失类与消去内联样式**：新增 `.preset-row`（40px 触控热区 + `.preset-swatch` 实体色块标）、`.canvas-stage-col`、`.id-photo-canvas` 与 `.canvas-stage-note`，替换 `tools/id-photo/index.html` 原有内联样式，严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无 `transition: all`。
+  - **证件照工具页结构与 GEO 资产升级**：新增 `.tool-trust-strip` 隐私保障条、`.metric-grid-3` 规格概览条与三步操作引导头（`.tool-step-head` + `.tool-divider`）；补全 OpenGraph / Twitter Card 与 `BreadcrumbList` + `SoftwareApplication` + `FAQPage` JSON-LD；新增「常见证件照尺寸、像素与用途速查表」`<table>`（含一寸/小二寸护照/大二寸/考公社保 300 DPI 标准，移动端自动首列吸顶横滑）、「出片更干净的 3 个细节」`.tips-callout` 及 4 项 `.faq-item` 折叠问答，补齐顶部「分享本页」与页脚「复制本页链接」交互。
+- **缓存与索引同步**：
+  - 修复此前 HTML（`?v=18`）与 `sw.js`（`v19`）版本号未对齐问题，统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=20`，同步升级 `sw.js` 为 `zjzy-static-v20`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/tools/id-photo/` 的 `<lastmod>` 为 `2026-12-14`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 增至 27 页、`<table>` 增至 12 处）；CSS 括号闭合（676 组）、`id-photo.js` 全量 DOM ID 与全站 JSON-LD 解析校验均通过。

@@ -10,6 +10,95 @@
   <link rel="canonical" href="https://zjzy.loc.cc/tools/id-photo/">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230038D4'/%3E%3Cpath d='M19 22h26l-24 20h24' fill='none' stroke='%23F9FBFF' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="自在小站">
+  <meta property="og:title" content="纯本地证件照裁剪与一键换底色（一寸/二寸/考公 · 白蓝红底）· 自在小站">
+  <meta property="og:description" content="免费免登录的纯本地证件照制作工具：支持一寸、小二寸、大二寸、考公与社保标准像素裁剪，边缘智能换白底/蓝底/红底，100% 在浏览器离线完成，绝不上传人脸隐私。">
+  <meta property="og:url" content="https://zjzy.loc.cc/tools/id-photo/">
+  <meta property="og:image" content="https://zjzy.loc.cc/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="纯本地证件照裁剪与一键换底色（一寸/二寸/考公 · 白蓝红底）· 自在小站">
+  <meta name="twitter:description" content="免费免登录的纯本地证件照制作工具：支持一寸、小二寸、大二寸、考公与社保标准像素裁剪，边缘智能换白底/蓝底/红底，100% 在浏览器离线完成，绝不上传人脸隐私。">
+  <meta name="twitter:image" content="https://zjzy.loc.cc/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "自在小站",
+          "item": "https://zjzy.loc.cc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "纯本地证件照裁剪与换底色",
+          "item": "https://zjzy.loc.cc/tools/id-photo/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "纯本地证件照裁剪与一键换底色工具",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "url": "https://zjzy.loc.cc/tools/id-photo/",
+      "description": "免费免登录的纯本地证件照制作工具：支持一寸、小二寸、大二寸、考公与社保标准像素裁剪，边缘智能换白底/蓝底/红底，100% 在浏览器离线完成，绝不上传人脸隐私。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "我的人像照片会被上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝对不会。裁剪缩放与背景边缘替换全部基于浏览器原生 Canvas 像素运算在本地完成，打开页面后即使断开网络也可以正常导出，人脸隐私完全留在你的设备内。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么换底色后头发边缘还有一点白边或杂边？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常见原因是拍摄背景光线不均或存在阴影。请用鼠标或手指轻轻向右调大「抠底容差」（建议 32–52 区间微调），算法会自动对发丝边界进行柔和羽化混合；若衣服颜色与墙面过于接近，则适当调小容差。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "考公、教资、四六级和护照应该分别选哪种尺寸与底色？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "国考/省考及社保卡通常要求 358×441px（或 295×413px 一寸）白底或浅蓝底；护照与港澳台通行证常用小二寸 413×531px 纯白底；普通简历、驾照与一般报名通用一寸 295×413px。请以当次招考或办证系统的最新公告为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "报名系统提示证件照文件体积太大或过小怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "导出格式默认选择 JPG，体积轻巧且兼容几乎所有政务和报名系统；若特定网站仍限制文件上限（如 30KB 或 200KB 以内），可将导出的证件照直接拖入本站纯本地图片压缩工具进一步调整画质。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
   <script>
     (function () {
       try {
@@ -19,7 +108,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=18">
+  <link rel="stylesheet" href="/styles.css?v=20">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -49,6 +138,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn" data-share-page aria-label="分享本工具给朋友">
+          <span>分享本页</span>
+        </button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="切换浅色或深色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="3.5"/>
@@ -72,20 +164,50 @@
       <div class="deck-head">
         <div class="deck-title-group">
           <h1 id="pageTitle">纯本地证件照裁剪 &amp; 一键换底色</h1>
-          <p class="deck-subtitle">免费裁出一寸、二寸、护照、考公与社保标准像素，纯色背景一键换白/蓝/红底。100% 浏览器离线运行，绝不上传人脸照片。</p>
+          <p class="deck-subtitle">免费裁出一寸、小二寸、大二寸、护照与考公社保标准像素，纯色背景一键换白/蓝/红底。100% 浏览器离线运行，绝不上传人脸照片。</p>
+          <div class="tool-trust-strip" aria-label="隐私与规格保障">
+            <span class="trust-pill">100% 本地 Canvas 处理</span>
+            <span class="trust-pill">断网可用 · 人脸不上传</span>
+            <span class="trust-pill">300 DPI 标准像素裁切</span>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="tool-panel" aria-label="纯本地证件照工具">
+      <div class="metric-grid-3" aria-label="支持规格概览">
+        <div class="metric-box">
+          <span>常用标准尺寸（4 套）</span>
+          <strong class="tnum">295×413 起</strong>
+        </div>
+        <div class="metric-box">
+          <span>一键替换纯色背景</span>
+          <strong>白 · 蓝 · 红 · 灰</strong>
+        </div>
+        <div class="metric-box">
+          <span>隐私与导出格式</span>
+          <strong>零上传 · JPG/PNG</strong>
+        </div>
+      </div>
+
       <div class="split-panel">
         <div class="panel-col">
+          <div class="tool-step-head">
+            <span class="tool-step-num">第一步</span>
+            <span>选择、拖入或按 Ctrl+V 粘贴正面人像照</span>
+          </div>
           <label class="dropzone" id="idDropzone">
             <input type="file" id="idFileInput" accept="image/*" hidden>
             <strong>点击选择、拖入或 Ctrl+V 粘贴人像照片</strong>
-            <span class="helper-text">建议使用白墙或纯色背景正面照，边缘识别最干净</span>
+            <span class="helper-text">建议使用白墙或浅色纯色背景正面照，边缘识别最干净</span>
           </label>
 
+          <div class="tool-divider" aria-hidden="true"></div>
+
+          <div class="tool-step-head">
+            <span class="tool-step-num">第二步</span>
+            <span>选择寸照尺寸、背景色与边缘羽化容差</span>
+          </div>
           <div class="form-grid-2">
             <div>
               <label class="field-label" for="idSize">标准寸照尺寸</label>
@@ -109,27 +231,39 @@
           </div>
 
           <div class="preset-row" aria-label="底色快捷切换">
-            <button type="button" class="btn-subtle" data-bg-preset="#FFFFFF">白底</button>
-            <button type="button" class="btn-subtle" data-bg-preset="#438EDB">蓝底</button>
-            <button type="button" class="btn-subtle" data-bg-preset="#D92B2B">红底</button>
-            <button type="button" class="btn-subtle" data-bg-preset="original">原底</button>
+            <button type="button" class="btn-subtle" data-bg-preset="#FFFFFF">
+              <span class="preset-swatch is-white" aria-hidden="true"></span>
+              <span>白底</span>
+            </button>
+            <button type="button" class="btn-subtle" data-bg-preset="#438EDB">
+              <span class="preset-swatch is-blue" aria-hidden="true"></span>
+              <span>蓝底</span>
+            </button>
+            <button type="button" class="btn-subtle" data-bg-preset="#D92B2B">
+              <span class="preset-swatch is-red" aria-hidden="true"></span>
+              <span>红底</span>
+            </button>
+            <button type="button" class="btn-subtle" data-bg-preset="original">
+              <span class="preset-swatch is-original" aria-hidden="true"></span>
+              <span>保留原底</span>
+            </button>
           </div>
 
           <div class="form-grid-2">
             <div>
               <label class="field-label" for="idTolerance">抠底容差：<span class="tnum" id="idToleranceVal">36</span>（发丝边缘微调）</label>
-              <input type="range" id="idTolerance" min="10" max="85" value="36" step="1" style="width:100%;">
+              <input type="range" id="idTolerance" min="10" max="85" value="36" step="1">
             </div>
             <div>
               <label class="field-label" for="idZoom">人像缩放：<span class="tnum" id="idZoomVal">100%</span></label>
-              <input type="range" id="idZoom" min="80" max="180" value="100" step="2" style="width:100%;">
+              <input type="range" id="idZoom" min="80" max="180" value="100" step="2">
             </div>
           </div>
 
           <div class="form-grid-2">
             <div>
               <label class="field-label" for="idShiftY">上下微调：<span class="tnum" id="idShiftYVal">0%</span></label>
-              <input type="range" id="idShiftY" min="-30" max="30" value="0" step="1" style="width:100%;">
+              <input type="range" id="idShiftY" min="-30" max="30" value="0" step="1">
             </div>
             <div>
               <label class="field-label" for="idFormat">导出格式</label>
@@ -140,6 +274,12 @@
             </div>
           </div>
 
+          <div class="tool-divider" aria-hidden="true"></div>
+
+          <div class="tool-step-head">
+            <span class="tool-step-num">第三步</span>
+            <span>核对头顶留白并导出标准证件照</span>
+          </div>
           <div class="action-bar">
             <button type="button" class="btn-subtle" id="idResetPosBtn">重置缩放位置</button>
             <button type="button" class="btn-primary" id="idDownloadBtn">导出标准证件照</button>
@@ -147,9 +287,110 @@
           <p class="helper-text" id="idStatus">提示：若边缘有少量杂边，轻轻左右拖动「抠底容差」即可平滑过渡。</p>
         </div>
 
-        <div class="canvas-stage" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
-          <canvas id="idCanvas" style="max-width:340px;width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow-card);" aria-label="证件照实时预览"></canvas>
+        <div class="canvas-stage canvas-stage-col">
+          <canvas id="idCanvas" class="id-photo-canvas" aria-label="证件照实时预览"></canvas>
+          <p class="canvas-stage-note">预览按 300 DPI 标准像素实时渲染，头顶建议保留约 1/10 空白，双肩对称入画。</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="specTableTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="specTableTitle">常见证件照尺寸、像素与用途速查表</h2>
+          <p class="section-desc">按 300 DPI 标准冲印与政务网报名常见规范整理，具体以当次官方公告要求为准</p>
+        </div>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>证件规格</th>
+              <th>物理尺寸 (mm)</th>
+              <th>标准像素 (300 DPI)</th>
+              <th>常用背景色</th>
+              <th>典型办理与报名场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>一寸标准照</strong></td>
+              <td class="tnum">25 × 35 mm</td>
+              <td class="tnum">295 × 413 px</td>
+              <td>白底 / 蓝底 / 红底</td>
+              <td>简历求职、驾照体检、资格证书、普通政务备案</td>
+            </tr>
+            <tr>
+              <td><strong>小二寸 / 护照签证</strong></td>
+              <td class="tnum">33 × 48 mm</td>
+              <td class="tnum">413 × 531 px</td>
+              <td>纯白底（浅色衣避开）</td>
+              <td>中国护照、港澳台通行证、部分国家签证及执业资格报名</td>
+            </tr>
+            <tr>
+              <td><strong>大二寸标准照</strong></td>
+              <td class="tnum">35 × 49 mm</td>
+              <td class="tnum">413 × 579 px</td>
+              <td>白底 / 蓝底</td>
+              <td>职称评审、学历档案、部分事业单位纸质报名表</td>
+            </tr>
+            <tr>
+              <td><strong>考公 / 社保卡</strong></td>
+              <td class="tnum">26 × 32 mm（约）</td>
+              <td class="tnum">358 × 441 px</td>
+              <td>纯白底 / 政务浅蓝底</td>
+              <td>国考省考网报、社保卡申领、部分教资与招录系统</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tips-callout" aria-labelledby="idTipsTitle">
+      <div class="tips-callout-head">
+        <h2 id="idTipsTitle">出片更干净、审核一次过的 3 个细节</h2>
+        <a class="text-btn" href="/tools/image-compress/">需要压小文件体积？去本地压缩 ↗</a>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 正面均匀采光，避开强逆光</strong>
+          <p>站在白墙或浅色纯色墙面前半步，面向窗户自然光拍摄，减少耳后与肩部浓重投影，换白/蓝/红底边缘更自然。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 衣领颜色与目标底色错开</strong>
+          <p>导纯白底尽量穿深色有领上衣；导蓝底避开同色系浅蓝衬衫，避免抠底容差调高时把衣领边缘一并吃掉。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 发送非官方渠道前顺手加水印</strong>
+          <p>如向中介、租房或非官方邮箱提交照片，导出后可前往 <a href="/tools/watermark/">防盗水印工具</a> 斜向铺满用途说明，防止被挪用。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faqTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="faqTitle">常见问题</h2>
+          <p class="section-desc">关于人脸隐私、发丝边缘微调与报考尺寸标准的简明说明</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>我的人像照片会被上传到服务器吗？</summary>
+          <p>绝对不会。裁剪缩放与背景边缘替换全部基于浏览器原生 Canvas 像素运算在本地完成，打开页面后即使断开网络也可以正常导出，人脸隐私完全留在你的设备内。</p>
+        </details>
+        <details class="faq-item">
+          <summary>为什么换底色后头发边缘还有一点白边或杂边？</summary>
+          <p>常见原因是拍摄背景光线不均或存在阴影。请轻轻向右调大「抠底容差」（建议 32–52 区间微调），算法会自动对发丝边界进行柔和羽化混合；若衣服颜色与墙面过于接近，则适当调小容差。</p>
+        </details>
+        <details class="faq-item">
+          <summary>考公、教资、四六级和护照应该分别选哪种尺寸与底色？</summary>
+          <p>国考/省考及社保卡通常要求 358×441px（或 295×413px 一寸）白底或浅蓝底；护照与港澳台通行证常用小二寸 413×531px 纯白底；普通简历、驾照与一般报名通用一寸 295×413px。请以当次招考或办证系统的最新公告为准。</p>
+        </details>
+        <details class="faq-item">
+          <summary>报名系统提示证件照文件体积太大或过小怎么办？</summary>
+          <p>导出格式默认选择 JPG，体积轻巧且兼容几乎所有政务和报名系统；若特定网站仍限制文件上限（如 30KB 或 200KB 以内），可将导出的证件照直接拖入 <a href="/tools/image-compress/">纯本地图片压缩工具</a> 进一步调整画质与尺寸。</p>
+        </details>
       </div>
     </section>
 
@@ -159,6 +400,7 @@
           <h2 id="moreToolsTitle">办事一条龙配套神器</h2>
           <p class="section-desc">裁完证件照，顺手加防盗水印、压到 2MB 以内或合拼成 PDF</p>
         </div>
+        <a class="text-btn" href="/">返回完整工作台 ↗</a>
       </div>
       <div class="directory-grid">
         <a class="dir-card" href="/tools/watermark/">
@@ -189,6 +431,7 @@
       </div>
       <div class="footer-links">
         <a href="/">回到工作台</a>
+        <button type="button" class="text-btn" id="copySiteUrlBtn">复制本页链接</button>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>

@@ -2049,6 +2049,55 @@ input[type="range"] {
   box-shadow: var(--shadow-sm);
 }
 
+.canvas-stage.canvas-stage-col {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.canvas-stage .id-photo-canvas {
+  max-width: 340px;
+  width: 100%;
+  height: auto;
+  box-shadow: var(--shadow-card);
+}
+
+.canvas-stage-note {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.preset-row .btn-subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+}
+
+.preset-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  flex-shrink: 0;
+}
+
+.preset-swatch.is-white { background: #FFFFFF; }
+.preset-swatch.is-blue { background: #438EDB; }
+.preset-swatch.is-red { background: #D92B2B; }
+.preset-swatch.is-original {
+  background: linear-gradient(135deg, #E2E8F5 50%, #B7C8E8 50%);
+}
+
 .metric-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
