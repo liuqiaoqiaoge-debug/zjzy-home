@@ -10,6 +10,95 @@
   <link rel="canonical" href="https://main.d3m021i1p92bhz.amplifyapp.com/tools/pdf-merge/">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230038D4'/%3E%3Cpath d='M19 22h26l-24 20h24' fill='none' stroke='%23F9FBFF' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="自在小站">
+  <meta property="og:title" content="纯本地多图合拼转 PDF 工具（发票/合同/证件离线合拼 A4）· 自在小站">
+  <meta property="og:description" content="免费免登录纯本地图片转 PDF 工具：把多张 JPG/PNG/WebP 照片、发票、合同或身份证正反面拖拽排序、旋转并一键合拼成标准 A4 多页 PDF，100% 离线零上传，免开 WPS/PDF 会员。">
+  <meta property="og:url" content="https://main.d3m021i1p92bhz.amplifyapp.com/tools/pdf-merge/">
+  <meta property="og:image" content="https://main.d3m021i1p92bhz.amplifyapp.com/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="纯本地多图合拼转 PDF 工具（发票/合同/证件离线合拼 A4）· 自在小站">
+  <meta name="twitter:description" content="免费免登录纯本地图片转 PDF 工具：把多张 JPG/PNG/WebP 照片、发票、合同或身份证正反面拖拽排序、旋转并一键合拼成标准 A4 多页 PDF，100% 离线零上传，免开 WPS/PDF 会员。">
+  <meta name="twitter:image" content="https://main.d3m021i1p92bhz.amplifyapp.com/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "自在小站",
+          "item": "https://main.d3m021i1p92bhz.amplifyapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "纯本地多图合拼转 PDF",
+          "item": "https://main.d3m021i1p92bhz.amplifyapp.com/tools/pdf-merge/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "纯本地多图合拼转标准 PDF 工具",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "url": "https://main.d3m021i1p92bhz.amplifyapp.com/tools/pdf-merge/",
+      "description": "免费免登录纯本地图片转 PDF 工具：把多张 JPG/PNG/WebP 照片、发票、合同或身份证正反面拖拽排序、旋转并一键合拼成标准 A4 多页 PDF，100% 离线零上传。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "合同、发票和身份证照片会被上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝对不会。图片读取、方向旋转、JPEG 压缩编码与 PDF 1.4 二进制流封装全部在你的浏览器本地内存中完成，打开页面后断网依然可以正常打包下载。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么横拍的发票或竖拍的证件方向歪了？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "添加图片后，在下方列表点击对应图片右侧的「旋转90°」即可顺时针逐次校正方向，同时支持「上移」「下移」调整页码顺序，导出前即可核对每页朝向。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "政务网或报销系统限制 PDF 不能超过 2MB 或 5MB 怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "工具默认会将单边超过 2000px 的大图等比缩放，若合拼后体积仍偏大，只需将「图片清晰度」滑块调至 65%–75% 后重新导出，文字和公章依然清晰且体积通常能缩小一半以上。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些图片格式，最多可以合拼多少页？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持浏览器原生解码的 JPG、PNG、WebP 等常见图片格式，也支持直接在页面按 Ctrl+V 粘贴截图；为保证移动端和低内存设备流畅导出，单次最多支持合拼 50 张图片。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
   <script>
     (function () {
       try {
@@ -19,7 +108,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=21">
+  <link rel="stylesheet" href="/styles.css?v=22">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -49,6 +138,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn" data-share-page aria-label="分享本工具给朋友">
+          <span>分享本页</span>
+        </button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="切换浅色或深色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="3.5"/>
@@ -73,19 +165,49 @@
         <div class="deck-title-group">
           <h1 id="pageTitle">纯本地多图合拼转标准 PDF</h1>
           <p class="deck-subtitle">把多张合同拍照、发票、身份证正反面或作业图片离线合拼成一份标准 A4 多页 PDF，支持调序、旋转与压缩体积，免开会员、零上传。</p>
+          <div class="tool-trust-strip" aria-label="隐私与打包保障">
+            <span class="trust-pill">100% 本地二进制打包</span>
+            <span class="trust-pill">断网可用 · 合同证件零上传</span>
+            <span class="trust-pill">支持 50 张 · 拖拽与 Ctrl+V</span>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="tool-panel" aria-label="多图合拼转 PDF 工作台">
+      <div class="metric-grid-3" aria-label="工具能力概览">
+        <div class="metric-box">
+          <span>单次合拼上限</span>
+          <strong class="tnum">50 张图片</strong>
+        </div>
+        <div class="metric-box">
+          <span>标准输出版式</span>
+          <strong>A4 竖/横 · 原图</strong>
+        </div>
+        <div class="metric-box">
+          <span>隐私与导出封装</span>
+          <strong>零上传 · PDF 1.4</strong>
+        </div>
+      </div>
+
+      <div class="tool-step-head">
+        <span class="tool-step-num">第一步</span>
+        <span>点击多选、拖入图片或按 Ctrl+V 直接粘贴截图</span>
+      </div>
       <label class="dropzone" id="pdfDropzone">
         <input type="file" id="pdfFileInput" accept="image/*" multiple hidden>
         <strong>点击多选、批量拖入或 Ctrl+V 粘贴图片（最多 50 张）</strong>
-        <span class="helper-text">纯浏览器离线二进制打包，合同与证件绝不离开你的设备</span>
+        <span class="helper-text">支持 JPG / PNG / WebP，纯浏览器离线二进制打包，合同与证件绝不离开你的设备</span>
       </label>
 
-      <div class="form-grid-2" style="margin-top:16px;">
-        <div>
+      <div class="tool-divider" aria-hidden="true"></div>
+
+      <div class="tool-step-head">
+        <span class="tool-step-num">第二步</span>
+        <span>设置页面版式、页边距留白与清晰度体积</span>
+      </div>
+      <div class="form-grid-2">
+        <div class="field-group">
           <label class="field-label" for="pdfLayout">PDF 页面尺寸</label>
           <select id="pdfLayout" class="field-select">
             <option value="a4-portrait" selected>标准 A4 竖版（210×297mm，打印/政务最常用）</option>
@@ -93,7 +215,7 @@
             <option value="fit">按每张原图比例自适应页面</option>
           </select>
         </div>
-        <div>
+        <div class="field-group">
           <label class="field-label" for="pdfMargin">页边距留白</label>
           <select id="pdfMargin" class="field-select">
             <option value="0">无边距（铺满页面）</option>
@@ -101,23 +223,131 @@
             <option value="48">宽松打印边距（约 17mm）</option>
           </select>
         </div>
-        <div>
+        <div class="field-group">
           <label class="field-label" for="pdfQuality">图片清晰度：<span class="tnum" id="pdfQualityVal">85%</span>（调低可显著减小 PDF 体积）</label>
-          <input type="range" id="pdfQuality" min="45" max="95" value="85" step="5" style="width:100%;margin-top:8px;">
+          <div class="field-range-wrap">
+            <input type="range" id="pdfQuality" min="45" max="95" value="85" step="5">
+          </div>
         </div>
-        <div>
+        <div class="field-group">
           <label class="field-label" for="pdfFileName">导出 PDF 文件名</label>
           <input type="text" id="pdfFileName" class="field-input" value="自在小站-合拼文档" maxlength="60">
         </div>
       </div>
 
-      <p class="helper-text" id="pdfStatus" style="margin-top:14px;"></p>
-      <p class="helper-text" id="pdfEmptyNote">尚未添加图片，先拖入 1 张或多张图片吧。</p>
-      <ul class="img-result-list" id="pdfFileList" style="margin-top:10px;"></ul>
+      <div class="tool-divider" aria-hidden="true"></div>
 
-      <div class="action-bar" style="margin-top:16px;">
+      <div class="tool-step-head">
+        <span class="tool-step-num">第三步</span>
+        <span>核对图片顺序与朝向，一键离线生成多页 PDF</span>
+      </div>
+      <p class="helper-text" id="pdfStatus"></p>
+      <p class="helper-text" id="pdfEmptyNote">尚未添加图片，先拖入 1 张或多张图片吧。</p>
+      <ul class="img-result-list" id="pdfFileList" aria-label="待合拼图片列表"></ul>
+
+      <div class="action-bar">
         <button type="button" class="btn-subtle" id="pdfClearBtn" hidden>清空全部图片</button>
         <button type="button" class="btn-primary" id="pdfExportBtn" disabled>一键生成并下载 PDF</button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pdfPresetsTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="pdfPresetsTitle">常见多图合拼 PDF 场景与参数推荐表</h2>
+          <p class="section-desc">按政务网办、财务报销与纸质打印四类高频需求整理的推荐版式与压缩比</p>
+        </div>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>使用场景</th>
+              <th>推荐页面尺寸</th>
+              <th>推荐页边距</th>
+              <th>清晰度建议</th>
+              <th>操作提示与联动工具</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>身份证正反面 / 户口本</strong></td>
+              <td>标准 A4 竖版</td>
+              <td>标准窄边距（约 8mm）</td>
+              <td class="tnum">80%–85%</td>
+              <td>建议先用 <a href="/tools/watermark/">防盗水印工具</a> 铺满用途后再合拼</td>
+            </tr>
+            <tr>
+              <td><strong>电子发票 / 报销单据</strong></td>
+              <td>标准 A4 横版或竖版</td>
+              <td>标准窄边距（约 8mm）</td>
+              <td class="tnum">75%–85%</td>
+              <td>金额与税号清晰可辨，单张横向截图可选 A4 横版</td>
+            </tr>
+            <tr>
+              <td><strong>多页合同 / 协议拍照</strong></td>
+              <td>标准 A4 竖版</td>
+              <td>宽松打印边距（约 17mm）</td>
+              <td class="tnum">70%–80%</td>
+              <td>多页上传超限（如 ≤5MB）时将清晰度调至 70% 即可大幅瘦身</td>
+            </tr>
+            <tr>
+              <td><strong>作业扫描件 / 长图归档</strong></td>
+              <td>按原图比例自适应</td>
+              <td>无边距（铺满页面）</td>
+              <td class="tnum">80%–90%</td>
+              <td>保留原图纵横比不裁切留白，适合平板批注与电子阅读</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tips-callout" aria-labelledby="pdfTipsTitle">
+      <div class="tips-callout-head">
+        <h2 id="pdfTipsTitle">合拼更清晰、传政务网不超限的 3 个细节</h2>
+        <a class="text-btn" href="/tools/watermark/">证件先加防盗水印再去合拼 ↗</a>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 敏感证件先加水印再合拼</strong>
+          <p>提交租房合同、身份证或营业执照扫描件前，先用 <a href="/tools/watermark/">防盗水印工具</a> 斜向铺满用途说明，再导出图片并合拼为 PDF。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 手机竖拍横倒一键校正 90°</strong>
+          <p>部分手机拍摄发票或表格会横置，添加到列表后直接点击「旋转90°」即可校正直立，打印和审核无需歪头查看。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 清晰度 75% 兼顾公章与体积</strong>
+          <p>默认 85% 适合存档打印；若报销或报名系统限制 PDF 体积，调低至 70%–75% 可将 10 页合同压进 2MB 左右。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faqTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="faqTitle">常见问题</h2>
+          <p class="section-desc">关于文档隐私、方向旋转、压缩控体积与格式兼容的说明</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>合同、发票和身份证照片会被上传到服务器吗？</summary>
+          <p>绝对不会。图片读取、方向旋转、JPEG 压缩编码与 PDF 1.4 二进制流封装全部在你的浏览器本地内存中完成，打开页面后断网依然可以正常打包下载。</p>
+        </details>
+        <details class="faq-item">
+          <summary>为什么横拍的发票或竖拍的证件方向歪了？</summary>
+          <p>添加图片后，在下方列表点击对应图片右侧的「旋转90°」即可顺时针逐次校正方向，同时支持「上移」「下移」调整页码顺序，导出前即可核对每页朝向。</p>
+        </details>
+        <details class="faq-item">
+          <summary>政务网或报销系统限制 PDF 不能超过 2MB 或 5MB 怎么办？</summary>
+          <p>工具默认会将单边超过 2000px 的大图等比缩放，若合拼后体积仍偏大，只需将「图片清晰度」滑块调至 65%–75% 后重新导出，文字和公章依然清晰且体积通常能缩小一半以上。</p>
+        </details>
+        <details class="faq-item">
+          <summary>支持哪些图片格式，最多可以合拼多少页？</summary>
+          <p>支持浏览器原生解码的 JPG、PNG、WebP 等常见图片格式，也支持直接在页面按 Ctrl+V 粘贴截图；为保证移动端和低内存设备流畅导出，单次最多支持合拼 50 张图片。</p>
+        </details>
       </div>
     </section>
 
@@ -127,6 +357,7 @@
           <h2 id="moreToolsTitle">办事配套本地神器</h2>
           <p class="section-desc">免登录、无广告，全部数据留在浏览器本地</p>
         </div>
+        <a class="text-btn" href="/">返回完整工作台 ↗</a>
       </div>
       <div class="directory-grid">
         <a class="dir-card" href="/tools/id-photo/">
@@ -157,6 +388,7 @@
       </div>
       <div class="footer-links">
         <a href="/">回到工作台</a>
+        <button type="button" class="text-btn" id="copySiteUrlBtn">复制本页链接</button>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>

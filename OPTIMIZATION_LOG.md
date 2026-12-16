@@ -114,3 +114,23 @@
   - 修复此前 HTML（`?v=18`）与 `sw.js`（`v19`）版本号未对齐问题，统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=20`，同步升级 `sw.js` 为 `zjzy-static-v20`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/tools/id-photo/` 的 `<lastmod>` 为 `2026-12-14`。
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 增至 27 页、`<table>` 增至 12 处）；CSS 括号闭合（676 组）、`id-photo.js` 全量 DOM ID 与全站 JSON-LD 解析校验均通过。
+
+
+## 2026-12-16（多图合拼 PDF 工具页轮换、每日动态同步、四站安全巡检与全站 v22 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，1 个链路提醒**。
+  - `[PASS]` 自在小站（`main.d3m021i1p92bhz.amplifyapp.com`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`main.d2pum8lsjje1y9.amplifyapp.com`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`main.dlbp1wfz2rks8.amplifyapp.com`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`（`[WARN]` WeChat UA 直连波动，经代理访问正常）。
+  - `[PASS]` 华夏茶典·传统茶道（`main.dtu4c54vrg50g.amplifyapp.com`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`tools/pdf-merge/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=22`）
+- **每日合规羊毛动态同步（`2026-12-16`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-16`，更新年底窗口倒计时为 **余 15 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-16`。
+  - 所有收录动态均为可核验官方政务渠道与开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`tools/pdf-merge/` + `styles.css`）**：
+  - **消除内联样式与移动端触控优化**：在 `styles.css` 新增 `.img-result-list:empty` 折叠与 `.field-range-wrap` 滑块间距类，去除 `tools/pdf-merge/index.html` 原有 5 处内联 `style="..."`；优化 `.pdf-item-row` 悬停边界反馈与移动端（`<=780px`）`.pdf-item-actions` 右对齐全宽换行及 `40px` 触控按钮高度，严格遵循三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无 `transition: all`。
+  - **多图合拼 PDF 页结构与 GEO 资产升级**：补全 OpenGraph / Twitter Card 与 `BreadcrumbList` + `SoftwareApplication` + `FAQPage` JSON-LD；新增 `.tool-trust-strip` 隐私保障条、`.metric-grid-3` 能力概览条与三步操作引导头（`.tool-step-head` + `.tool-divider`）；新增「常见多图合拼 PDF 场景与参数推荐表」`<table>`（覆盖身份证正反面、电子发票报销、多页合同、作业扫描件推荐参数）、「合拼更清晰、传政务网不超限的 3 个细节」`.tips-callout` 及 4 项 `.faq-item` 折叠问答，补齐顶部「分享本页」与页脚「复制本页链接」交互。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=22`，同步升级 `sw.js` 为 `zjzy-static-v22`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/tools/pdf-merge/` 的 `<lastmod>` 为 `2026-12-16`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 增至 28 页、`<table>` 增至 13 处）；CSS 括号闭合（681 组）、`pdf-merge.js` 全量 DOM ID 与 `tools/pdf-merge/index.html` JSON-LD 解析校验均通过。

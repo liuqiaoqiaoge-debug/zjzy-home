@@ -1678,6 +1678,14 @@ input[type="range"] {
   gap: 8px;
 }
 
+.img-result-list:empty {
+  display: none;
+}
+
+.field-range-wrap {
+  padding: 6px 0 2px;
+}
+
 .img-result-item {
   display: flex;
   align-items: center;
@@ -3723,22 +3731,29 @@ input[type="range"] {
 .pdf-item-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  transition: border-color 160ms var(--ease);
+}
+
+.pdf-item-row:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
 .pdf-item-actions {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
   flex-shrink: 0;
 }
 
 .pdf-item-actions .btn-subtle {
-  padding: 5px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
   font-size: var(--text-sm);
 }
 
@@ -3750,6 +3765,16 @@ input[type="range"] {
 
   .pdf-item-row {
     flex-wrap: wrap;
+  }
+
+  .pdf-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .pdf-item-actions .btn-subtle {
+    min-height: 40px;
+    padding: 8px 12px;
   }
 }
 
