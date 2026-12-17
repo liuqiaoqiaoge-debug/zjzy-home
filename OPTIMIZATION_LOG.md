@@ -134,3 +134,22 @@
   - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=22`，同步升级 `sw.js` 为 `zjzy-static-v22`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/tools/pdf-merge/` 的 `<lastmod>` 为 `2026-12-16`。
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 增至 28 页、`<table>` 增至 13 处）；CSS 括号闭合（681 组）、`pdf-merge.js` 全量 DOM ID 与 `tools/pdf-merge/index.html` JSON-LD 解析校验均通过。
+
+## 2026-12-17（身份证加水印指南页轮换、每日动态同步、四站安全巡检与全站 v23 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，0 个链路提醒**。
+  - `[PASS]` 自在小站（`https://main.d3m021i1p92bhz.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`https://main.d2pum8lsjje1y9.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`https://main.dlbp1wfz2rks8.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 华夏茶典·传统茶道（`https://main.dtu4c54vrg50g.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`guide/id-card-watermark/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=23`）
+- **每日合规羊毛动态同步（`2026-12-17`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-17`，更新年底窗口倒计时为 **余 14 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-17`。
+  - 仅收录可核验官方政务渠道与开源仓库（Google Gemini CLI、Cloudflare Workers AI、国家个税 App、三大运营商官方通路），零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`guide/id-card-watermark/` + `styles.css`）**：
+  - **排版细节与全局溢出防御升级（`styles.css`）**：在 `html, body` 补充 `overflow-x: clip`（保留 `position: sticky` 同时杜绝横向溢出）；新增 `h1, h2, h3` `text-wrap: balance` 与 `.article-body p, .article-body li` `text-wrap: pretty` 防孤字；补齐 `.article-body code, .compare-table code` 等宽底纹样式与 `.section-flush` 工具类；全程严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无多层卡片外框、无 `transition: all`。
+  - **指南页信息层级与 GEO 资产升级**：在 `guide/id-card-watermark/index.html` 补充 `.tool-trust-strip` 要点条与 `.metric-grid-3`「30 秒防盗水印参数速览」；新增「5 大高频证件场景防盗水印参数推荐表」`<table>`（覆盖租房签约、入职背调/银行开户、宽带实名、营业执照招投标及线下手写标准，移动端自动首列吸顶横滑）；补充「防盗又过审：3 个容易踩坑的细节」`.tips-callout` 并联动 `/tools/watermark/`、`/tools/image-compress/` 与 `/tools/pdf-merge/`；扩充页面 `.faq-list` 与 `FAQPage` JSON-LD 至 4 项，同步正文示例日期及 `dateModified` 为 `2026-12-17`。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=23`，同步升级 `sw.js` 为 `zjzy-static-v23`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/guide/id-card-watermark/` 的 `<lastmod>` 为 `2026-12-17`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 增至 14 处）；全站 31 个 HTML `?v=23` 与 `sw.js` 零分裂校验通过。

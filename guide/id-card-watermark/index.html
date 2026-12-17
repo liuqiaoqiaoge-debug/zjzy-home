@@ -49,7 +49,7 @@
       "headline": "身份证与证件照片怎么安全加防盗水印？",
       "description": "租房、办卡、入职发身份证照片最怕被盗用。详解防盗水印的标准三要素写法、透明度和覆盖位置，并提供 100% 离线不上传的免费本地加水印工具。",
       "datePublished": "2026-11-30",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-17",
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://main.d3m021i1p92bhz.amplifyapp.com/guide/id-card-watermark/",
       "author": {
@@ -75,6 +75,22 @@
             "@type": "Answer",
             "text": "用黑色签字笔在证件图像边缘斜向手写「仅供办理 XX 使用，他用无效」，并注意笔画略微压住证件边框，避免被直接裁剪掉。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "只写「仅供本人使用」或只放在照片空白角落行不行？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不建议。没有写明具体业务用途与日期的水印无法限制对方或第三方二次挪用；只放在白边或角落的水印则很容易被直接裁切或涂抹去掉。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机拍的证件照大于 2MB 或平台不收 PNG 怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "加完防盗水印导出后，可再用本站纯本地图片压缩工具把体积压到 500KB–1.5MB 并转为 JPG 格式，全程不上传服务器。"
+          }
         }
       ]
     }
@@ -91,7 +107,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=22">
+  <link rel="stylesheet" href="/styles.css?v=23">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -148,8 +164,88 @@
         <div class="deck-title-group">
           <h1 id="pageTitle">身份证与证件照片怎么安全加防盗水印？</h1>
           <p class="deck-subtitle">发送电子版身份证、营业执照或学生证前花 10 秒加上规范水印，能挡掉 99% 的冒用与二次挪用风险。</p>
+          <div class="tool-trust-strip" aria-label="安全规范要点">
+            <span class="trust-pill">三要素标准模板</span>
+            <span class="trust-pill">过审透明度实测</span>
+            <span class="trust-pill">配套纯本地离线工具</span>
+          </div>
         </div>
         <button type="button" class="btn-subtle" data-share-page>复制推荐链接</button>
+      </div>
+    </section>
+
+    <section class="tool-panel" aria-label="30 秒防盗水印参数速览">
+      <div class="metric-grid-3">
+        <div class="metric-box">
+          <span>黄金倾角与透明度</span>
+          <strong class="tnum">-28° ~ -35° · 25%–32%</strong>
+          <p class="helper-text">斜向平铺压住边缘与空白区，既防裁切又不遮死五官与 OCR 号码</p>
+        </div>
+        <div class="metric-box">
+          <span>不可省略的三要素</span>
+          <strong>用途 + 日期 + 他用无效</strong>
+          <p class="helper-text">写清接收机构与具体办理事项，避免只写「仅供本人使用」留漏洞</p>
+        </div>
+        <div class="metric-box">
+          <span>隐私处理底线</span>
+          <strong class="tnum">100% 本地 Canvas</strong>
+          <p class="helper-text">选图前可先断网验证，身份证原图绝不经过任何第三方服务器</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-flush" aria-labelledby="sceneTableTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="sceneTableTitle">5 大高频证件场景防盗水印参数推荐表</h2>
+          <p class="section-desc">按常见审核宽严度整理标准文案与透明度区间，直接复制微调机构名称即可（手机端支持左右滑动对比）</p>
+        </div>
+        <a class="btn-primary" href="/tools/watermark/">一键套用预设模板 ↗</a>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>办理场景</th>
+              <th>推荐标准文案模板</th>
+              <th>角度 / 透明度建议</th>
+              <th>过审避坑提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>租房签约 / 公积金提取</strong></td>
+              <td><code>仅供 XX 房屋租赁签约使用，2026-12-17，他用无效</code></td>
+              <td>-30° 斜铺 / 28%–32%</td>
+              <td>正反面均需加注，压住证件国徽及头像边缘，防止被裁成空白照复用</td>
+            </tr>
+            <tr>
+              <td><strong>入职背调 / 银行开户</strong></td>
+              <td><code>仅供 XX 公司入职政审建档使用，2026-12-17，他用无效</code></td>
+              <td>-28° 斜铺 / 24%–28%</td>
+              <td>银行与政务窗口多用 OCR 识别，切勿把深色字完全压在身份证号末 4 位</td>
+            </tr>
+            <tr>
+              <td><strong>宽带装机 / 运营商实名</strong></td>
+              <td><code>仅供 XX 宽带新装实名核验使用，2026-12-17，他用无效</code></td>
+              <td>-30° 斜铺 / 25%–30%</td>
+              <td>线下营业厅或装维上门拍照时，同样建议在电子留底图或纸质件加注</td>
+            </tr>
+            <tr>
+              <td><strong>营业执照 / 资质招投标</strong></td>
+              <td><code>仅供 XX 项目投标资质核验使用，2026-12-17，他用无效</code></td>
+              <td>-35° 加密 / 30%–35%</td>
+              <td>覆盖统一社会信用代码与公章周边空白区，防止被他人套用授权投标</td>
+            </tr>
+            <tr>
+              <td><strong>线下纸质复印件手写</strong></td>
+              <td><code>仅供办理 XX 业务使用，他用无效</code>（黑色签字笔）</td>
+              <td>斜向手写跨过证件边框</td>
+              <td>笔画微压在证件外框线与人像衣领边缘处，不盖死姓名和签发机关</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -160,16 +256,38 @@
       <h2>二、防盗水印最规范的 3 要素写法</h2>
       <ol>
         <li><strong>限定唯一用途</strong>：明确写出「仅供办理 XX 业务 / XX 平台认证使用」，不要只写「仅限本人使用」。</li>
-        <li><strong>加上「他用无效」与日期</strong>：例如 <code>仅供 XX 房屋租赁签约使用，2026-11-30，他用无效</code>。</li>
-        <li><strong>斜向平铺覆盖关键边缘</strong>：将角度设在 -25° 到 -35° 之间、透明度 25%-35%，让文字轻微压过照片边角与号码空白处，但不要遮死头像五官和身份证号数字导致审核不通过。</li>
+        <li><strong>加上「他用无效」与日期</strong>：例如 <code>仅供 XX 房屋租赁签约使用，2026-12-17，他用无效</code>，防止去年办完的事被今年再次拿去抵押或注册。</li>
+        <li><strong>斜向平铺覆盖关键边缘</strong>：将角度设在 -25° 到 -35° 之间、透明度 25%-32%，让文字轻微压过照片边角与号码空白处，但不要遮死头像五官和身份证号数字导致审核不通过。</li>
       </ol>
 
       <h2>三、10 秒完成：纯本地离线免费加水印</h2>
-      <p>我们内置了完全运行在浏览器本地的防盗水印工具，内置租房、入职、办卡等常用模板，支持原图高清导出且断网可用。</p>
-      <div>
+      <p>我们内置了完全运行在浏览器本地的防盗水印工具，内置租房、入职、办卡、银行政务常用模板并自动带入今日日期，支持 <code>Ctrl+V</code> 直接粘贴截图、原图高清导出且断网可用。</p>
+      <div class="action-group">
         <a class="btn-primary" href="/tools/watermark/">立即打开纯本地证件防盗水印工具 ↗</a>
+        <a class="btn-subtle" href="/tools/image-compress/">导出后再压小文件体积 ↗</a>
       </div>
     </article>
+
+    <section class="tips-callout" aria-labelledby="wmGuideTipsTitle">
+      <div class="tips-callout-head">
+        <h2 id="wmGuideTipsTitle">防盗又过审：3 个容易踩坑的细节</h2>
+        <span class="section-desc">结合高频实操反馈整理，发证件前对照检查 5 秒</span>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 「仅供本人使用」几乎没有约束力</strong>
+          <p>宽泛写「本人使用」仍可被用于小额贷款、宽带开卡或网店注册；必须写明具体机构简称与办理事项，让非指定业务方一眼拒收。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 别只在白边打单个水印</strong>
+          <p>白边或四角单独水印 3 秒就能被裁掉。用 <a href="/tools/watermark/">防盗水印工具</a> 的斜向多行平铺，让文字压过证件底纹与边缘。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 超过平台 2MB 限制先压缩再合拼</strong>
+          <p>手机拍的原图常超 4MB，可用 <a href="/tools/image-compress/">本地图片压缩</a> 转成 JPG 压小体积；多页材料可用 <a href="/tools/pdf-merge/">多图合拼 PDF</a> 打包。</p>
+        </div>
+      </div>
+    </section>
 
     <section class="section" aria-labelledby="faqTitle">
       <div class="section-head">
@@ -186,6 +304,14 @@
         <details class="faq-item">
           <summary>纸质身份证复印件怎么写水印？</summary>
           <p>用黑色签字笔在证件图像边缘斜向手写「仅供办理 XX 使用，他用无效」，并注意笔画略微压住证件边框，避免被直接裁剪掉。</p>
+        </details>
+        <details class="faq-item">
+          <summary>只写「仅供本人使用」或只放在照片空白角落行不行？</summary>
+          <p>不建议。没有写明具体业务用途与日期的水印无法限制对方或第三方二次挪用；只放在白边或角落的水印则很容易被直接裁切或涂抹去掉。</p>
+        </details>
+        <details class="faq-item">
+          <summary>手机拍的证件照大于 2MB 或平台不收 PNG 怎么办？</summary>
+          <p>加完防盗水印导出后，可再用本站纯本地图片压缩工具把体积压到 500KB–1.5MB 并转为 JPG 格式，全程不上传服务器。</p>
         </details>
       </div>
     </section>
