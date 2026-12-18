@@ -2303,6 +2303,18 @@ input[type="range"] {
   border-top: none;
 }
 
+.article-body h3 {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.article-body .action-group {
+  margin-top: 4px;
+}
+
 .article-body p,
 .article-body li {
   max-width: 68ch;
@@ -2789,7 +2801,8 @@ input[type="range"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   padding-top: 10px;
   border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
   font-size: var(--text-sm);
@@ -2809,6 +2822,16 @@ input[type="range"] {
 @media (max-width: 820px) {
   .radar-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .radar-card {
+    padding: 16px;
+  }
+
+  .radar-card.is-alert {
+    padding: 18px 16px;
   }
 }
 

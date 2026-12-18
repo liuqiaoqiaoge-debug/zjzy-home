@@ -153,3 +153,23 @@
   - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=23`，同步升级 `sw.js` 为 `zjzy-static-v23`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/guide/id-card-watermark/` 的 `<lastmod>` 为 `2026-12-17`。
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 增至 14 处）；全站 31 个 HTML `?v=23` 与 `sw.js` 零分裂校验通过。
+
+## 2026-12-18（国内隐藏生活羊毛页轮换、每日动态同步、四站安全巡检与全站 v24 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，0 个链路提醒**。
+  - `[PASS]` 自在小站（`https://main.d3m021i1p92bhz.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`https://main.d2pum8lsjje1y9.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`https://main.dlbp1wfz2rks8.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 华夏茶典·传统茶道（`https://main.dtu4c54vrg50g.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`deals/china-life-perks/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=24`）
+- **每日合规羊毛动态同步（`2026-12-18`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-18`，更新年底窗口倒计时为 **余 13 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-18`。
+  - 全部收录条目均为可核验官方政务渠道与正版开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`deals/china-life-perks/` + `styles.css`）**：
+  - **视觉层次与窄屏自适应打磨（`styles.css`）**：补充 `.article-body h3` 与 `.article-body .action-group` 排版间距；为 `.radar-foot` 增设 `flex-wrap: wrap` 防止窄屏下提示语与外链挤压；在 `<=640px` 移动端收紧 `.radar-card` 与 `.radar-card.is-alert` 内边距提升留白均衡感。全程严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无多层卡片外框、无 `transition: all`。
+  - **国内隐藏生活羊毛页结构升级（`deals/china-life-perks/index.html`）**：移除 `<section class="section" style="padding-top:0;border-top:none;">` 内联样式改用 `.section-flush`；新增 `.tool-trust-strip` 核验要点条与 `.metric-grid-3`「30 秒国内隐藏生活羊毛速览」；统一三大运营商兑换话费短信口令（移动 `HF→10658999` / `JF→10086`、联通 `JFJF→10010`、电信 App / `JFDH→10001`）；新增「年底 13 天冲刺核验：最先该领哪 3 项容易过期福利？」与「领得更省心的 3 个实操细节」`.tips-callout`（联动 `/deals/china-gov-subsidies/`、`/tools/subsidy-calc/`、`/tools/watermark/` 与 `/guide/id-card-watermark/`）；将 `.faq-list` 与 `FAQPage` JSON-LD 扩充至 4 项，同步 `dateModified` 为 `2026-12-18`。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=24`，同步升级 `sw.js` 为 `zjzy-static-v24`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/deals/china-life-perks/` 的 `<lastmod>` 为 `2026-12-18`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 14 处）；全站 31 个 HTML `?v=24` 与 `sw.js` 零分裂校验通过。
+
