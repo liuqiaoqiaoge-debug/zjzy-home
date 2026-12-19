@@ -84,6 +84,14 @@
             "@type": "Answer",
             "text": "PNG 属于无损格式，画质滑块只对 WebP 和 JPG 生效。想明显减小 PNG 体积，建议切换到 WebP 或开启最大宽度限制。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "政务网或报名系统要求照片小于 2MB 或 200KB 怎么压最清晰？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先将输出格式设为 JPG（兼容所有政务与考试系统），最大宽度设为 1280px（证件照若已按标准寸照像素裁切可保持原尺寸），画质调至 75%–85% 即可轻松压到 200KB–1MB 且文字与人脸清晰。"
+          }
         }
       ]
     }
@@ -100,7 +108,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=24">
+  <link rel="stylesheet" href="/styles.css?v=25">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -126,7 +134,7 @@
         <a href="/tools/subsidy-calc/">国补退税</a>
         <a href="/tools/watermark/">防盗水印</a>
         <a href="/tools/text-card/">金句卡片</a>
-        <a href="/tools/image-compress/">图片压缩</a>
+        <a href="/tools/image-compress/" aria-current="page">图片压缩</a>
       </nav>
 
       <div class="header-actions">
@@ -157,13 +165,37 @@
         <div class="deck-title-group">
           <h1 id="pageTitle">纯本地批量图片压缩与格式转换</h1>
           <p class="deck-subtitle">把大体积 JPG / PNG 转为轻快的 WebP 或按需缩放宽度，全过程在你的浏览器本地完成，照片绝不上传服务器。</p>
+          <div class="tool-trust-strip" aria-label="隐私与压缩保障">
+            <span class="trust-pill">100% 本地 Canvas 重编码</span>
+            <span class="trust-pill">断网可用 · 原图不上传</span>
+            <span class="trust-pill">单次最多 20 张 · Ctrl+V 贴图</span>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="tool-panel" data-img-root aria-label="图片压缩工具">
+      <div class="metric-grid-3" aria-label="压缩能力概览">
+        <div class="metric-box">
+          <span>支持输出格式</span>
+          <strong>WebP · JPG · PNG</strong>
+        </div>
+        <div class="metric-box">
+          <span>典型体积缩减</span>
+          <strong class="tnum">60% – 85%</strong>
+        </div>
+        <div class="metric-box">
+          <span>单次批量上限</span>
+          <strong class="tnum">20 张免水印</strong>
+        </div>
+      </div>
+
+      <div class="tool-step-head">
+        <span class="tool-step-num">第一步</span>
+        <span>设置输出格式、最大宽度与画质（调整参数会实时重算结果）</span>
+      </div>
       <div class="img-controls-row">
-        <div>
+        <div class="field-group">
           <label class="field-label" for="imgFormat">输出格式</label>
           <select id="imgFormat" class="field-select" data-img-format>
             <option value="image/webp" selected>WebP（体积最小，推荐网页与公众号）</option>
@@ -171,7 +203,7 @@
             <option value="image/png">PNG（无损透明通道）</option>
           </select>
         </div>
-        <div>
+        <div class="field-group">
           <label class="field-label" for="imgMaxW">最大宽度限制</label>
           <select id="imgMaxW" class="field-select" data-img-maxw>
             <option value="0" selected>保持原图尺寸</option>
@@ -180,18 +212,32 @@
             <option value="800">限宽 800px（轻快缩略图）</option>
           </select>
         </div>
-        <div>
+        <div class="field-group">
           <label class="field-label" for="imgQuality">压缩画质：<span class="tnum" data-img-quality-val>80%</span></label>
-          <input type="range" id="imgQuality" min="30" max="95" value="80" data-img-quality>
+          <div class="field-range-wrap">
+            <input type="range" id="imgQuality" min="30" max="95" value="80" data-img-quality>
+          </div>
         </div>
       </div>
 
+      <div class="tool-divider" aria-hidden="true"></div>
+
+      <div class="tool-step-head">
+        <span class="tool-step-num">第二步</span>
+        <span>点击多选、拖拽图片或按 Ctrl+V 直接粘贴截图</span>
+      </div>
       <label class="dropzone" data-img-drop>
         <input type="file" accept="image/*" multiple hidden data-img-input>
         <strong>点击选择图片、拖拽多图，或按 Ctrl+V 直接粘贴截图（单次最多 20 张）</strong>
         <span class="helper-text">无需注册、不限次数、不加水印，立即对比压缩前后体积与节省比例</span>
       </label>
 
+      <div class="tool-divider" aria-hidden="true"></div>
+
+      <div class="tool-step-head">
+        <span class="tool-step-num">第三步</span>
+        <span>核对压缩前后尺寸与节省比例，单张或打包全部下载</span>
+      </div>
       <div class="action-bar">
         <span class="helper-text tnum" data-img-summary>支持批量拖入或 Ctrl+V 粘贴 JPG / PNG / WebP，纯本地浏览器压缩，图片绝不上传服务器。</span>
         <div class="action-group">
@@ -201,6 +247,87 @@
       </div>
 
       <ul class="img-result-list" data-img-list></ul>
+    </section>
+
+    <section class="section" aria-labelledby="compressTableTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="compressTableTitle">常见场景图片压缩参数推荐表</h2>
+          <p class="section-desc">按政务报名、公众号文章、高清封面与透明素材实测整理，照着选一次搞定</p>
+        </div>
+        <a class="text-btn" href="/guide/webp-compress/">查看完整压缩避坑指南 ↗</a>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>使用场景</th>
+              <th>推荐格式</th>
+              <th>最大宽度</th>
+              <th>建议画质</th>
+              <th>实测体积与注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>政务网 / 报考证件照</strong></td>
+              <td>JPG</td>
+              <td class="tnum">保持原图 / 1280px</td>
+              <td class="tnum">75% – 85%</td>
+              <td>可稳定压到 200KB–1MB，兼容各类报名系统（自动白底）</td>
+            </tr>
+            <tr>
+              <td><strong>公众号 / 博客正文配图</strong></td>
+              <td>WebP</td>
+              <td class="tnum">1280px</td>
+              <td class="tnum">80%</td>
+              <td>通常比原图小 70%–85%，手机看字迹清晰且页面秒开</td>
+            </tr>
+            <tr>
+              <td><strong>高清横屏封面 / Banner</strong></td>
+              <td>WebP</td>
+              <td class="tnum">1920px</td>
+              <td class="tnum">82% – 85%</td>
+              <td>兼顾视网膜屏锐度与首屏加载速度</td>
+            </tr>
+            <tr>
+              <td><strong>透明背景 Logo / 图标</strong></td>
+              <td>PNG</td>
+              <td class="tnum">保持原图 / 800px</td>
+              <td>无损通道</td>
+              <td>保留 Alpha 透明底，限宽即可明显减小大图体积</td>
+            </tr>
+            <tr>
+              <td><strong>小红书 / 朋友圈防糊图</strong></td>
+              <td>JPG / WebP</td>
+              <td class="tnum">1280px – 1920px</td>
+              <td class="tnum">85%</td>
+              <td>先用本地限宽预压，避免被社交平台暴力二次压缩发糊</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tips-callout" aria-labelledby="compressTipsTitle">
+      <div class="tips-callout-head">
+        <h2 id="compressTipsTitle">压得更小、画质还不糊的 3 个实用细节</h2>
+        <a class="text-btn" href="/tools/pdf-merge/">还要把多图合拼成 PDF？去本地合拼 ↗</a>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 先限宽再降画质，清晰度高一倍</strong>
+          <p>手机直出照片常达 4000px 宽，直接降画质容易出现涂抹块；先限宽到 1280px 再设 80% 画质，文字与边缘更锐利。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 透明 PNG 转 JPG 会自动铺白底</strong>
+          <p>政务网与报销系统多只收 JPG，本工具导出 JPG 时会自动填充纯白底色防止黑底变脏；如需保留透明背景请选 WebP 或 PNG。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 证件照与敏感截图一条龙处理</strong>
+          <p>需裁标准寸照可先用 <a href="/tools/id-photo/">证件照换底色</a>，发给第三方前再用 <a href="/tools/watermark/">防盗水印</a> 铺上用途文字后压缩导出。</p>
+        </div>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="faqTitle">
@@ -222,6 +349,10 @@
         <details class="faq-item">
           <summary>为什么某些 PNG 压缩后体积变化不大？</summary>
           <p>PNG 属于无损格式，画质滑块只对 WebP 和 JPG 生效。想明显减小 PNG 体积，建议切换到 WebP 或开启最大宽度限制。</p>
+        </details>
+        <details class="faq-item">
+          <summary>政务网或报名系统要求照片小于 2MB 或 200KB 怎么压最清晰？</summary>
+          <p>先将输出格式设为 JPG（兼容所有政务与考试系统），最大宽度设为 1280px（若已用 <a href="/tools/id-photo/">证件照工具</a> 按标准寸照像素裁切可保持原尺寸），画质调至 75%–85% 即可轻松压到 200KB–1MB 且文字与人脸清晰；多张证件合拼提交可使用 <a href="/tools/pdf-merge/">多图合拼转 PDF</a>。</p>
         </details>
       </div>
     </section>

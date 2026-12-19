@@ -173,3 +173,22 @@
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 14 处）；全站 31 个 HTML `?v=24` 与 `sw.js` 零分裂校验通过。
 
+## 2026-12-19（图片压缩工具页轮换、每日动态同步、四站安全巡检与全站 v25 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，0 个链路提醒**。
+  - `[PASS]` 自在小站（`https://main.d3m021i1p92bhz.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`https://main.d2pum8lsjje1y9.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`https://main.dlbp1wfz2rks8.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 华夏茶典·传统茶道（`https://main.dtu4c54vrg50g.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`tools/image-compress/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=25`）
+- **每日合规羊毛动态同步（`2026-12-19`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-19`，更新年底窗口倒计时为 **余 12 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-19`。
+  - 全部收录条目均为可核验官方政务渠道与正版开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`tools/image-compress/` + `styles.css`）**：
+  - **控件对齐与窄屏结果列表适配（`styles.css`）**：将 `.img-controls-row` 调整为 `align-items: start` 并为 `.img-controls-row .field-range-wrap` 设置 `min-height: 44px` 居中对齐滑块与下拉框；为 `.img-result-item` 增设边界悬停反馈，并在 `<=640px` 移动端改为自适应换行与全宽 `40px` 下载按钮，避免窄屏文本挤压与触控热区偏小。全程严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无多层卡片外框、无 `transition: all`。
+  - **图片压缩工具页信息层级与 GEO 资产升级（`tools/image-compress/index.html`）**：补齐顶部导航当前页高亮（`aria-current="page"`）；新增 `.tool-trust-strip` 隐私保障条、`.metric-grid-3` 能力概览条与三步操作引导头（`.tool-step-head` + `.tool-divider`），保留 `tools-extra.js` 全部 DOM 钩子；新增「常见场景图片压缩参数推荐表」`<table>`（覆盖政务报名证件照、公众号配图、高清封面、透明底 Logo 与社交平台防糊图）、「压得更小、画质还不糊的 3 个实用细节」`.tips-callout`（联动 `/guide/webp-compress/`、`/tools/id-photo/`、`/tools/watermark/` 与 `/tools/pdf-merge/`）及第 4 项 `FAQPage` 政务网限容压缩问答。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=25`，同步升级 `sw.js` 为 `zjzy-static-v25`（并在 `PRECACHE` 纳入 `/tools/image-compress/`），更新 `sitemap.xml` 中 `/`、`/deals/`、`/tools/image-compress/` 的 `<lastmod>` 为 `2026-12-19`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 增至 15 处）；CSS 括号闭合（694 组）、`tools-extra.js` 语法及 `tools/image-compress/` 全量 DOM 钩子校验均通过。
+

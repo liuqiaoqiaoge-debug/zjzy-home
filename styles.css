@@ -1655,7 +1655,13 @@ input[type="range"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  align-items: end;
+  align-items: start;
+}
+
+.img-controls-row .field-range-wrap {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 .dropzone {
@@ -1705,6 +1711,11 @@ input[type="range"] {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--bg);
+  transition: border-color 150ms var(--ease);
+}
+
+.img-result-item:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
 }
 
 .img-thumb {
@@ -3055,6 +3066,20 @@ input[type="range"] {
 
   .form-grid-2 {
     grid-template-columns: 1fr;
+  }
+
+  .img-result-item {
+    flex-wrap: wrap;
+  }
+
+  .img-result-item .img-meta {
+    flex: 1 1 calc(100% - 68px);
+  }
+
+  .img-result-item .btn-primary {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
   }
 
   .search-input-row {
