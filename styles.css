@@ -1906,6 +1906,11 @@ input[type="range"] {
   background: var(--surface-tinted);
 }
 
+.compare-table td strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .compare-table tbody tr {
   transition: background-color 150ms var(--ease);
 }
@@ -2297,6 +2302,8 @@ input[type="range"] {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .article-body h2 {
@@ -2332,6 +2339,20 @@ input[type="range"] {
   color: var(--ink);
   line-height: 1.75;
   text-wrap: pretty;
+}
+
+.article-body p a:not(.btn-primary):not(.btn-subtle),
+.article-body li a:not(.btn-primary):not(.btn-subtle) {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.article-body p a:not(.btn-primary):not(.btn-subtle):hover,
+.article-body li a:not(.btn-primary):not(.btn-subtle):hover {
+  text-decoration-thickness: 2px;
 }
 
 .article-body code,

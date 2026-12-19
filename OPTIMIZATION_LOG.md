@@ -192,3 +192,26 @@
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 增至 15 处）；CSS 括号闭合（694 组）、`tools-extra.js` 语法及 `tools/image-compress/` 全量 DOM 钩子校验均通过。
 
+## 2026-12-20（WebP 图片压缩指南页轮换、每日动态同步、四站安全巡检、周日三茶站只读体检与全站 v26 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，0 个链路提醒**。
+  - `[PASS]` 自在小站（`https://main.d3m021i1p92bhz.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`https://main.d2pum8lsjje1y9.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`https://main.dlbp1wfz2rks8.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 华夏茶典·传统茶道（`https://main.dtu4c54vrg50g.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **周日附加｜三大茶站只读质量体检（`web_visual_preflight.py site-audit`，仅记录未改跨站文件）**：
+  - `china-tea-web`（凯茶·百科站，36 HTML）：**19/20**（A11y `4/4` · 性能缓存 `3/4` · 令牌反串味 `4/4` · 响应式 Anti-Slop `4/4` · SEO/GEO 拓扑 `4/4`），`0` 个阻断错误，`4` 个优化提醒。
+  - `chinatea-pvf`（鲜叶局·现代茶饮，6 HTML）：**16/20**（A11y `4/4` · 性能缓存 `0/4` · 令牌反串味 `4/4` · 响应式 Anti-Slop `4/4` · SEO/GEO 拓扑 `4/4`），`0` 个阻断错误，`18` 个优化提醒。
+  - `chinatea-heritage`（华夏茶典·传统茶道，6 HTML）：**19/20**（A11y `4/4` · 性能缓存 `3/4` · 令牌反串味 `4/4` · 响应式 Anti-Slop `4/4` · SEO/GEO 拓扑 `4/4`），`0` 个阻断错误，`2` 个优化提醒。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`guide/webp-compress/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=26`）
+- **每日合规羊毛动态同步（`2026-12-20`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-20`，更新年底窗口倒计时为 **余 11 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-20`。
+  - 全部收录条目均为可核验官方政务渠道与正版开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`guide/webp-compress/` + `styles.css`）**：
+  - **指南文章阅读链接与容器防溢出打磨（`styles.css`）**：为 `.article-body` 增加 `min-width: 0; overflow-wrap: break-word` 防窄屏长文本撑宽，补充 `.article-body p a` / `li a`（排除按钮）高辨识度下划线链接样式，并强化 `.compare-table td strong` 首列加粗对比度。全程严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无多层卡片外框、无 `transition: all`。
+  - **WebP 压缩指南页信息层级与 GEO 资产升级（`guide/webp-compress/index.html`）**：新增 `.tool-trust-strip` 要点条与 `.metric-grid-3`「30 秒图片压缩黄金参数速览」；新增「6 大常见平台与场景图片压缩参数推荐表」`<table>`（覆盖网页/博客、微信公众号图文、小红书封面、政务报名证件照、透明底 Logo 与群聊/邮件传图，移动端支持首列粘性横滑对比）；扩充防平台二次压缩原理与 3 步本地流，新增「压得更小、画质还不糊：3 个最容易忽略的细节」`.tips-callout`（联动 `/tools/image-compress/`、`/tools/id-photo/`、`/tools/watermark/` 与 `/tools/pdf-merge/`），将 `.faq-list` 与 `FAQPage` JSON-LD 扩充至 4 项，同步 `dateModified` 为 `2026-12-20`。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=26`，同步升级 `sw.js` 为 `zjzy-static-v26`（并在 `PRECACHE` 纳入 `/guide/webp-compress/`），更新 `sitemap.xml` 中 `/`、`/deals/`、`/guide/webp-compress/` 的 `<lastmod>` 为 `2026-12-20`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 增至 16 处）。
+
