@@ -49,7 +49,7 @@
       "headline": "2026 免费 AI API 额度大全与零成本白嫖攻略",
       "description": "2026 最新免费大模型 API 羊毛实测对比：覆盖 Google AI Studio (Gemini)、硅基流动、智谱 GLM-Flash、DeepSeek、火山引擎、阿里云百炼、Groq 与 OpenRouter，附 OpenAI 兼容一键切换代码与 429 限流避坑。",
       "datePublished": "2026-11-30",
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-21",
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://main.d3m021i1p92bhz.amplifyapp.com/deals/ai-free-api/",
       "author": {
@@ -73,7 +73,23 @@
           "name": "国内直连最推荐哪两家？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "优先推荐「硅基流动 + 智谱 AI」组合：国内直连速度快、无需外币信用卡，且都有长期免费的轻量模型兜底。"
+            "text": "优先推荐「硅基流动 + 智谱 AI」组合：国内直连速度快、无需外币信用卡，且都有长期免费的轻量模型兜底；需要跑较长代码或批量调试时，可叠加魔搭社区每日 2000 次免费 API 推理额度。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cloudflare Workers AI 或限免体验包用超了会被扣费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloudflare Workers AI 在未绑卡的 Free 计划下每日赠送 10,000 Neurons，超额仅限流不会自动扣费；但阿里云百炼、火山引擎等限时新客体验包若开通按量计费且到期未切回免费模型，可能会产生按量账单，建议只开免费额度并设置用量预警。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "调用免费 API 遇到 HTTP 429 限流报错怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HTTP 429 代表触发了每分钟或每日请求速率限制。最稳妥的办法是在脚本中加入 2 秒、4 秒、8 秒指数退避重试，同时把高频轻量任务分流到智谱 GLM-Flash、硅基流动 9B 以下免费模型或魔搭社区等多家平台轮换兜底。"
           }
         }
       ]
@@ -91,7 +107,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=26">
+  <link rel="stylesheet" href="/styles.css?v=27">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -148,12 +164,37 @@
         <div class="deck-title-group">
           <h1 id="pageTitle">2026 免费 AI API 额度大全与零成本白嫖攻略</h1>
           <p class="deck-subtitle">无论是做个人 AI 助手、写自动化脚本还是接入沉浸式翻译，用好各大厂永久免费层和体验包，日常调用几乎可以做到 0 元。</p>
+          <div class="tool-trust-strip" aria-label="API 收录核验标准">
+            <span class="trust-pill">国内直连优先筛选</span>
+            <span class="trust-pill">免外币信用卡免费层</span>
+            <span class="trust-pill">OpenAI 接口兼容通用</span>
+          </div>
         </div>
         <button type="button" class="btn-subtle" data-share-page>复制推荐链接</button>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0;border-top:none;" aria-labelledby="apiTableTitle">
+    <section class="tool-panel" aria-label="30 秒免费 AI API 组合选型速览">
+      <div class="metric-grid-3">
+        <div class="metric-box">
+          <span>国内直连零门槛主力</span>
+          <strong>硅基流动 + 智谱</strong>
+          <p class="helper-text">9B 以下开源模型与 GLM-Flash 永久免费，国内低延迟直连免信用卡</p>
+        </div>
+        <div class="metric-box">
+          <span>开源编程终端高频流</span>
+          <strong class="tnum">魔搭 + Cloudflare</strong>
+          <p class="helper-text">魔搭每日 2,000 次免费推理，Workers AI 每日 10,000 Neurons 限流不扣费</p>
+        </div>
+        <div class="metric-box">
+          <span>超长文本与多模态兜底</span>
+          <strong>Gemini + Groq</strong>
+          <p class="helper-text">Google AI Studio 百万上下文免费层搭配 Groq 极速推理，均免绑卡</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-flush" aria-labelledby="apiTableTitle">
       <div class="section-head">
         <div>
           <h2 id="apiTableTitle">主流免费 AI API 平台横向对比</h2>
@@ -247,12 +288,18 @@
     <article class="article-body">
       <h2>一行代码实现多平台免费 API 无缝切换</h2>
       <p>上面绝大多数平台均完全兼容 OpenAI SDK 格式。只要把 <code>base_url</code> 和 <code>api_key</code> 抽成环境变量，就能在硅基流动、智谱、DeepSeek、OpenRouter 之间零改动切换：</p>
-      <pre class="code-block">from openai import OpenAI
+      <pre class="code-block"><code>from openai import OpenAI
 
 client = OpenAI(
     api_key="你的_API_KEY",
     base_url="https://api.siliconflow.cn/v1",  # 可随时替换为智谱 / DeepSeek / OpenRouter
-)</pre>
+)</code></pre>
+      <h2>零代码客户端 3 步快速接入</h2>
+      <ol>
+        <li><strong>桌面多模型聚合（Cherry Studio / ChatBox）</strong>：在设置中新增「OpenAI 兼容」提供商，填入 <code>Base URL</code> 与免费平台申请的 <code>API Key</code>，勾选对应免费模型名即可对话。</li>
+        <li><strong>网页双语阅读（沉浸式翻译）</strong>：将翻译引擎切至「OpenAI 兼容 / 硅基流动 / 智谱」，日常论文与技术文档摘要建议优先选不限总量的轻量模型。</li>
+        <li><strong>编辑器代码补全（VS Code Cline / Continue）</strong>：把高频自动补全交给 Mistral Codestral 实验层或本地小模型，复杂排错再切 DeepSeek / Gemini，避免单平台 RPM 撞墙。</li>
+      </ol>
       <h2>薅免费 API 必看 3 条避坑原则</h2>
       <ol>
         <li><strong>区分永久免费与限时体验金</strong>：智谱 Flash、硅基流动 9B 以下小模型、Google AI Studio 免费层可长期白嫖；阿里云百炼等限时包记得设日历提醒，避免过期后转付费。</li>
@@ -265,11 +312,34 @@ client = OpenAI(
       </div>
     </article>
 
+    <section class="tips-callout" aria-labelledby="apiTipsTitle">
+      <div class="tips-callout-head">
+        <div>
+          <h2 id="apiTipsTitle">用得更稳、零反薅：3 个容易忽略的细节</h2>
+          <p class="section-desc">把 Key 安全、本地工具流与额度兜底配齐，免费额度能当主力长期跑</p>
+        </div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 一用途一 Key，定期生成与轮换</strong>
+          <p>别把同一个主 Key 填进所有插件和脚本；需要高强度环境变量密钥或脱敏测试 JSON 时，可用本地 <a href="/tools/dev-tools/">JSON · 时间戳 · 密码工具 ↗</a> 离线生成。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 先精简提示词再调用，省一半 Token</strong>
+          <p>免费层对每分钟 Token（TPM）更敏感，先用 <a href="/tools/ai-prompts/">AI 提示词工坊 ↗</a> 生成结构化指令，能减少多轮返工与 429 限流。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 网页端免费额度作日常双保险</strong>
+          <p>需要深度联网检索或写长文时，直接搭配网页端免费大模型更省心，选型可看 <a href="/guide/ai-tools/">2026 主流 AI 工具选型指南 ↗</a>。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="faqTitle">
       <div class="section-head">
         <div>
           <h2 id="faqTitle">常见问题</h2>
-          <p class="section-desc">关于使用方式、隐私保护与常见场景的简明说明</p>
+          <p class="section-desc">关于使用方式、扣费边界与 429 限流处理的简明说明</p>
         </div>
       </div>
       <div class="faq-list">
@@ -279,7 +349,15 @@ client = OpenAI(
         </details>
         <details class="faq-item">
           <summary>国内直连最推荐哪两家？</summary>
-          <p>优先推荐「硅基流动 + 智谱 AI」组合：国内直连速度快、无需外币信用卡，且都有长期免费的轻量模型兜底。</p>
+          <p>优先推荐「硅基流动 + 智谱 AI」组合：国内直连速度快、无需外币信用卡，且都有长期免费的轻量模型兜底；需要跑较长代码或批量调试时，可叠加魔搭社区每日 2000 次免费 API 推理额度。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Cloudflare Workers AI 或限免体验包用超了会被扣费吗？</summary>
+          <p>Cloudflare Workers AI 在未绑卡的 Free 计划下每日赠送 10,000 Neurons，超额仅限流不会自动扣费；但阿里云百炼、火山引擎等限时新客体验包若开通按量计费且到期未切回免费模型，可能会产生按量账单，建议只开免费额度并设置用量预警。</p>
+        </details>
+        <details class="faq-item">
+          <summary>调用免费 API 遇到 HTTP 429 限流报错怎么办？</summary>
+          <p>HTTP 429 代表触发了每分钟或每日请求速率限制。最稳妥的办法是在脚本中加入 2 秒、4 秒、8 秒指数退避重试，同时把高频轻量任务分流到智谱 GLM-Flash、硅基流动 9B 以下免费模型或魔搭社区等多家平台轮换兜底。</p>
         </details>
       </div>
     </section>

@@ -2917,10 +2917,24 @@ input[type="range"] {
   border-radius: var(--radius-sm);
   background: var(--bg);
   border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--ink);
+  box-shadow: var(--inner-highlight);
   overflow-x: auto;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  tab-size: 4;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  line-height: 1.6;
+  line-height: 1.65;
+}
+
+.code-block code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: inherit;
+  word-break: normal;
 }
 
 @media (max-width: 820px) {
