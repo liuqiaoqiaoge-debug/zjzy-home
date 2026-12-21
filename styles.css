@@ -3443,6 +3443,8 @@ input[type="range"] {
 .mini-seg-group {
   margin-left: auto;
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--surface-tinted);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -3647,6 +3649,7 @@ input[type="range"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
   padding-top: 12px;
@@ -4409,6 +4412,31 @@ input[type="range"] {
   cursor: pointer;
 }
 
+.sub-collapse .metric-grid-3 {
+  margin-top: 10px;
+}
+
+.ins-annual-field {
+  max-width: 340px;
+}
+
+.appliance-count-field {
+  margin-top: 10px;
+  max-width: 240px;
+}
+
+.tax-step-card .deduct-subhead {
+  margin-top: 16px;
+}
+
+.tax-step-card > .deduct-subhead:first-of-type {
+  margin-top: 0;
+}
+
+.tax-step-card .checkbox-row {
+  margin-top: 10px;
+}
+
 .fixed-std-badge {
   margin-left: auto;
   font-size: var(--text-sm);
@@ -4601,6 +4629,13 @@ input[type="range"] {
 }
 
 @media (max-width: 780px) {
+  .app-flow-pill,
+  .preset-chip,
+  .mini-seg {
+    min-height: 36px;
+    touch-action: manipulation;
+  }
+
   .bonus-row-item {
     grid-template-columns: 1fr 1fr;
   }

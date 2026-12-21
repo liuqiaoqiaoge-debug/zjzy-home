@@ -18,6 +18,86 @@
   <meta property="og:description" content="照着个税 App 从第 1 步到最后一步填：支持多笔年终奖勾选 PK、一键切换最省钱方案、识别 36,001 等 6 大计税盲区，实时算出精准退补税额。">
   <meta property="og:url" content="https://main.d3m021i1p92bhz.amplifyapp.com/tools/subsidy-calc/">
   <meta property="og:image" content="https://main.d3m021i1p92bhz.amplifyapp.com/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 个税 App 全流程模拟与退税精算器（多笔年终奖勾选避坑）· 自在小站">
+  <meta name="twitter:description" content="照着个税 App 从第 1 步到最后一步填：支持多笔年终奖勾选 PK、一键切换最省钱方案、识别 36,001 等 6 大计税盲区，实时算出精准退补税额。">
+  <meta name="twitter:image" content="https://main.d3m021i1p92bhz.amplifyapp.com/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "自在小站",
+            "item": "https://main.d3m021i1p92bhz.amplifyapp.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "2026 个税 App 全流程模拟与退税精算器",
+            "item": "https://main.d3m021i1p92bhz.amplifyapp.com/tools/subsidy-calc/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "2026 个税 App 全流程模拟与国补计算器",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "url": "https://main.d3m021i1p92bhz.amplifyapp.com/tools/subsidy-calc/",
+        "description": "1:1 还原官方个人所得税 App 综合所得年度汇算全流程，支持多笔年终奖单独计税与并入对比、6 大计税盲区预警与 2026 购物国补测算。"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "多笔年终奖或季度奖在个税 App 里怎么勾选才最省钱？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "一个纳税年度内最多只能勾选 1 笔全年一次性奖金采用单独计税，其余奖金自动并入综合所得。不同选法常相差 1500 至 5000 元以上，可用本页全组合 PK 列表直接找出退税最多或交税最少的勾选方案。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "什么是年终奖 36,001 元计税盲区？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "单独计税按奖金除以 12 找税率，在 36,000、144,000、300,000、420,000、660,000、960,000 元这 6 个跳档点多发 1 元会导致整笔奖金跳入更高税率，税后到手反而减少。本工具会自动标红盲区并提示可改选并入综合所得。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "哪些情况年底或汇算时可以免予补税？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "居民个人年度综合所得收入不超过 12 万元且需要汇算清缴补税的，或者年度汇算需补税金额不超过 400 元（且已依法预缴税额），按规定均可享受免予汇算补税政策。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "次年个税专项附加扣除与 2026 国补发票什么时候截止？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "次年个税 7 项专项附加扣除信息确认窗口及 2026 年度家电 1 级能效/数码 15% 国补发票开具通常截至每年 12 月 31 日。同一年度内住房租金与首套住房贷款利息不可同时填报，且夫妻分摊比例合计不得超过 100%。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <script>
     (function () {
@@ -28,7 +108,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=27">
+  <link rel="stylesheet" href="/styles.css?v=28">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -59,6 +139,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="icon-btn" data-share-page aria-label="分享本工具给朋友">
+          <span>分享本页</span>
+        </button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="切换浅色或深色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="3.5"/>
@@ -83,6 +166,11 @@
         <div class="deck-title-group">
           <h1 id="pageTitle">2026 个税 App 全流程模拟与退税精算器</h1>
           <p class="deck-subtitle">严格按照官方「个人所得税」App 综合所得年度汇算的每一步还原：支持多笔年终奖勾选对比（揪出选错多扣 3000 元的坑）、自动识别 6 大年终奖计税盲区，照着手机 App 一行一行对就能拿到最高退税。</p>
+          <div class="tool-trust-strip" aria-label="测算精度与隐私保障">
+            <span class="trust-pill">100% 本地测算不上传工资</span>
+            <span class="trust-pill">1:1 对照个税 App 6 步界面</span>
+            <span class="trust-pill">自动穷举多笔奖金最优方案</span>
+          </div>
         </div>
       </div>
     </section>
@@ -234,7 +322,7 @@
               <!-- 可折叠：其他综合所得（劳务报酬 / 稿酬 / 特许权使用费） -->
               <details class="sub-collapse" id="otherIncomeCollapse">
                 <summary>选填：劳务报酬 / 稿酬 / 特许权使用费（副业兼职按官方折算计入）</summary>
-                <div class="metric-grid-3" style="margin-top:10px;">
+                <div class="metric-grid-3">
                   <div>
                     <label class="field-label" for="taxLaborIncome">劳务报酬（元/年，×80% 计入）</label>
                     <input type="number" id="taxLaborIncome" class="field-input tnum" value="0" min="0" step="500">
@@ -309,7 +397,7 @@
               </div>
 
               <div id="insAnnualBox" hidden>
-                <div style="max-width:340px;">
+                <div class="ins-annual-field">
                   <label class="field-label" for="taxInsAnnualDirect">App「专项扣除」全年合计（元/年）</label>
                   <input type="number" id="taxInsAnnualDirect" class="field-input tnum" value="25200" min="0" step="500">
                 </div>
@@ -317,7 +405,7 @@
               </div>
 
               <!-- 3.2 专项附加扣除（7 项全齐） -->
-              <div class="deduct-subhead" style="margin-top:16px;">
+              <div class="deduct-subhead">
                 <strong>② 专项附加扣除（7 项全齐）</strong>
               </div>
               <div class="form-grid-2">
@@ -348,7 +436,7 @@
                 </div>
               </div>
 
-              <div class="checkbox-row" style="margin-top:10px;">
+              <div class="checkbox-row">
                 <label><input type="checkbox" id="subMortgage"> 首套住房贷款利息（1000 元/月）</label>
                 <label><input type="checkbox" id="subDegreeEdu"> 学历（学位）继续教育（400 元/月）</label>
                 <label><input type="checkbox" id="subCertTax"> 当年考取职业资格继续教育（3600 元/年）</label>
@@ -356,7 +444,7 @@
               <p class="helper-text" id="subHousingHint">住房租金与首套住房贷款利息二选一填报。</p>
 
               <!-- 3.3 其他扣除 & 准予扣除的捐赠额 -->
-              <div class="deduct-subhead" style="margin-top:16px;">
+              <div class="deduct-subhead">
                 <strong>③ 其他扣除 &amp; 准予扣除的捐赠额</strong>
               </div>
               <div class="form-grid-2">
@@ -610,7 +698,7 @@
                   <p class="helper-text" id="subAppNote"></p>
                 </div>
               </div>
-              <div style="margin-top:8px;max-width:220px;">
+              <div class="appliance-count-field">
                 <label class="field-label" for="subApplianceCount">购买补贴家电件数</label>
                 <input type="number" id="subApplianceCount" class="field-input tnum" value="1" min="1" max="12">
               </div>
@@ -669,6 +757,121 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="cliffTableTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="cliffTableTitle">年终奖单独计税 6 大盲区速查表</h2>
+          <p class="section-desc">单独计税在跳档临界点多发 1 元会导致整笔奖金按更高税率计税，掉进下表区间建议改用「并入综合所得」或查看多笔最优组合</p>
+        </div>
+        <a class="text-btn" href="/deals/china-gov-subsidies/">查看完整国补与退税攻略 ↗</a>
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>临界阈值（元）</th>
+              <th>税率跳档</th>
+              <th>多发反少拿盲区（元）</th>
+              <th>速算扣除数变化</th>
+              <th>实操应对建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>¥36,000</strong></td>
+              <td class="tnum">3% → 10%</td>
+              <td class="tnum">36,001 – 38,566.67</td>
+              <td class="tnum">0 → 210</td>
+              <td>最常见坑：超过 ¥36,000 一元就会多交约 ¥2,310 税款，用上方模拟器对比并入综合所得</td>
+            </tr>
+            <tr>
+              <td><strong>¥144,000</strong></td>
+              <td class="tnum">10% → 20%</td>
+              <td class="tnum">144,001 – 160,500</td>
+              <td class="tnum">210 → 1,410</td>
+              <td>发 ¥145,000 比 ¥144,000 税后少拿，若有多笔奖金优先挑另一笔单独计税</td>
+            </tr>
+            <tr>
+              <td><strong>¥300,000</strong></td>
+              <td class="tnum">20% → 25%</td>
+              <td class="tnum">300,001 – 318,333.33</td>
+              <td class="tnum">1,410 → 2,660</td>
+              <td>检查综合所得是否已处 25%/30% 档，再决定该笔是否保留单独计税</td>
+            </tr>
+            <tr>
+              <td><strong>¥420,000</strong></td>
+              <td class="tnum">25% → 30%</td>
+              <td class="tnum">420,001 – 447,500</td>
+              <td class="tnum">2,660 → 4,410</td>
+              <td>高额奖金踩中盲区可核对公益捐赠或个人养老金扣除后的综合边际税率</td>
+            </tr>
+            <tr>
+              <td><strong>¥660,000</strong></td>
+              <td class="tnum">30% → 35%</td>
+              <td class="tnum">660,001 – 706,538.46</td>
+              <td class="tnum">4,410 → 7,160</td>
+              <td>与工资拆开测算总税额差，差额较大时直接切换最省税方案</td>
+            </tr>
+            <tr>
+              <td><strong>¥960,000</strong></td>
+              <td class="tnum">35% → 45%</td>
+              <td class="tnum">960,001 – 1,120,000</td>
+              <td class="tnum">7,160 → 15,160</td>
+              <td>高于 ¥960,000 部分建议直接在上方模拟「单独 vs 全部并入」总额</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tips-callout" aria-labelledby="taxTipsTitle">
+      <div class="tips-callout-head">
+        <h2 id="taxTipsTitle">合法多退税、不踩坑的 3 个关键细节</h2>
+        <a class="text-btn" href="/deals/china-life-perks/">还有 10 项国内官方隐藏福利可领 ↗</a>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 年底前务必确认次年 7 项专项附加扣除</strong>
+          <p>每年 12 月 1 日–31 日在「个人所得税」App 一键带入确认次年扣除；牢记房租与房贷利息不可同享，夫妻分摊比例合计不超过 100%。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 个人养老金（最高 ¥12,000/年）直接抵税</strong>
+          <p>若工资综合税率在 10% 以上，年底前向本人个人养老金账户缴存最高 ¥12,000，当年度汇算可直接退回约 ¥1,200–¥5,400 个税。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 买房换贷与国补消费别算混</strong>
+          <p>想算公积金与商贷月供对比、提前还贷省多少息，可用 <a href="/tools/calculator/">房贷与复利计算器</a>；家电 15% 国补需注意 1 级能效与年底发票截止日期。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faqTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="faqTitle">常见问题</h2>
+          <p class="section-desc">关于奖金选法、计税盲区、免补税门槛与截止窗口的简明说明</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>多笔年终奖或季度奖在个税 App 里怎么勾选才最省钱？</summary>
+          <p>一个纳税年度内最多只能勾选 1 笔全年一次性奖金采用「单独计税」，其余奖金自动并入综合所得。不同选法常相差 ¥1,500–¥5,000+，直接在上方「奖金计税方式选择」点击全组合 PK 列表，即可一键定位退税最多或交税最少的方案。</p>
+        </details>
+        <details class="faq-item">
+          <summary>什么是年终奖 36,001 元计税盲区？</summary>
+          <p>单独计税按奖金除以 12 匹配月度税率表，在 36,000、144,000、300,000、420,000、660,000、960,000 元这 6 个跳档点多发 1 元会导致整笔奖金跳入更高税率，税后到手反而减少。本工具会自动标红盲区并提示可改选「全部并入综合所得」。</p>
+        </details>
+        <details class="faq-item">
+          <summary>哪些情况汇算时可以免予补税？</summary>
+          <p>居民个人年度综合所得收入不超过 12 万元且需要汇算清缴补税的，或者年度汇算需补税金额不超过 400 元（且已依法预缴税额），按现行政策均可享受免予汇算补税。</p>
+        </details>
+        <details class="faq-item">
+          <summary>次年个税专项附加扣除与 2026 国补发票什么时候截止？</summary>
+          <p>次年个税 7 项专项附加扣除信息确认及 2026 年家电 1 级能效 / 数码 15% 国补发票开具通常截至每年 12 月 31 日。详尽申领入口与避坑清单可查看 <a href="/deals/china-gov-subsidies/">2026 国家补贴与退税全攻略</a>。</p>
+        </details>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="moreToolsTitle">
       <div class="section-head">
         <div>
@@ -707,6 +910,7 @@
       <div class="footer-links">
         <a href="/">回到工作台</a>
         <a href="/deals/china-gov-subsidies/">补贴政策总汇</a>
+        <button type="button" class="text-btn" id="copySiteUrlBtn">复制本页链接</button>
         <a href="#top">回到顶部 ↑</a>
       </div>
     </div>

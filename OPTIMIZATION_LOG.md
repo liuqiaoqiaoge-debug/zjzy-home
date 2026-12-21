@@ -234,3 +234,22 @@
   - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=27`，同步升级 `sw.js` 为 `zjzy-static-v27`（并在 `PRECACHE` 纳入 `/deals/ai-free-api/`），更新 `sitemap.xml` 中 `/`、`/deals/`、`/deals/ai-free-api/` 的 `<lastmod>` 为 `2026-12-21`。
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 28 页、`<table>` 16 处）；CSS 括号闭合（698 组）与 `deals/ai-free-api/index.html` JSON-LD 解析校验通过。
+
+## 2026-12-22（个税退税与国补计算器页轮换、每日动态同步、四站安全巡检与全站 v28 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，0 个链路提醒**。
+  - `[PASS]` 自在小站（`https://main.d3m021i1p92bhz.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`https://main.d2pum8lsjje1y9.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`https://main.dlbp1wfz2rks8.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 华夏茶典·传统茶道（`https://main.dtu4c54vrg50g.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`tools/subsidy-calc/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=28`）
+- **每日合规羊毛动态同步（`2026-12-22`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-22`，更新年底窗口倒计时为 **余 9 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-22`。
+  - 全部收录条目均为可核验官方政务渠道与正版开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`tools/subsidy-calc/` + `styles.css`）**：
+  - **消除内联样式与窄屏触控适配（`styles.css`）**：新增 `.sub-collapse .metric-grid-3`、`.ins-annual-field`、`.appliance-count-field`、`.tax-step-card .deduct-subhead` 与 `.tax-step-card .checkbox-row` 间距规则，清零 `tools/subsidy-calc/index.html` 原有 6 处内联 `style="..."`；为 `.mini-seg-group` 与 `.tax-result-footer` 增加 `flex-wrap: wrap` 防窄屏挤压，并在 `<=780px` 移动端为 `.app-flow-pill`、`.preset-chip` 与 `.mini-seg` 增加 `36px` 触控高度与 `touch-action: manipulation`。全程严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无多层卡片外框、无 `transition: all`。
+  - **个税退税与国补计算器信息层级及 GEO 资产升级（`tools/subsidy-calc/index.html`）**：补全 `Twitter Card` 与 `BreadcrumbList` + `SoftwareApplication` + `FAQPage` JSON-LD（4 项问答）；新增顶部「分享本页」、页脚「复制本页链接」与 `.tool-trust-strip` 保障条；新增「年终奖单独计税 6 大盲区速查表」`<table>`（覆盖 ¥36,000–¥960,000 全部 6 个跳档盲区区间与应对建议）、「合法多退税、不踩坑的 3 个关键细节」`.tips-callout`（联动 `/deals/china-gov-subsidies/`、`/deals/china-life-perks/` 与 `/tools/calculator/`）及 4 项 `.faq-item` 折叠问答。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=28`，同步升级 `sw.js` 为 `zjzy-static-v28`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/tools/subsidy-calc/` 的 `<lastmod>` 为 `2026-12-22`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 增至 29 页、`<table>` 增至 17 处）；CSS 括号闭合（705 组）与 `tools/subsidy-calc/index.html` JSON-LD 解析校验均通过。
