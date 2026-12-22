@@ -253,3 +253,23 @@
   - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=28`，同步升级 `sw.js` 为 `zjzy-static-v28`，并更新 `sitemap.xml` 中 `/`、`/deals/`、`/tools/subsidy-calc/` 的 `<lastmod>` 为 `2026-12-22`。
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 增至 29 页、`<table>` 增至 17 处）；CSS 括号闭合（705 组）与 `tools/subsidy-calc/index.html` JSON-LD 解析校验均通过。
+
+
+## 2026-12-23（PDF 复制换行修复指南页轮换、每日动态同步、四站安全巡检与全站 v29 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，0 个链路提醒**。
+  - `[PASS]` 自在小站（`https://main.d3m021i1p92bhz.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`https://main.d2pum8lsjje1y9.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`https://main.dlbp1wfz2rks8.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 华夏茶典·传统茶道（`https://main.dtu4c54vrg50g.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`guide/pdf-copy-fix/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=29`）
+- **每日合规羊毛动态同步（`2026-12-23`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-23`，更新年底窗口倒计时为 **余 8 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-23`。
+  - 全部收录条目均为可核验官方政务渠道与正版开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`guide/pdf-copy-fix/` + `styles.css`）**：
+  - **移动端对比表粘性列与提示链接可读性优化（`styles.css`）**：在 `@media (max-width: 720px)` 中为 `.compare-table th, .compare-table td` 收紧内边距至 `12px`，并为粘性首列增加 `max-width: 138px`，避免 `390px` 窄屏下首列占满视口挤压横向滑览空间；为 `.tip-card a` 补齐默认下划线（`text-underline-offset: 3px`）消除纯色差链接隐患；新增 `.code-sample-label` 与 `.code-block.is-danger-rail` 用于清晰区分清洗前后示例对照。全程严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无多层卡片外框、无 `transition: all`。
+  - **PDF 复制换行修复指南页信息层级与 GEO 资产升级（`guide/pdf-copy-fix/index.html`）**：新增 `.tool-trust-strip` 核心特性条与 `.metric-grid-3`「30 秒 PDF 断行修复逻辑速览」；新增「5 大 PDF 与 AI 复制乱象一键修复对比表」`<table>`（映射 `合并 PDF 断行`、`清理多余空行`、`按行去重`、`去除 Markdown 符号` 与 `全角转半角` 五项本地清洗操作，移动端支持首列吸顶横滑）；新增「清洗前后效果对照」双栏示例与「整理更快、不丢段落：3 个实用细节」`.tips-callout`（联动 `/tools/text-cleaner/`、`/tools/ai-prompts/?scene=read`、`/tools/text-diff/`、`/tools/markdown-note/` 与 `/tools/pdf-merge/`）；将 `.faq-list` 与 `FAQPage` JSON-LD 扩充至 4 项，同步 `dateModified` 为 `2026-12-23`。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=29`，同步升级 `sw.js` 为 `zjzy-static-v29`（并在 `PRECACHE` 纳入 `/guide/pdf-copy-fix/`），更新 `sitemap.xml` 中 `/`、`/deals/`、`/guide/pdf-copy-fix/` 的 `<lastmod>` 为 `2026-12-23`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 29 页、`<table>` 增至 18 处）。

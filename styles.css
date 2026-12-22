@@ -1924,11 +1924,17 @@ input[type="range"] {
 }
 
 @media (max-width: 720px) {
+  .compare-table th,
+  .compare-table td {
+    padding: 12px;
+  }
+
   .compare-table th:first-child,
   .compare-table td:first-child {
     position: sticky;
     left: 0;
     z-index: 2;
+    max-width: 138px;
     background: var(--surface);
     box-shadow: 2px 0 8px rgba(10, 19, 43, 0.06);
   }
@@ -2063,10 +2069,13 @@ input[type="range"] {
 .tip-card a {
   color: var(--accent);
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .tip-card a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 @media (max-width: 860px) {
@@ -2935,6 +2944,18 @@ input[type="range"] {
   background: transparent;
   font-size: inherit;
   word-break: normal;
+}
+
+.code-sample-label {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.code-block.is-danger-rail {
+  border-left-color: var(--danger);
 }
 
 @media (max-width: 820px) {
