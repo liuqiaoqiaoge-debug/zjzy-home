@@ -49,7 +49,7 @@
       "headline": "2026 零成本建站与免费云服务器羊毛指南",
       "description": "不用花钱买服务器也能做出高速全球访问的网站：全面拆解 Cloudflare Pages 无限流量、Vercel、Netlify、GitHub Pages、Oracle Cloud 4核24G 永久免费云主机与 AWS 免费套餐，附防反薅账单避坑指南。",
       "datePublished": "2026-11-30",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-25",
       "inLanguage": "zh-CN",
       "mainEntityOfPage": "https://main.d3m021i1p92bhz.amplifyapp.com/deals/free-cloud-hosting/",
       "author": {
@@ -75,6 +75,22 @@
             "@type": "Answer",
             "text": "完全可以。GitHub Pages、Cloudflare Pages、Vercel、Netlify 均不需要绑定信用卡就能直接上线并绑定自定义域名。"
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Cloudflare Pages 或 Vercel 免费额度用超了会自动扣费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只要未绑定付款方式或处于 Hobby 免费层，Cloudflare Pages 静态带宽不限流量，Vercel Hobby 超出 100 GB 带宽或函数限额时仅暂停访问或限流，不会在未绑卡情况下自动扣费；而 AWS 等按量云服务务必设置 Spend Limit 与 1 美元预算告警。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Oracle Cloud 永久免费云主机申请难、怕被回收怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oracle 注册需真实双币信用卡预授权验证且勿挂代理提交；拿到实例后务必把源码放在 GitHub、数据库或重要文件定期自动备份到本地或对象存储，绝不把免费云主机当唯一数据孤岛。"
+          }
         }
       ]
     }
@@ -91,7 +107,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="/styles.css?v=29">
+  <link rel="stylesheet" href="/styles.css?v=30">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -148,16 +164,41 @@
         <div class="deck-title-group">
           <h1 id="pageTitle">2026 零成本建站与免费云服务器羊毛指南</h1>
           <p class="deck-subtitle">做个人主页、工具站、博客甚至轻量全栈应用，完全没必要一上来就租昂贵 VPS。选对静态托管与云免费层，0 元就能跑出全球 CDN 秒开体验。</p>
+          <div class="tool-trust-strip" aria-label="免费云收录核验标准">
+            <span class="trust-pill">免信用卡静态托管优先</span>
+            <span class="trust-pill">官方永久免费层实核</span>
+            <span class="trust-pill">附预算告警防反薅守则</span>
+          </div>
         </div>
         <button type="button" class="btn-subtle" data-share-page>复制推荐链接</button>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0;border-top:none;" aria-labelledby="cloudTableTitle">
+    <section class="tool-panel" aria-label="30 秒零成本建站与免费云选型速览">
+      <div class="metric-grid-3">
+        <div class="metric-box">
+          <span>静态与工具站首选</span>
+          <strong>Cloudflare Pages</strong>
+          <p class="helper-text">免信用卡、静态带宽不封顶，叠加 Workers 每日 10 万次边缘请求</p>
+        </div>
+        <div class="metric-box">
+          <span>全栈应用与免运维数据库</span>
+          <strong>Vercel + Supabase</strong>
+          <p class="helper-text">Next.js 一键部署配 500 MB 免费 Postgres 与认证，独立产品 0 元上线</p>
+        </div>
+        <div class="metric-box">
+          <span>Linux 长期容器主力</span>
+          <strong class="tnum">Oracle 4核24G</strong>
+          <p class="helper-text">全网罕见 ARM 永久免费实例，适合自托管 Docker（需双币卡验证）</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-flush" aria-labelledby="cloudTableTitle">
       <div class="section-head">
         <div>
           <h2 id="cloudTableTitle">静态托管、边缘计算与免费云主机对比</h2>
-          <p class="section-desc">前端工具站优先选静态托管（零运维、不宕机），有后端进程再上 VPS</p>
+          <p class="section-desc">前端工具站优先选静态托管（零运维、不宕机），有后端进程再上容器或 VPS</p>
         </div>
         <a class="btn-primary" href="/deals/">去羊毛总汇标记已领 ↗</a>
       </div>
@@ -186,6 +227,12 @@
               <td>个人作品集、前端 Web 应用</td>
             </tr>
             <tr>
+              <td><strong><a href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer">Netlify (Free) ↗</a></strong></td>
+              <td>每月 100 GB 带宽 + 300 分钟构建时长 + 表单收集</td>
+              <td>免信用卡、Git 推送即上线、自带表单与重定向规则</td>
+              <td>落地页、活动页、小型静态官网</td>
+            </tr>
+            <tr>
               <td><strong><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener noreferrer">AWS Free Tier / Amplify ↗</a></strong></td>
               <td>Amplify 15 GB/月流量 + Lambda/DynamoDB 永久免费层 + 新账号试用</td>
               <td>全球 CloudFront 加速、HTTP/3 与企业级安全头</td>
@@ -199,9 +246,15 @@
             </tr>
             <tr>
               <td><strong><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a></strong></td>
-              <td>免费静态托管 + GitHub Actions 自动构建</td>
+              <td>免费静态托管 + GitHub Actions 自动构建（公开库免费）</td>
               <td>开源项目标配、零维护成本</td>
               <td>技术博客（Hugo / Hexo / VitePress）</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://supabase.com/" target="_blank" rel="noopener noreferrer">Supabase / Neon Free ↗</a></strong></td>
+              <td>免费托管 PostgreSQL 数据库（500 MB 存储）+ 用户鉴权</td>
+              <td>免信用卡、开箱即用 REST/SQL 接口</td>
+              <td>搭配静态前端实现收藏同步与轻量后端</td>
             </tr>
           </tbody>
         </table>
@@ -216,19 +269,53 @@
         <li><strong>轻量后端与数据库</strong>：Cloudflare Workers + D1 / Supabase Free Tier，轻松拼出带登录和云同步的完整小产品。</li>
       </ul>
 
-      <h2>云厂商免费羊毛 3 大防反薅铁律</h2>
+      <h2>上线前 3 步防反薅核验清单</h2>
+      <ol>
+        <li><strong>先确认是否要求绑卡</strong>：个人工具站与博客尽量选 Cloudflare Pages、Vercel Hobby、Netlify 或 GitHub Pages 等无需绑定信用卡的免费层，从根源切断超额账单风险。</li>
+        <li><strong>按量云必设消费上限</strong>：使用 AWS 等需要绑卡验证的云平台时，第一时间在 Billing 中开启 <code>Spend Limit</code> 与 1 美元预算邮件告警，并定期核对 CloudFront/带宽账单。</li>
+        <li><strong>静态资源先压缩再发布</strong>：图片提前转为 WebP 压缩体积，CSS/JS 做好版本参数缓存，既能把月流量压低 60% 以上、避免触及免费带宽上限，又能显著提升国内首屏打开速度。</li>
+      </ol>
+
+      <h2>云厂商免费羊毛 3 大长期避坑铁律</h2>
       <ol>
         <li><strong>立刻开预算报警与消费上限</strong>：AWS 新体验项目可在 AWS Settings → Billing 设置 Spend Limit；国际云务必配置 1 美元预算邮件提醒。</li>
         <li><strong>别把免费云主机当唯一备份</strong>：Oracle 等永久免费实例有「长期低负载回收」或风控停号可能，代码放 GitHub、数据定期导出到本地。</li>
         <li><strong>别用免费二级域名赌长期 SEO</strong>：练手用免费域名没问题，真想靠搜索引擎做到 10 万访客，早点换个几十元/年的独立一级域名更划算。</li>
       </ol>
+      <div class="action-group">
+        <a class="btn-primary" href="/deals/twitter-dev-stack/">查看 X 爆火 AI 编程零元购栈 ↗</a>
+        <a class="btn-subtle" href="/deals/ai-free-api/">搭配免费 AI API 额度大全 ↗</a>
+      </div>
     </article>
+
+    <section class="tips-callout" aria-labelledby="cloudTipsTitle">
+      <div class="tips-callout-head">
+        <div>
+          <h2 id="cloudTipsTitle">建站更稳、零超支：3 个容易忽略的细节</h2>
+          <p class="section-desc">把带宽节省、密钥隔离与动态监控配好，免费套餐也能长期稳跑</p>
+        </div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <strong>1. 先压图再托管，免费带宽多扛 3 倍访客</strong>
+          <p>大图最吃免费托管的月度流量额度；上线前用本地 <a href="/tools/image-compress/">图片压缩与 WebP 转换 ↗</a> 统一瘦身，加载更快也不怕超限。</p>
+        </div>
+        <div class="tip-card">
+          <strong>2. 密钥只放环境变量，绝不写进前端仓库</strong>
+          <p>托管平台部署前端时所有公开代码都会下发到浏览器；需要生成强随机密钥或校验部署配置 JSON，可用 <a href="/tools/dev-tools/">JSON · 时间戳 · 密码工具 ↗</a> 离线处理。</p>
+        </div>
+        <div class="tip-card">
+          <strong>3. 服务端推理优先用 Cloudflare Workers AI</strong>
+          <p>做轻量摘要、翻译或智能搜索时，优先调用不绑卡的免费边缘推理额度，完整清单见 <a href="/deals/ai-free-api/">2026 免费 AI API 额度大全 ↗</a>。</p>
+        </div>
+      </div>
+    </section>
 
     <section class="section" aria-labelledby="faqTitle">
       <div class="section-head">
         <div>
           <h2 id="faqTitle">常见问题</h2>
-          <p class="section-desc">关于使用方式、隐私保护与常见场景的简明说明</p>
+          <p class="section-desc">关于静态托管、扣费边界与永久免费实例的简明说明</p>
         </div>
       </div>
       <div class="faq-list">
@@ -239,6 +326,14 @@
         <details class="faq-item">
           <summary>没有双币信用卡也能免费建站吗？</summary>
           <p>完全可以。GitHub Pages、Cloudflare Pages、Vercel、Netlify 均不需要绑定信用卡就能直接上线并绑定自定义域名。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Cloudflare Pages 或 Vercel 免费额度用超了会自动扣费吗？</summary>
+          <p>只要未绑定付款方式或处于 Hobby 免费层，Cloudflare Pages 静态带宽不限流量，Vercel Hobby 超出 100 GB 带宽或函数限额时仅暂停访问或限流，不会在未绑卡情况下自动扣费；而 AWS 等按量云服务务必设置 Spend Limit 与 1 美元预算告警。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Oracle Cloud 永久免费云主机申请难、怕被回收怎么办？</summary>
+          <p>Oracle 注册需真实双币信用卡预授权验证且勿挂代理提交；拿到实例后务必把源码放在 GitHub、数据库或重要文件定期自动备份到本地或对象存储，绝不把免费云主机当唯一数据孤岛。</p>
         </details>
       </div>
     </section>

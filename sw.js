@@ -1,9 +1,10 @@
-/* Lightweight PWA Service Worker for main.d3m021i1p92bhz.amplifyapp.com (v29) */
-var CACHE_NAME = 'zjzy-static-v29';
+/* Lightweight PWA Service Worker for main.d3m021i1p92bhz.amplifyapp.com (v30) */
+var CACHE_NAME = 'zjzy-static-v30';
 var PRECACHE = [
   '/',
   '/deals/',
   '/deals/ai-free-api/',
+  '/deals/free-cloud-hosting/',
   '/tools/subsidy-calc/',
   '/tools/id-photo/',
   '/tools/pdf-merge/',
@@ -11,7 +12,7 @@ var PRECACHE = [
   '/tools/image-compress/',
   '/guide/webp-compress/',
   '/guide/pdf-copy-fix/',
-  '/styles.css?v=29',
+  '/styles.css?v=30',
   '/ai-advisor.js?v=15',
   '/app.js?v=14',
   '/qr.js?v=13',

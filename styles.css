@@ -1911,6 +1911,18 @@ input[type="range"] {
   font-weight: 700;
 }
 
+.compare-table td a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.compare-table td a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .compare-table tbody tr {
   transition: background-color 150ms var(--ease);
 }
@@ -1946,6 +1958,11 @@ input[type="range"] {
   .compare-table tbody tr:hover td:first-child {
     background: color-mix(in srgb, var(--accent) 5%, var(--surface));
   }
+}
+
+[data-theme="dark"] .compare-table th:first-child,
+[data-theme="dark"] .compare-table td:first-child {
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.35);
 }
 
 /* v4 Tools: Watermark, Share Card, Calculator, Diff, Color */
@@ -2177,6 +2194,11 @@ input[type="range"] {
   font-size: var(--text-h2);
   line-height: 1.2;
   color: var(--accent);
+}
+
+.metric-box .helper-text {
+  margin: 2px 0 0;
+  line-height: 1.55;
 }
 
 .subsidy-breakdown {

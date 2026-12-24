@@ -273,3 +273,23 @@
   - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=29`，同步升级 `sw.js` 为 `zjzy-static-v29`（并在 `PRECACHE` 纳入 `/guide/pdf-copy-fix/`），更新 `sitemap.xml` 中 `/`、`/deals/`、`/guide/pdf-copy-fix/` 的 `<lastmod>` 为 `2026-12-23`。
 - **质量巡检（Website Studio v3.2 `site-audit`）**：
   - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 29 页、`<table>` 增至 18 处）。
+
+
+## 2026-12-25（零成本建站与免费云专题页轮换、每日动态同步、四站安全巡检与全站 v30 缓存对齐）
+- **四站每日防篡改与防劫持安全巡检（AWS Amplify 官方源站）**：
+  - `four_sites_security_audit.py` 实测汇总：**0 个篡改/劫持告警，0 个链路提醒**。
+  - `[PASS]` 自在小站（`https://main.d3m021i1p92bhz.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `2/2`。
+  - `[PASS]` 凯茶·百科站（`https://main.d2pum8lsjje1y9.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 鲜叶局·现代茶饮（`https://main.dlbp1wfz2rks8.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+  - `[PASS]` 华夏茶典·传统茶道（`https://main.dtu4c54vrg50g.amplifyapp.com/`）：HTTP->HTTPS 301 OK | HSTS=ON | JS 哈希一致 `1/1`。
+- **改动文件**：`styles.css`、`index.html`、`deals/index.html`、`deals/free-cloud-hosting/index.html`、`sw.js`、`sitemap.xml`、`OPTIMIZATION_LOG.md` 及全站 31 个活跃 HTML 页面（统一样式引用至 `?v=30`）
+- **每日合规羊毛动态同步（`2026-12-25`）**：
+  - 同步首页 `index.html` 与总汇页 `deals/index.html` 的「每日最新合规羊毛动态」（`.daily-radar`）全部日期 `<time>` 至 `2026-12-25`，更新年底窗口倒计时为 **余 6 天**（距 12 月 31 日 2027 年度个税 7 项专项附加扣除确认、家电 1 级能效/水效 15% 国补发票开具与三大运营商年底积分兑换截止），同步 `deals/index.html` 的 `dateModified` 为 `2026-12-25`。
+  - 全部收录条目均为可核验官方政务渠道与正版开源仓库，零盗版、零返佣链接。
+- **轮换页面与视觉层次感优化（`deals/free-cloud-hosting/` + `styles.css`）**：
+  - **对比表链接可识别度与暗色粘性列打磨（`styles.css`）**：补充 `.compare-table td a` 品牌色下划线及悬停加粗规则，为深色模式窄屏粘性首列（`[data-theme="dark"] .compare-table th:first-child, td:first-child`）增加深色投影分离感，并收紧 `.metric-box .helper-text` 行距节奏。全程严守三阶正文字号（`>= 0.8125rem`）、无非交互胶囊徽章、无多层卡片外框、无 `transition: all`。
+  - **零成本建站与免费云专题页信息层级及 GEO 资产升级（`deals/free-cloud-hosting/index.html`）**：移除 `<section class="section" style="padding-top:0;border-top:none;">` 内联样式改用 `.section-flush`；新增 `.tool-trust-strip` 核验要点条与 `.metric-grid-3`「30 秒零成本建站与免费云选型速览」（覆盖 Cloudflare Pages、Vercel + Supabase、Oracle 4核24G）；对比表补齐 **Netlify (Free)** 与 **Supabase / Neon Free** 免费边界对比；补充「上线前 3 步防反薅核验清单」与「建站更稳、零超支：3 个容易忽略的细节」`.tips-callout`（联动 `/tools/image-compress/`、`/tools/dev-tools/`、`/deals/twitter-dev-stack/` 与 `/deals/ai-free-api/`）；将 `.faq-list` 与 `FAQPage` JSON-LD 扩充至 4 项，同步 `dateModified` 为 `2026-12-25`。
+- **缓存与索引同步**：
+  - 统一全站 31 个活跃 HTML 样式引用至 `/styles.css?v=30`，同步升级 `sw.js` 为 `zjzy-static-v30`（并在 `PRECACHE` 纳入 `/deals/free-cloud-hosting/`），更新 `sitemap.xml` 中 `/`、`/deals/`、`/deals/free-cloud-hosting/` 的 `<lastmod>` 为 `2026-12-25`。
+- **质量巡检（Website Studio v3.2 `site-audit`）**：
+  - 运行 `web_visual_preflight.py site-audit` 实测全站 31 个 HTML 与 `styles.css`：**20/20 满分，0 个阻断错误，0 个警告**（A11y `4/4`、性能缓存 `4/4`、令牌反串味 `4/4`、响应式 Anti-Slop `4/4`、SEO/GEO 拓扑 `4/4`；GEO `FAQPage` 29 页、`<table>` 18 处）；CSS 括号闭合（712 组）与 `deals/free-cloud-hosting/index.html` JSON-LD 解析校验均通过。
